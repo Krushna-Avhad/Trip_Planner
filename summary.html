@@ -1,0 +1,4482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trip Summary - Trip Planner India</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        
+        
+/* ===== RESET & BASE STYLES ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.5;
+    color: #1f2937;
+    background-color: #f9fafb;
+    min-height: 100vh;
+}
+
+/* ===== TYPOGRAPHY ===== */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Merriweather', serif;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #111827;
+}
+
+h1 { font-size: 2.25rem; }
+h2 { font-size: 1.875rem; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; }
+h5 { font-size: 1.125rem; }
+h6 { font-size: 1rem; }
+
+p {
+    margin-bottom: 1rem;
+}
+
+a {
+    color: #2563eb;
+    text-decoration: none;
+    transition: color 150ms ease;
+}
+
+a:hover {
+    color: #1d4ed8;
+}
+
+/* ===== UTILITY CLASSES ===== */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.section {
+    padding: 3rem 0;
+}
+
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.flex {
+    display: flex;
+}
+
+.flex-col {
+    flex-direction: column;
+}
+
+.items-center {
+    align-items: center;
+}
+
+.justify-between {
+    justify-content: space-between;
+}
+
+.justify-center {
+    justify-content: center;
+}
+
+.gap-sm { gap: 0.5rem; }
+.gap-md { gap: 1rem; }
+.gap-lg { gap: 1.5rem; }
+
+.mt-sm { margin-top: 0.5rem; }
+.mt-md { margin-top: 1rem; }
+.mt-lg { margin-top: 1.5rem; }
+
+.mb-sm { margin-bottom: 0.5rem; }
+.mb-md { margin-bottom: 1rem; }
+.mb-lg { margin-bottom: 1.5rem; }
+
+.bg-light {
+    background-color: #f3f4f6;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    border-radius: 0.5rem;
+    border: none;
+    cursor: pointer;
+    transition: all 150ms ease;
+    gap: 0.5rem;
+    font-family: 'Inter', sans-serif;
+}
+
+.btn-primary {
+    background: #2563eb;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.btn-secondary {
+    background: #f3f4f6;
+    color: #374151;
+    border: 1px solid #e5e7eb;
+}
+
+.btn-secondary:hover {
+    background: #e5e7eb;
+    border-color: #d1d5db;
+}
+
+.btn-outline {
+    background: transparent;
+    color: #2563eb;
+    border: 2px solid #2563eb;
+}
+
+.btn-outline:hover {
+    background: #2563eb;
+    color: white;
+}
+
+.btn-icon {
+    padding: 0.5rem;
+}
+
+.btn-sm {
+    padding: 0.25rem 1rem;
+    font-size: 0.875rem;
+}
+
+.btn-lg {
+    padding: 1rem 2rem;
+    font-size: 1.125rem;
+}
+
+.btn-full {
+    width: 100%;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.icon {
+    width: 20px;
+    height: 20px;
+}
+
+/* ===== CARDS ===== */
+.card {
+    background: white;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: all 300ms ease;
+    border: 1px solid #e5e7eb;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+.card-footer {
+    padding: 1.5rem;
+    border-top: 1px solid #e5e7eb;
+    background: #f9fafb;
+}
+
+.card-title {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    color: #111827;
+}
+
+/* ===== BADGES ===== */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 0.375rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.badge-primary {
+    background: #2563eb;
+    color: white;
+}
+
+.badge-success {
+    background: #10b981;
+    color: white;
+}
+
+.badge-warning {
+    background: #f59e0b;
+    color: white;
+}
+
+.badge-error {
+    background: #ef4444;
+    color: white;
+}
+
+.badge-info {
+    background: #3b82f6;
+    color: white;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    background: white;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 1rem 0;
+}
+
+.navbar-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.navbar-logo {
+    height: 2.5rem;
+    width: auto;
+}
+
+.navbar-menu {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    list-style: none;
+}
+
+.navbar-link {
+    color: #374151;
+    font-weight: 500;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.5rem;
+}
+
+.navbar-link:hover {
+    color: #2563eb;
+    background: #f3f4f6;
+}
+
+.navbar-link.active {
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.navbar-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #374151;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    background: #111827;
+    color: #e5e7eb;
+    padding: 3rem 0 1.5rem;
+    margin-top: auto;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.footer-section h3 {
+    color: white;
+    font-size: 1.125rem;
+    margin-bottom: 1.5rem;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-links a {
+    color: #d1d5db;
+    transition: color 150ms ease;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+.footer-bottom {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #374151;
+    text-align: center;
+    color: #9ca3af;
+}
+
+/* ===== GRID SYSTEM ===== */
+.grid {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.grid-auto {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+/* ===== PROGRESS BAR ===== */
+.setup-progress {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.setup-progress::before {
+    content: '';
+    position: absolute;
+    top: 1.5rem;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #e5e7eb;
+    z-index: 1;
+}
+
+.progress-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.step-number {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: #e5e7eb;
+    color: #4b5563;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    border: 2px solid white;
+}
+
+.progress-step.active .step-number {
+    background: #2563eb;
+    color: white;
+}
+
+.progress-step.completed .step-number {
+    background: #10b981;
+    color: white;
+}
+
+.step-label {
+    font-size: 0.875rem;
+    color: #4b5563;
+    font-weight: 500;
+}
+
+.progress-step.active .step-label {
+    color: #2563eb;
+    font-weight: 600;
+}
+
+/* ===== PAGE HEADERS ===== */
+.page-title {
+    font-size: 1.875rem;
+    margin-bottom: 0.5rem;
+    color: #111827;
+}
+
+.page-subtitle {
+    font-size: 1.125rem;
+    color: #4b5563;
+    margin-bottom: 3rem;
+}
+
+.section-title {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: #111827;
+}
+
+.section-subtitle {
+    color: #4b5563;
+    font-size: 1rem;
+    margin-bottom: 2rem;
+}
+
+/* ===== FORMS ===== */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #374151;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+    transition: all 150ms ease;
+    font-family: 'Inter', sans-serif;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.form-control::placeholder {
+    color: #9ca3af;
+}
+
+.select-wrapper {
+    position: relative;
+}
+
+.select-wrapper::after {
+    content: '';
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid #9ca3af;
+    pointer-events: none;
+}
+
+/* ===== CHECKBOX & RADIO ===== */
+.checkbox-item,
+.radio-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+.checkbox-item input[type="checkbox"],
+.radio-item input[type="radio"] {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.checkbox-label,
+.radio-label {
+    font-size: 1rem;
+    color: #374151;
+}
+
+/* ===== SELECTION CARDS ===== */
+.selection-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.selection-card {
+    position: relative;
+    background: white;
+    border: 2px solid #e5e7eb;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 300ms ease;
+}
+
+.selection-card:hover {
+    border-color: #2563eb;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.selection-card input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.selection-card input[type="radio"]:checked + label {
+    color: #2563eb;
+}
+
+.selection-card input[type="radio"]:checked + label .selection-icon {
+    background: #2563eb;
+    color: white;
+}
+
+.selection-card label {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    cursor: pointer;
+}
+
+.selection-icon {
+    font-size: 2rem;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 0.75rem;
+    background: #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.5rem;
+    transition: all 300ms ease;
+}
+
+.selection-card h3 {
+    font-size: 1.125rem;
+    margin-bottom: 0.25rem;
+    color: #111827;
+}
+
+.selection-card p {
+    font-size: 0.875rem;
+    color: #4b5563;
+    margin-bottom: 1rem;
+}
+
+.selection-details {
+    list-style: none;
+    font-size: 0.875rem;
+    color: #4b5563;
+}
+
+.selection-details li {
+    margin-bottom: 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.selection-details li::before {
+    content: '✓';
+    color: #10b981;
+    font-weight: bold;
+}
+
+/* ===== FORM GRID ===== */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.date-input-group {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.date-separator {
+    color: #6b7280;
+    font-weight: 500;
+}
+
+.duration-display {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    color: #2563eb;
+    font-weight: 500;
+}
+
+.counter-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.counter-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid #d1d5db;
+    background: white;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.125rem;
+    font-weight: 600;
+    transition: all 150ms ease;
+}
+
+.counter-btn:hover {
+    background: #f3f4f6;
+    border-color: #9ca3af;
+}
+
+/* ===== BUDGET PREVIEW ===== */
+.budget-preview {
+    background: #f9fafb;
+    padding: 2rem;
+    border-radius: 0.75rem;
+    border: 1px solid #e5e7eb;
+}
+
+.budget-card {
+    background: white;
+    border-radius: 0.75rem;
+    padding: 2rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.budget-estimate {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.budget-amount {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #2563eb;
+}
+
+.budget-label {
+    font-size: 1.125rem;
+    color: #374151;
+    font-weight: 500;
+}
+
+.budget-value {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: #2563eb;
+}
+
+.budget-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.budget-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.budget-item:last-child {
+    border-bottom: none;
+}
+
+/* ===== FORM ACTIONS ===== */
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid #e5e7eb;
+}
+
+/* ===== ITINERARY STYLES ===== */
+.itinerary-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.itinerary-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.itinerary-overview {
+    margin-bottom: 3rem;
+}
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    padding: 2rem;
+}
+
+.overview-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.overview-icon {
+    font-size: 2rem;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 0.75rem;
+    background: #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.overview-label {
+    font-size: 0.875rem;
+    color: #4b5563;
+    margin-bottom: 0.25rem;
+}
+
+.overview-value {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #111827;
+}
+
+/* ===== DAY CARDS ===== */
+.itinerary-days {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.day-card {
+    background: white;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e5e7eb;
+}
+
+.day-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem;
+    background: #f9fafb;
+    border-bottom: 1px solid #e5e7eb;
+    cursor: pointer;
+}
+
+.day-number {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2563eb;
+    width: 3rem;
+    height: 3rem;
+    background: white;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #2563eb;
+}
+
+.day-title {
+    flex: 1;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #111827;
+    margin-left: 1.5rem;
+}
+
+.day-toggle {
+    background: none;
+    border: none;
+    font-size: 1.25rem;
+    cursor: pointer;
+    color: #6b7280;
+    transition: transform 300ms ease;
+}
+
+.day-content {
+    padding: 1.5rem;
+}
+
+/* ===== TIMELINE ===== */
+.timeline {
+    position: relative;
+    padding-left: 2rem;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #e5e7eb;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: calc(-2rem - 5px);
+    top: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #2563eb;
+    border: 2px solid white;
+    box-shadow: 0 0 0 3px #2563eb;
+}
+
+.timeline-time {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #2563eb;
+    margin-bottom: 0.25rem;
+}
+
+.timeline-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 0.25rem;
+}
+
+.timeline-description {
+    color: #4b5563;
+    margin-bottom: 0.5rem;
+}
+
+.timeline-meta {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* ===== TRANSPORT STYLES ===== */
+.transport-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3rem;
+}
+
+.transport-summary {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+}
+
+.summary-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.summary-label {
+    color: #4b5563;
+    font-size: 0.875rem;
+}
+
+.summary-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2563eb;
+}
+
+.transport-filter {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 0.5rem 1.5rem;
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 150ms ease;
+}
+
+.filter-btn:hover {
+    background: #e5e7eb;
+    border-color: #d1d5db;
+}
+
+.filter-btn.active {
+    background: #2563eb;
+    color: white;
+    border-color: #2563eb;
+}
+
+.transport-section {
+    margin-bottom: 3rem;
+}
+
+.transport-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    transition: all 300ms ease;
+}
+
+.transport-card:hover {
+    border-color: #2563eb;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.transport-badge {
+    background: #f3f4f6;
+    color: #374151;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.375rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.transport-price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2563eb;
+}
+
+.transport-route {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 1rem 0;
+    padding: 1rem;
+    background: #f9fafb;
+    border-radius: 0.5rem;
+}
+
+.route-from,
+.route-to {
+    flex: 1;
+}
+
+.route-city {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 0.25rem;
+}
+
+.route-time {
+    font-size: 0.875rem;
+    color: #4b5563;
+}
+
+.route-arrow {
+    font-size: 1.5rem;
+    color: #9ca3af;
+    margin: 0 1.5rem;
+}
+
+.transport-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.detail-item span:first-child {
+    font-size: 0.875rem;
+    color: #4b5563;
+}
+
+.detail-item span:last-child {
+    font-weight: 500;
+    color: #111827;
+}
+
+/* ===== SELECTED ITEMS ===== */
+.selected-transport,
+.selected-hotels {
+    margin-bottom: 3rem;
+}
+
+.selected-items {
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: #f9fafb;
+    border-radius: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.empty-message {
+    color: #9ca3af;
+    text-align: center;
+    font-style: italic;
+    margin: auto;
+}
+
+.transport-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid #e5e7eb;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #111827;
+}
+
+/* ===== HOTEL STYLES ===== */
+.hotels-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3rem;
+}
+
+.hotels-summary {
+    display: flex;
+    gap: 2rem;
+}
+
+.hotels-filters {
+    margin-bottom: 3rem;
+    padding: 2rem;
+}
+
+.filter-group {
+    margin-bottom: 1.5rem;
+}
+
+.filter-group:last-child {
+    margin-bottom: 0;
+}
+
+.filter-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #374151;
+}
+
+.price-range {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.price-range input[type="range"] {
+    width: 100%;
+    height: 6px;
+    background: #e5e7eb;
+    border-radius: 3px;
+    outline: none;
+    -webkit-appearance: none;
+}
+
+.price-range input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    background: #2563eb;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.price-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.875rem;
+    color: #4b5563;
+}
+
+.star-rating-filter {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.star-btn {
+    padding: 0.5rem 1rem;
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 150ms ease;
+}
+
+.star-btn:hover {
+    background: #e5e7eb;
+}
+
+.star-btn.active {
+    background: #2563eb;
+    color: white;
+    border-color: #2563eb;
+}
+
+.amenities-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.city-section {
+    margin-bottom: 3rem;
+}
+
+.city-section:last-child {
+    margin-bottom: 0;
+}
+
+.city-nights {
+    font-size: 0.875rem;
+    color: #4b5563;
+    font-weight: normal;
+    margin-left: 0.5rem;
+}
+
+/* ===== HOTEL CARDS ===== */
+.hotel-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    transition: all 300ms ease;
+}
+
+.hotel-card:hover {
+    border-color: #2563eb;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.hotel-image {
+    height: 200px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hotel-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 300ms ease;
+}
+
+.hotel-card:hover .hotel-image img {
+    transform: scale(1.05);
+}
+
+.hotel-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.375rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+.hotel-content {
+    padding: 1.5rem;
+}
+
+.hotel-name {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    color: #111827;
+}
+
+.hotel-location {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: #4b5563;
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+}
+
+.hotel-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.stars {
+    color: #fbbf24;
+}
+
+.rating {
+    font-size: 0.875rem;
+    color: #4b5563;
+}
+
+.hotel-amenities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.amenity {
+    font-size: 0.75rem;
+    background: #f3f4f6;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.375rem;
+    color: #374151;
+}
+
+.hotel-price {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.price-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.price-label {
+    font-size: 0.875rem;
+    color: #4b5563;
+}
+
+.price-amount {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2563eb;
+}
+
+.hotels-total {
+    padding-top: 1.5rem;
+    border-top: 1px solid #e5e7eb;
+}
+
+.total-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 0.25rem;
+}
+
+.total-details {
+    text-align: right;
+    font-size: 0.875rem;
+    color: #4b5563;
+}
+
+/* ===== SUMMARY PAGE STYLES ===== */
+.summary-header {
+    margin-bottom: 3rem;
+}
+
+.summary-overview {
+    margin-bottom: 3rem;
+}
+
+.summary-total {
+    font-size: 1.5rem;
+    color: #2563eb;
+}
+
+.summary-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.summary-section .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.btn-link {
+    color: #2563eb;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    transition: color 150ms ease;
+}
+
+.btn-link:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+.itinerary-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.itinerary-day {
+    padding: 1rem;
+    background: #f9fafb;
+    border-radius: 0.5rem;
+    border-left: 3px solid #2563eb;
+}
+
+.day-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.day-number {
+    font-weight: 700;
+    color: #2563eb;
+    background: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.375rem;
+    border: 1px solid #2563eb;
+}
+
+.day-title {
+    font-weight: 600;
+    color: #111827;
+}
+
+.day-activities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.activity {
+    font-size: 0.875rem;
+    color: #4b5563;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.activity::before {
+    content: '•';
+    color: #2563eb;
+}
+
+.transport-summary-items,
+.hotels-summary-items {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.transport-item,
+.hotel-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: #f9fafb;
+    border-radius: 0.5rem;
+}
+
+.transport-type,
+.hotel-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.type-icon {
+    font-size: 1.5rem;
+}
+
+.type-name {
+    font-weight: 600;
+    color: #111827;
+}
+
+.type-details,
+.hotel-details {
+    font-size: 0.875rem;
+    color: #4b5563;
+}
+
+.hotel-name {
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 0.25rem;
+}
+
+.transport-cost,
+.hotel-cost {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #2563eb;
+}
+
+.transport-total,
+.hotels-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    border-top: 1px solid #e5e7eb;
+    font-weight: 600;
+    color: #111827;
+}
+
+/* ===== BUDGET BREAKDOWN ===== */
+.budget-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.budget-item {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.budget-category {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.category-name {
+    font-weight: 500;
+    color: #111827;
+}
+
+.category-percent {
+    font-size: 0.875rem;
+    color: #4b5563;
+    margin-left: 0.5rem;
+}
+
+.budget-bar {
+    height: 8px;
+    background: #e5e7eb;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: #2563eb;
+    border-radius: 4px;
+}
+
+.budget-amount {
+    text-align: right;
+    font-weight: 600;
+    color: #111827;
+    min-width: 80px;
+}
+
+.budget-total {
+    padding-top: 1.5rem;
+    border-top: 1px solid #e5e7eb;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    color: #374151;
+}
+
+.total-row.grand-total {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #111827;
+    padding-top: 1rem;
+    border-top: 2px solid #d1d5db;
+}
+
+.summary-options {
+    margin-bottom: 2rem;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.option-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 150ms ease;
+}
+
+.option-item:hover {
+    border-color: #2563eb;
+    background: #f9fafb;
+}
+
+.option-item input[type="checkbox"] {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.option-content {
+    flex: 1;
+}
+
+.option-title {
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 0.25rem;
+}
+
+.option-description {
+    font-size: 0.875rem;
+    color: #4b5563;
+    margin-bottom: 0.25rem;
+}
+
+.option-price {
+    font-weight: 600;
+    color: #2563eb;
+}
+
+.summary-info {
+    margin-bottom: 2rem;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.info-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+.info-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.info-content h4 {
+    font-size: 1.125rem;
+    margin-bottom: 0.25rem;
+    color: #111827;
+}
+
+.info-content p {
+    font-size: 0.875rem;
+    color: #4b5563;
+    margin-bottom: 0;
+}
+
+/* ===== PAYMENT PAGE STYLES ===== */
+.payment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3rem;
+}
+
+.payment-total {
+    text-align: right;
+}
+
+.total-label {
+    display: block;
+    font-size: 0.875rem;
+    color: #4b5563;
+    margin-bottom: 0.25rem;
+}
+
+.total-amount {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: #2563eb;
+}
+
+.payment-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.payment-section {
+    margin-bottom: 2rem;
+}
+
+.order-items {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    color: #374151;
+}
+
+.order-item.total {
+    padding-top: 1rem;
+    border-top: 2px solid #d1d5db;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.payment-methods {
+    margin-top: 1.5rem;
+}
+
+.method-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.method-tab {
+    flex: 1;
+    min-width: 150px;
+    padding: 1rem;
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 150ms ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.method-tab:hover {
+    background: #e5e7eb;
+}
+
+.method-tab.active {
+    background: #2563eb;
+    color: white;
+    border-color: #2563eb;
+}
+
+.method-content {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.method-content.active {
+    display: block;
+}
+
+.upi-apps {
+    margin-top: 1.5rem;
+}
+
+.apps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.upi-app {
+    padding: 1rem;
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: all 150ms ease;
+}
+
+.upi-app:hover {
+    background: #e5e7eb;
+    border-color: #d1d5db;
+}
+
+.upi-app img {
+    width: 2rem;
+    height: 2rem;
+}
+
+.upi-app span {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #374151;
+}
+
+.payment-summary {
+    position: sticky;
+    top: 2rem;
+    height: fit-content;
+}
+
+.summary-card {
+    background: #f9fafb;
+    border-radius: 0.75rem;
+    padding: 2rem;
+    border: 1px solid #e5e7eb;
+}
+
+.trip-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.info-label {
+    font-size: 0.875rem;
+    color: #4b5563;
+}
+
+.info-value {
+    font-weight: 500;
+    color: #111827;
+}
+
+.hotel-summary,
+.transport-summary {
+    margin-bottom: 2rem;
+}
+
+.hotel-summary h4,
+.transport-summary h4 {
+    font-size: 1.125rem;
+    margin-bottom: 1rem;
+    color: #111827;
+}
+
+.hotel-list,
+.transport-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.hotel-list li,
+.transport-list li {
+    font-size: 0.875rem;
+    color: #4b5563;
+    margin-bottom: 0.25rem;
+    padding-left: 1rem;
+    position: relative;
+}
+
+.hotel-list li::before,
+.transport-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #10b981;
+    font-weight: bold;
+}
+
+.payment-security {
+    padding-top: 2rem;
+    border-top: 1px solid #e5e7eb;
+    text-align: center;
+}
+
+.security-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    background: #10b981;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.security-info {
+    font-size: 0.875rem;
+    color: #4b5563;
+}
+
+.loading-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.9);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.loading-overlay.active {
+    display: flex;
+}
+
+.loading-content {
+    text-align: center;
+    max-width: 400px;
+    padding: 3rem;
+    background: white;
+    border-radius: 0.75rem;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.loading-spinner {
+    width: 4rem;
+    height: 4rem;
+    border: 4px solid #e5e7eb;
+    border-top-color: #2563eb;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 1.5rem;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== CONFIRMATION PAGE STYLES ===== */
+.confirmation-hero {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.confirmation-icon {
+    margin-bottom: 2rem;
+}
+
+.icon-circle {
+    width: 8rem;
+    height: 8rem;
+    background: #10b981;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.icon-circle svg {
+    width: 3rem;
+    height: 3rem;
+    stroke: white;
+    stroke-width: 3;
+}
+
+.confirmation-badge {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.confirmation-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+}
+
+.confirmation-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.detail-section {
+    padding: 2rem;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.detail-label {
+    font-size: 0.875rem;
+    color: #4b5563;
+}
+
+.detail-value {
+    font-weight: 500;
+    color: #111827;
+}
+
+.detail-value.amount {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #2563eb;
+}
+
+.hotel-confirmations,
+.transport-confirmations {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.hotel-confirmation,
+.transport-confirmation {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 1.5rem;
+    background: #f9fafb;
+    border-radius: 0.75rem;
+    border: 1px solid #e5e7eb;
+}
+
+.hotel-info h4,
+.transport-type h4 {
+    font-size: 1.125rem;
+    margin-bottom: 0.25rem;
+    color: #111827;
+}
+
+.hotel-dates,
+.timing {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.875rem;
+    color: #4b5563;
+}
+
+.hotel-dates span,
+.timing span {
+    display: block;
+}
+
+.transport-type {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.type-icon {
+    font-size: 2rem;
+}
+
+.next-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.step-item {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+
+.step-number {
+    width: 2.5rem;
+    height: 2.5rem;
+    background: #2563eb;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.step-content h4 {
+    font-size: 1.125rem;
+    margin-bottom: 0.25rem;
+    color: #111827;
+}
+
+.step-content p {
+    color: #4b5563;
+    margin-bottom: 0;
+}
+
+.ai-suggestions {
+    background: linear-gradient(135deg, #eff6ff, white);
+}
+
+.ai-suggestions .card-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.ai-icon {
+    font-size: 1.5rem;
+}
+
+.suggestions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.suggestion-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid #e5e7eb;
+    transition: all 300ms ease;
+}
+
+.suggestion-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.suggestion-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.suggestion-content h4 {
+    font-size: 1.125rem;
+    margin-bottom: 0.25rem;
+    color: #111827;
+}
+
+.suggestion-content p {
+    font-size: 0.875rem;
+    color: #4b5563;
+    margin-bottom: 0;
+}
+
+.confirmation-cta {
+    background: #f9fafb;
+    border-radius: 0.75rem;
+    padding: 3rem;
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.confirmation-cta h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: #111827;
+}
+
+.confirmation-cta p {
+    font-size: 1.125rem;
+    color: #4b5563;
+    margin-bottom: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+/* ===== AI ASSISTANT ===== */
+.ai-assistant {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 350px;
+    height: 500px;
+    background: white;
+    border-radius: 0.75rem;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+    transform: translateY(100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 300ms ease;
+}
+
+.ai-assistant.active {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+}
+
+.ai-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f9fafb;
+    border-radius: 0.75rem 0.75rem 0 0;
+}
+
+.ai-header h4 {
+    margin: 0;
+    color: #111827;
+}
+
+.ai-close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #6b7280;
+    padding: 0;
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.375rem;
+}
+
+.ai-close:hover {
+    background: #f3f4f6;
+}
+
+.ai-messages {
+    flex: 1;
+    padding: 1.5rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.ai-message {
+    display: flex;
+    gap: 1rem;
+    animation: fadeIn 0.3s ease;
+}
+
+.ai-message.ai {
+    flex-direction: row;
+}
+
+.ai-message.user {
+    flex-direction: row-reverse;
+}
+
+.ai-avatar {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.875rem;
+}
+
+.ai-message.ai .ai-avatar {
+    background: #2563eb;
+    color: white;
+}
+
+.ai-message.user .ai-avatar {
+    background: #10b981;
+    color: white;
+}
+
+.ai-content {
+    max-width: 80%;
+}
+
+.ai-message.ai .ai-content {
+    background: #f3f4f6;
+    padding: 1rem;
+    border-radius: 0.75rem 0.75rem 0.75rem 0;
+}
+
+.ai-message.user .ai-content {
+    background: #2563eb;
+    color: white;
+    padding: 1rem;
+    border-radius: 0.75rem 0.75rem 0 0.75rem;
+}
+
+.ai-content p {
+    margin: 0;
+    font-size: 0.875rem;
+}
+
+.ai-time {
+    display: block;
+    font-size: 0.75rem;
+    color: #6b7280;
+    margin-top: 0.25rem;
+}
+
+.ai-message.user .ai-time {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.ai-input {
+    padding: 1.5rem;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.ai-input input {
+    flex: 1;
+    padding: 0.5rem 1rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+}
+
+.ai-input input:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.ai-send {
+    padding: 0.5rem 1.5rem;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 150ms ease;
+}
+
+.ai-send:hover {
+    background: #1d4ed8;
+}
+
+.ai-toggle {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 1.5rem;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    z-index: 999;
+    transition: all 300ms ease;
+}
+
+.ai-toggle:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.ai-icon {
+    font-size: 1.5rem;
+}
+
+.ai-label {
+    font-weight: 500;
+}
+
+/* ===== RESPONSIVE STYLES ===== */
+@media (max-width: 768px) {
+    .navbar-menu {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: white;
+        flex-direction: column;
+        padding: 1.5rem;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        transform: translateY(-100%);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 300ms ease;
+        z-index: 99;
+    }
+    
+    .navbar-menu.active {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+    
+    .navbar-toggle {
+        display: block;
+    }
+    
+    .grid-2,
+    .grid-3,
+    .grid-4 {
+        grid-template-columns: 1fr;
+    }
+    
+    .payment-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .payment-summary {
+        position: static;
+        order: -1;
+    }
+    
+    .confirmation-actions,
+    .cta-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .ai-assistant {
+        width: calc(100% - 2rem * 2);
+        height: 400px;
+        right: 2rem;
+        left: 2rem;
+    }
+    
+    .hotel-confirmation,
+    .transport-confirmation {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .form-actions .btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 1rem;
+    }
+    
+    .page-title {
+        font-size: 1.5rem;
+    }
+    
+    .page-subtitle {
+        font-size: 1rem;
+    }
+    
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .overview-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .overview-item {
+        gap: 1rem;
+    }
+    
+    .ai-assistant {
+        width: calc(100% - 1rem * 2);
+        right: 1rem;
+        left: 1rem;
+        bottom: 1rem;
+    }
+    
+    .ai-toggle {
+        right: 1rem;
+        bottom: 1rem;
+        padding: 0.5rem;
+    }
+    
+    .ai-label {
+        display: none;
+    }
+}
+
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+            color: #1f2937;
+            background-color: #f9fafb;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Merriweather', serif;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #111827;
+        }
+
+        h1 { font-size: 2.25rem; }
+        h2 { font-size: 1.875rem; }
+        h3 { font-size: 1.5rem; }
+        h4 { font-size: 1.25rem; }
+        h5 { font-size: 1.125rem; }
+        h6 { font-size: 1rem; }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .section {
+            padding: 3rem 0;
+        }
+
+        /* Progress Bar */
+        .setup-progress {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .setup-progress::before {
+            content: '';
+            position: absolute;
+            top: 1.5rem;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #e5e7eb;
+            z-index: 1;
+        }
+
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-number {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            background: #e5e7eb;
+            color: #4b5563;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            border: 2px solid white;
+        }
+
+        .progress-step.active .step-number {
+            background: #2563eb;
+            color: white;
+        }
+
+        .progress-step.completed .step-number {
+            background: #10b981;
+            color: white;
+        }
+
+        .step-label {
+            font-size: 0.875rem;
+            color: #4b5563;
+            font-weight: 500;
+        }
+
+        .progress-step.active .step-label {
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: all 300ms ease;
+            border: 1px solid #e5e7eb;
+            margin-bottom: 2rem;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            background: #f9fafb;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .card-footer {
+            padding: 1.5rem;
+            border-top: 1px solid #e5e7eb;
+            background: #f9fafb;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: #111827;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 0.5rem;
+            border: none;
+            cursor: pointer;
+            transition: all 150ms ease;
+            gap: 0.5rem;
+            font-family: 'Inter', sans-serif;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-secondary {
+            background: #f3f4f6;
+            color: #374151;
+            border: 1px solid #e5e7eb;
+        }
+
+        .btn-secondary:hover {
+            background: #e5e7eb;
+            border-color: #d1d5db;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #2563eb;
+            border: 2px solid #2563eb;
+        }
+
+        .btn-outline:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-success {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .btn-icon {
+            padding: 0.5rem;
+        }
+
+        .btn-sm {
+            padding: 0.25rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        .btn-lg {
+            padding: 1rem 2rem;
+            font-size: 1.125rem;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: white;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 0;
+        }
+
+        .navbar-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .navbar-menu {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .navbar-link {
+            color: #374151;
+            font-weight: 500;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.5rem;
+        }
+
+        .navbar-link:hover {
+            color: #2563eb;
+            background: #f3f4f6;
+        }
+
+        .navbar-link.active {
+            color: #2563eb;
+            background: #eff6ff;
+        }
+
+        /* Summary Specific Styles */
+        .summary-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .trip-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .overview-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            border: 1px solid #e5e7eb;
+            text-align: center;
+        }
+
+        .overview-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .overview-label {
+            font-size: 0.875rem;
+            color: #4b5563;
+            margin-bottom: 0.5rem;
+        }
+
+        .overview-value {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        /* Summary Sections */
+        .summary-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .section-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* Trip Details */
+        .trip-details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .detail-label {
+            font-size: 0.875rem;
+            color: #4b5563;
+        }
+
+        .detail-value {
+            font-weight: 500;
+            color: #111827;
+        }
+
+        /* Itinerary Summary */
+        .itinerary-summary {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .day-summary {
+            background: #f9fafb;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+        }
+
+        .day-header {
+            padding: 1rem 1.5rem;
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .day-number {
+            background: #2563eb;
+            color: white;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .day-title {
+            flex: 1;
+            font-weight: 600;
+        }
+
+        .day-activities {
+            padding: 1rem 1.5rem;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-time {
+            font-size: 0.875rem;
+            color: #2563eb;
+            font-weight: 600;
+            min-width: 80px;
+        }
+
+        .activity-content h4 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+            color: #111827;
+        }
+
+        .activity-content p {
+            font-size: 0.875rem;
+            color: #4b5563;
+        }
+
+        /* Transport Summary */
+        .transport-summary {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .transport-item {
+            background: #f9fafb;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            border: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .transport-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .transport-icon {
+            font-size: 1.5rem;
+            width: 3rem;
+            height: 3rem;
+            background: white;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #e5e7eb;
+        }
+
+        .transport-details h4 {
+            font-size: 1.125rem;
+            margin-bottom: 0.25rem;
+            color: #111827;
+        }
+
+        .transport-details p {
+            font-size: 0.875rem;
+            color: #4b5563;
+        }
+
+        .transport-price {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #2563eb;
+        }
+
+        /* Hotels Summary */
+        .hotels-summary {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .hotel-item {
+            background: #f9fafb;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            border: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .hotel-info {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .hotel-icon {
+            font-size: 1.5rem;
+            width: 3rem;
+            height: 3rem;
+            background: white;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #e5e7eb;
+        }
+
+        .hotel-details h4 {
+            font-size: 1.125rem;
+            margin-bottom: 0.25rem;
+            color: #111827;
+        }
+
+        .hotel-details p {
+            font-size: 0.875rem;
+            color: #4b5563;
+        }
+
+        .hotel-price {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #2563eb;
+        }
+
+        /* Budget Summary */
+        .budget-summary {
+            background: white;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            border: 1px solid #e5e7eb;
+        }
+
+        .budget-breakdown {
+            margin-bottom: 2rem;
+        }
+
+        .budget-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .budget-item:last-child {
+            border-bottom: none;
+        }
+
+        .budget-category {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .category-icon {
+            font-size: 1.25rem;
+            width: 2.5rem;
+            height: 2.5rem;
+            background: #f3f4f6;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .budget-total {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid #d1d5db;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            font-size: 1.125rem;
+        }
+
+        .total-row.grand-total {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #111827;
+            padding-top: 1rem;
+            border-top: 2px solid #d1d5db;
+        }
+
+        /* Add-ons Section */
+        .addons-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .addons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .addon-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            transition: all 300ms ease;
+        }
+
+        .addon-card:hover {
+            border-color: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        .addon-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .addon-icon {
+            font-size: 1.5rem;
+            width: 3rem;
+            height: 3rem;
+            background: #f3f4f6;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .addon-title {
+            flex: 1;
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .addon-price {
+            font-weight: 600;
+            color: #2563eb;
+        }
+
+        .addon-description {
+            font-size: 0.875rem;
+            color: #4b5563;
+            margin-bottom: 1rem;
+        }
+
+        .addon-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #d1d5db;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-slider {
+            background-color: #2563eb;
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(26px);
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        /* Footer */
+        .footer {
+            background: #111827;
+            color: #e5e7eb;
+            padding: 3rem 0 1.5rem;
+            margin-top: auto;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            color: white;
+            font-size: 1.125rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: #d1d5db;
+            transition: color 150ms ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #374151;
+            text-align: center;
+            color: #9ca3af;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .trip-overview,
+            .trip-details-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .transport-item,
+            .hotel-item {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 1rem;
+            }
+            
+            .transport-info,
+            .hotel-info {
+                justify-content: space-between;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .action-buttons .btn {
+                width: 100%;
+            }
+        }
+
+        /* Toast Notifications */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #10b981;
+            color: white;
+            padding: 12px 16px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-width: 300px;
+            z-index: 10000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            animation: slideIn 0.3s ease;
+        }
+
+        .toast-error {
+            background: #ef4444;
+        }
+
+        .toast-warning {
+            background: #f59e0b;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <span style="color: #2563eb; font-size: 1.5rem;">🏔️</span>
+                <span>Trip Planner India</span>
+            </a>
+            <ul class="navbar-menu">
+                <li><a href="index.html" class="navbar-link">Home</a></li>
+                <li><a href="trip-setup.html" class="navbar-link">Plan Trip</a></li>
+                <li><a href="itinerary.html" class="navbar-link">Itinerary</a></li>
+                <li><a href="transport.html" class="navbar-link">Transport</a></li>
+                <li><a href="hotels.html" class="navbar-link">Hotels</a></li>
+                <li><a href="summary.html" class="navbar-link active">Summary</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container section">
+        <!-- Progress Bar -->
+        <div class="setup-progress">
+            <div class="progress-step completed">
+                <div class="step-number">✓</div>
+                <div class="step-label">Trip Setup</div>
+            </div>
+            <div class="progress-step completed">
+                <div class="step-number">✓</div>
+                <div class="step-label">Itinerary</div>
+            </div>
+            <div class="progress-step completed">
+                <div class="step-number">✓</div>
+                <div class="step-label">Transport</div>
+            </div>
+            <div class="progress-step completed">
+                <div class="step-number">✓</div>
+                <div class="step-label">Hotels</div>
+            </div>
+            <div class="progress-step active">
+                <div class="step-number">5</div>
+                <div class="step-label">Summary</div>
+            </div>
+            <div class="progress-step">
+                <div class="step-number">6</div>
+                <div class="step-label">Payment</div>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <div class="summary-header">
+            <h1 class="page-title">Your Trip Summary</h1>
+            <p class="page-subtitle">Review and confirm your trip details before proceeding to payment</p>
+        </div>
+
+        <!-- Trip Overview -->
+        <div class="trip-overview">
+            <div class="overview-item">
+                <div class="overview-icon">🗓️</div>
+                <div class="overview-label">Trip Duration</div>
+                <div class="overview-value" id="tripDuration">5 Days</div>
+            </div>
+            <div class="overview-item">
+                <div class="overview-icon">📍</div>
+                <div class="overview-label">Destinations</div>
+                <div class="overview-value" id="destinations">2 Cities</div>
+            </div>
+            <div class="overview-item">
+                <div class="overview-icon">👥</div>
+                <div class="overview-label">Travelers</div>
+                <div class="overview-value" id="travelers">2 Adults</div>
+            </div>
+            <div class="overview-item">
+                <div class="overview-icon">💰</div>
+                <div class="overview-label">Total Cost</div>
+                <div class="overview-value" id="totalCost">₹0</div>
+            </div>
+        </div>
+
+        <!-- Trip Details -->
+        <div class="summary-section">
+            <div class="section-header">
+                <h2>📋 Trip Details</h2>
+                <div class="section-actions">
+                    <a href="trip-setup.html" class="btn btn-sm btn-outline">Edit</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <div class="trip-details-grid" id="tripDetails">
+                        <!-- Dynamic content -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Itinerary Summary -->
+        <div class="summary-section">
+            <div class="section-header">
+                <h2>🗺️ Itinerary Summary</h2>
+                <div class="section-actions">
+                    <a href="itinerary.html" class="btn btn-sm btn-outline">Edit</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <div class="itinerary-summary" id="itinerarySummary">
+                        <!-- Dynamic content -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Transport Summary -->
+        <div class="summary-section">
+            <div class="section-header">
+                <h2>🚗 Transport Summary</h2>
+                <div class="section-actions">
+                    <a href="transport.html" class="btn btn-sm btn-outline">Edit</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <div class="transport-summary" id="transportSummary">
+                        <!-- Dynamic content -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hotels Summary -->
+        <div class="summary-section">
+            <div class="section-header">
+                <h2>🏨 Hotels Summary</h2>
+                <div class="section-actions">
+                    <a href="hotels.html" class="btn btn-sm btn-outline">Edit</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <div class="hotels-summary" id="hotelsSummary">
+                        <!-- Dynamic content -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add-ons Section -->
+        <div class="addons-section">
+            <div class="section-header">
+                <h2>✨ Add Extra Services</h2>
+                <p class="section-subtitle">Enhance your trip with these optional services</p>
+            </div>
+            <div class="addons-grid">
+                <div class="addon-card">
+                    <div class="addon-header">
+                        <div class="addon-icon">📱</div>
+                        <div class="addon-title">Local SIM Card</div>
+                        <div class="addon-price">₹499</div>
+                    </div>
+                    <p class="addon-description">Pre-activated SIM with 2GB daily data, unlimited calls for 7 days</p>
+                    <label class="addon-toggle">
+                        <div class="toggle-switch">
+                            <input type="checkbox" class="addon-checkbox" data-addon="sim" data-price="499">
+                            <span class="toggle-slider"></span>
+                        </div>
+                        <span>Add to trip</span>
+                    </label>
+                </div>
+
+                <div class="addon-card">
+                    <div class="addon-header">
+                        <div class="addon-icon">🎫</div>
+                        <div class="addon-title">Activity Passes</div>
+                        <div class="addon-price">₹1,999</div>
+                    </div>
+                    <p class="addon-description">Skip-the-line entry to 5 popular attractions in Shimla & Manali</p>
+                    <label class="addon-toggle">
+                        <div class="toggle-switch">
+                            <input type="checkbox" class="addon-checkbox" data-addon="activities" data-price="1999">
+                            <span class="toggle-slider"></span>
+                        </div>
+                        <span>Add to trip</span>
+                    </label>
+                </div>
+
+                <div class="addon-card">
+                    <div class="addon-header">
+                        <div class="addon-icon">🛡️</div>
+                        <div class="addon-title">Travel Insurance</div>
+                        <div class="addon-price">₹1,299</div>
+                    </div>
+                    <p class="addon-description">Comprehensive travel insurance covering medical, trip cancellation & baggage</p>
+                    <label class="addon-toggle">
+                        <div class="toggle-switch">
+                            <input type="checkbox" class="addon-checkbox" data-addon="insurance" data-price="1299">
+                            <span class="toggle-slider"></span>
+                        </div>
+                        <span>Add to trip</span>
+                    </label>
+                </div>
+
+                <div class="addon-card">
+                    <div class="addon-header">
+                        <div class="addon-icon">🚗</div>
+                        <div class="addon-title">Local Transport</div>
+                        <div class="addon-price">₹2,499</div>
+                    </div>
+                    <p class="addon-description">Daily cab service for 5 days (8 hours/day) for local sightseeing</p>
+                    <label class="addon-toggle">
+                        <div class="toggle-switch">
+                            <input type="checkbox" class="addon-checkbox" data-addon="local-transport" data-price="2499">
+                            <span class="toggle-slider"></span>
+                        </div>
+                        <span>Add to trip</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Budget Summary -->
+        <div class="summary-section">
+            <div class="section-header">
+                <h2>💰 Budget Summary</h2>
+            </div>
+            <div class="budget-summary">
+                <div class="budget-breakdown">
+                    <div class="budget-item">
+                        <div class="budget-category">
+                            <div class="category-icon">🚗</div>
+                            <span>Transport</span>
+                        </div>
+                        <div class="budget-amount" id="transportTotal">₹0</div>
+                    </div>
+                    <div class="budget-item">
+                        <div class="budget-category">
+                            <div class="category-icon">🏨</div>
+                            <span>Accommodation</span>
+                        </div>
+                        <div class="budget-amount" id="hotelsTotal">₹0</div>
+                    </div>
+                    <div class="budget-item">
+                        <div class="budget-category">
+                            <div class="category-icon">📱</div>
+                            <span>Local SIM Card</span>
+                        </div>
+                        <div class="budget-amount" id="simCost">₹0</div>
+                    </div>
+                    <div class="budget-item">
+                        <div class="budget-category">
+                            <div class="category-icon">🎫</div>
+                            <span>Activity Passes</span>
+                        </div>
+                        <div class="budget-amount" id="activitiesCost">₹0</div>
+                    </div>
+                    <div class="budget-item">
+                        <div class="budget-category">
+                            <div class="category-icon">🛡️</div>
+                            <span>Travel Insurance</span>
+                        </div>
+                        <div class="budget-amount" id="insuranceCost">₹0</div>
+                    </div>
+                    <div class="budget-item">
+                        <div class="budget-category">
+                            <div class="category-icon">🚗</div>
+                            <span>Local Transport</span>
+                        </div>
+                        <div class="budget-amount" id="localTransportCost">₹0</div>
+                    </div>
+                </div>
+
+                <div class="budget-total">
+                    <div class="total-row">
+                        <span>Subtotal</span>
+                        <span id="subtotal">₹0</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Taxes & Fees (18%)</span>
+                        <span id="taxes">₹0</span>
+                    </div>
+                    <div class="total-row grand-total">
+                        <span>Grand Total</span>
+                        <span id="grandTotal">₹0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <a href="hotels.html" class="btn btn-secondary">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                </svg>
+                Back to Hotels
+            </a>
+            <button class="btn btn-success btn-lg" id="proceedToPayment">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                </svg>
+                Proceed to Payment
+            </button>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-section">
+                <h3>Trip Planner India</h3>
+                <p>AI-powered travel planning for the modern Indian traveler.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="trip-setup.html">Plan a Trip</a></li>
+                    <li><a href="itinerary.html">Itinerary</a></li>
+                    <li><a href="hotels.html">Hotels</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul class="footer-links">
+                    <li><a href="mailto:help@tripplannerindia.com">help@tripplannerindia.com</a></li>
+                    <li><a href="tel:+911800123456">+91 1800-123-456</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Trip Planner India. All rights reserved.</p>
+        </div>
+    </footer>
+
+<script>
+        // Default data (will be loaded from localStorage)
+        const defaultTripData = {
+            tripType: "Adventure",
+            destinations: ["Shimla", "Manali"],
+            startDate: "2024-12-15",
+            endDate: "2024-12-19",
+            duration: 5,
+            travelers: 2,
+            budget: 50000,
+            itinerary: [
+                {
+                    day: 1,
+                    title: "Arrival in Shimla",
+                    activities: [
+                        { time: "10:00 AM", title: "Arrive at Shimla Airport", description: "Transfer to hotel" },
+                        { time: "12:00 PM", title: "Check-in at hotel", description: "Fresh up and lunch" },
+                        { time: "2:00 PM", title: "Visit The Ridge", description: "Explore Shimla's main street" },
+                        { time: "6:00 PM", title: "Mall Road Shopping", description: "Local shopping and dinner" }
+                    ]
+                },
+                {
+                    day: 2,
+                    title: "Shimla Sightseeing",
+                    activities: [
+                        { time: "8:00 AM", title: "Jakhu Temple Visit", description: "Visit the famous Hanuman temple" },
+                        { time: "11:00 AM", title: "Kufri Excursion", description: "Visit the hill station near Shimla" },
+                        { time: "3:00 PM", title: "Green Valley", description: "Scenic valley views" },
+                        { time: "7:00 PM", title: "Cultural Show", description: "Traditional Himachali dance show" }
+                    ]
+                },
+                {
+                    day: 3,
+                    title: "Travel to Manali",
+                    activities: [
+                        { time: "8:00 AM", title: "Check-out from Shimla", description: "Depart for Manali" },
+                        { time: "12:00 PM", title: "Lunch enroute", description: "Stop at scenic restaurant" },
+                        { time: "4:00 PM", title: "Arrive in Manali", description: "Check-in at hotel" },
+                        { time: "7:00 PM", title: "Mall Road Walk", description: "Evening stroll and dinner" }
+                    ]
+                },
+                {
+                    day: 4,
+                    title: "Manali Exploration",
+                    activities: [
+                        { time: "9:00 AM", title: "Hadimba Temple", description: "Visit the ancient wooden temple" },
+                        { time: "12:00 PM", title: "Van Vihar", description: "Picnic in the pine forest" },
+                        { time: "3:00 PM", title: "Solang Valley", description: "Adventure activities" },
+                        { time: "8:00 PM", title: "Bonfire Dinner", description: "Riverside dinner with bonfire" }
+                    ]
+                },
+                {
+                    day: 5,
+                    title: "Departure",
+                    activities: [
+                        { time: "9:00 AM", title: "Breakfast", description: "Hotel breakfast" },
+                        { time: "11:00 AM", title: "Check-out", description: "Depart for airport" },
+                        { time: "1:00 PM", title: "Lunch", description: "Final meal in Manali" },
+                        { time: "3:00 PM", title: "Airport Transfer", description: "Departure to home city" }
+                    ]
+                }
+            ],
+            transport: [],
+            hotels: [],
+            addons: {
+                sim: false,
+                activities: false,
+                insurance: false,
+                localTransport: false
+            }
+        };
+
+        // State
+        let tripData = { ...defaultTripData };
+        let selectedAddons = { ...defaultTripData.addons };
+        let totalAmount = 0;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Loading summary page...');
+            
+            // Load data from localStorage
+            loadTripData();
+            
+            // Initialize event listeners
+            initEventListeners();
+            
+            // Render all sections
+            renderAllSections();
+            
+            // Calculate totals
+            calculateTotals();
+        });
+
+        function loadTripData() {
+            console.log('Loading trip data...');
+            
+            // Load trip setup data
+            const tripSetup = localStorage.getItem('tripSetup');
+            if (tripSetup) {
+                try {
+                    const setupData = JSON.parse(tripSetup);
+                    tripData.tripType = setupData.tripType || tripData.tripType;
+                    tripData.destinations = setupData.destinations || tripData.destinations;
+                    tripData.startDate = setupData.startDate || tripData.startDate;
+                    tripData.endDate = setupData.endDate || tripData.endDate;
+                    tripData.duration = setupData.duration || tripData.duration;
+                    tripData.travelers = setupData.travelers || tripData.travelers;
+                    tripData.budget = setupData.budget || tripData.budget;
+                    console.log('Loaded trip setup data:', setupData);
+                } catch (e) {
+                    console.error('Error loading trip setup data:', e);
+                }
+            }
+            
+            // Load itinerary data
+            const itinerary = localStorage.getItem('itinerary');
+            if (itinerary) {
+                try {
+                    tripData.itinerary = JSON.parse(itinerary);
+                    console.log('Loaded itinerary data:', tripData.itinerary);
+                } catch (e) {
+                    console.error('Error loading itinerary data:', e);
+                }
+            }
+            
+            // Load transport data - FIXED
+            loadTransportData();
+            
+            // Load hotel data - FIXED
+            loadHotelData();
+            
+            // Load addons
+            const savedAddons = localStorage.getItem('selectedAddons');
+            if (savedAddons) {
+                try {
+                    selectedAddons = JSON.parse(savedAddons);
+                    console.log('Loaded addons:', selectedAddons);
+                } catch (e) {
+                    console.error('Error loading addons:', e);
+                }
+            }
+            
+            // Update UI with loaded data
+            updateOverview();
+        }
+
+        function loadTransportData() {
+            console.log('Loading transport data...');
+            
+            // Try to load from multiple possible storage keys
+            const transportKeys = ['selectedTransport', 'transportSelections', 'transport'];
+            
+            for (const key of transportKeys) {
+                const transportData = localStorage.getItem(key);
+                if (transportData) {
+                    try {
+                        const parsedData = JSON.parse(transportData);
+                        
+                        // Handle different data formats
+                        if (Array.isArray(parsedData)) {
+                            // If it's already an array of transport items
+                            tripData.transport = parsedData;
+                        } else if (parsedData.selectedItems) {
+                            // If it has selectedItems property (from transport.html)
+                            tripData.transport = parsedData.selectedItems || [];
+                        } else if (typeof parsedData === 'object') {
+                            // If it's an object with transport data
+                            tripData.transport = Object.values(parsedData).filter(item => item !== null);
+                        }
+                        
+                        console.log(`Loaded transport data from ${key}:`, tripData.transport);
+                        break;
+                    } catch (e) {
+                        console.error(`Error loading transport data from ${key}:`, e);
+                    }
+                }
+            }
+            
+            // If still no transport data, check for direct transport selections
+            if (tripData.transport.length === 0) {
+                // Try direct check for flight selections
+                const flightData = localStorage.getItem('selectedFlights');
+                if (flightData) {
+                    try {
+                        const flights = JSON.parse(flightData);
+                        if (Array.isArray(flights)) {
+                            tripData.transport = flights.map(flight => ({
+                                type: 'flight',
+                                from: flight.from,
+                                to: flight.to,
+                                date: flight.date,
+                                time: flight.departure,
+                                duration: flight.duration,
+                                price: flight.price,
+                                selected: true
+                            }));
+                            console.log('Loaded flight data:', tripData.transport);
+                        }
+                    } catch (e) {
+                        console.error('Error loading flight data:', e);
+                    }
+                }
+            }
+            
+            // If still empty, use default transport
+            if (tripData.transport.length === 0) {
+                console.log('No transport data found, using default');
+                tripData.transport = [
+                    {
+                        type: "flight",
+                        from: "Delhi",
+                        to: "Shimla",
+                        date: tripData.startDate,
+                        time: "08:30 AM",
+                        duration: "1h 15m",
+                        price: 8000,
+                        selected: true
+                    },
+                    {
+                        type: "train",
+                        from: "Shimla",
+                        to: "Manali",
+                        date: getDateAfterDays(tripData.startDate, 2),
+                        time: "09:00 AM",
+                        duration: "6h 30m",
+                        price: 4500,
+                        selected: true
+                    },
+                    {
+                        type: "flight",
+                        from: "Manali",
+                        to: "Delhi",
+                        date: tripData.endDate,
+                        time: "04:30 PM",
+                        duration: "1h 30m",
+                        price: 7500,
+                        selected: true
+                    }
+                ];
+            }
+        }
+
+        function loadHotelData() {
+            console.log('Loading hotel data...');
+            
+            // Try to load from multiple possible storage keys
+            const hotelKeys = ['selectedHotels', 'hotelSelections', 'hotels'];
+            
+            for (const key of hotelKeys) {
+                const hotelData = localStorage.getItem(key);
+                if (hotelData) {
+                    try {
+                        const parsedData = JSON.parse(hotelData);
+                        
+                        // Handle different data formats
+                        if (Array.isArray(parsedData)) {
+                            // If it's already an array of hotel items
+                            tripData.hotels = parsedData;
+                        } else if (typeof parsedData === 'object') {
+                            // If it's an object with hotel selections (from hotels.html)
+                            tripData.hotels = [];
+                            
+                            // Convert from the hotels.html format
+                            if (parsedData.shimla) {
+                                const shimla = parsedData.shimla;
+                                const checkIn = tripData.startDate;
+                                const checkOut = getDateAfterDays(checkIn, 2);
+                                
+                                tripData.hotels.push({
+                                    city: "Shimla",
+                                    name: shimla.hotel?.name || "Mountain View Resort",
+                                    checkIn: checkIn,
+                                    checkOut: checkOut,
+                                    nights: shimla.nights || 2,
+                                    roomType: shimla.room?.type || "Standard Room",
+                                    price: shimla.room?.price || 3500,
+                                    total: (shimla.room?.price || 3500) * (shimla.nights || 2) * tripData.travelers
+                                });
+                            }
+                            
+                            if (parsedData.manali) {
+                                const manali = parsedData.manali;
+                                const checkIn = getDateAfterDays(tripData.startDate, 2);
+                                const checkOut = tripData.endDate;
+                                
+                                tripData.hotels.push({
+                                    city: "Manali",
+                                    name: manali.hotel?.name || "River Valley Hotel",
+                                    checkIn: checkIn,
+                                    checkOut: checkOut,
+                                    nights: manali.nights || 2,
+                                    roomType: manali.room?.type || "River View Room",
+                                    price: manali.room?.price || 2500,
+                                    total: (manali.room?.price || 2500) * (manali.nights || 2) * tripData.travelers
+                                });
+                            }
+                        }
+                        
+                        console.log(`Loaded hotel data from ${key}:`, tripData.hotels);
+                        break;
+                    } catch (e) {
+                        console.error(`Error loading hotel data from ${key}:`, e);
+                    }
+                }
+            }
+            
+            // If still empty, use default hotels
+            if (tripData.hotels.length === 0) {
+                console.log('No hotel data found, using default');
+                const checkInShimla = tripData.startDate;
+                const checkOutShimla = getDateAfterDays(checkInShimla, 2);
+                const checkInManali = getDateAfterDays(tripData.startDate, 2);
+                const checkOutManali = tripData.endDate;
+                
+                tripData.hotels = [
+                    {
+                        city: "Shimla",
+                        name: "Mountain View Resort",
+                        checkIn: checkInShimla,
+                        checkOut: checkOutShimla,
+                        nights: 2,
+                        roomType: "Standard Room",
+                        price: 3500,
+                        total: 3500 * 2 * tripData.travelers
+                    },
+                    {
+                        city: "Manali",
+                        name: "River Valley Hotel",
+                        checkIn: checkInManali,
+                        checkOut: checkOutManali,
+                        nights: 2,
+                        roomType: "River View Room",
+                        price: 2500,
+                        total: 2500 * 2 * tripData.travelers
+                    }
+                ];
+            }
+        }
+
+        function initEventListeners() {
+            // Addon toggle listeners
+            document.querySelectorAll('.addon-checkbox').forEach(checkbox => {
+                const addon = checkbox.dataset.addon;
+                checkbox.checked = selectedAddons[addon] || false;
+                
+                checkbox.addEventListener('change', function() {
+                    selectedAddons[addon] = this.checked;
+                    localStorage.setItem('selectedAddons', JSON.stringify(selectedAddons));
+                    calculateTotals();
+                    showToast(`${this.checked ? 'Added' : 'Removed'} ${getAddonName(addon)}`, 'success');
+                });
+            });
+            
+            // Proceed to payment button - FIXED
+            document.getElementById('proceedToPayment').addEventListener('click', function() {
+                proceedToPayment();
+            });
+            
+            // Debug button (hidden, but can be enabled for testing)
+            const debugBtn = document.createElement('button');
+            debugBtn.textContent = 'Debug Data';
+            debugBtn.style.cssText = 'position: fixed; bottom: 20px; left: 20px; z-index: 1000; padding: 10px; background: #333; color: white; border: none; border-radius: 5px; cursor: pointer;';
+            debugBtn.addEventListener('click', function() {
+                console.log('Current tripData:', tripData);
+                console.log('Selected addons:', selectedAddons);
+                console.log('LocalStorage contents:');
+                for (let i = 0; i < localStorage.length; i++) {
+                    const key = localStorage.key(i);
+                    console.log(`${key}:`, localStorage.getItem(key));
+                }
+                alert('Check console for debug data');
+            });
+            document.body.appendChild(debugBtn);
+        }
+
+        function updateOverview() {
+            // Update overview cards
+            document.getElementById('tripDuration').textContent = `${tripData.duration} Days`;
+            document.getElementById('destinations').textContent = `${tripData.destinations?.length || 2} Cities`;
+            document.getElementById('travelers').textContent = `${tripData.travelers} Travelers`;
+        }
+
+        function renderAllSections() {
+            renderTripDetails();
+            renderItinerarySummary();
+            renderTransportSummary();
+            renderHotelsSummary();
+        }
+
+        function renderTripDetails() {
+            const container = document.getElementById('tripDetails');
+            
+            const details = [
+                { label: "Trip Type", value: tripData.tripType, icon: "🎯" },
+                { label: "Start Date", value: formatDate(tripData.startDate), icon: "📅" },
+                { label: "End Date", value: formatDate(tripData.endDate), icon: "📅" },
+                { label: "Duration", value: `${tripData.duration} days`, icon: "⏳" },
+                { label: "Travelers", value: `${tripData.travelers} adults`, icon: "👥" },
+                { label: "Budget", value: `₹${(tripData.budget || 50000).toLocaleString('en-IN')}`, icon: "💰" },
+                { label: "Destinations", value: (tripData.destinations || ["Shimla", "Manali"]).join(', '), icon: "📍" },
+                { label: "Booking Date", value: formatDate(new Date().toISOString().split('T')[0]), icon: "📝" }
+            ];
+            
+            container.innerHTML = details.map(detail => `
+                <div class="detail-item">
+                    <div class="detail-label">${detail.icon} ${detail.label}</div>
+                    <div class="detail-value">${detail.value}</div>
+                </div>
+            `).join('');
+        }
+
+        function renderItinerarySummary() {
+            const container = document.getElementById('itinerarySummary');
+            
+            if (!tripData.itinerary || tripData.itinerary.length === 0) {
+                container.innerHTML = '<p class="empty-message">No itinerary data found. Please create an itinerary first.</p>';
+                return;
+            }
+            
+            container.innerHTML = tripData.itinerary.map(day => `
+                <div class="day-summary">
+                    <div class="day-header">
+                        <div class="day-number">${day.day}</div>
+                        <div class="day-title">${day.title}</div>
+                    </div>
+                    <div class="day-activities">
+                        ${(day.activities || []).map(activity => `
+                            <div class="activity-item">
+                                <div class="activity-time">${activity.time || "TBD"}</div>
+                                <div class="activity-content">
+                                    <h4>${activity.title || "Activity"}</h4>
+                                    <p>${activity.description || "Details to be confirmed"}</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderTransportSummary() {
+            const container = document.getElementById('transportSummary');
+            
+            if (!tripData.transport || tripData.transport.length === 0) {
+                container.innerHTML = '<p class="empty-message">No transport selected. Please select transport options.</p>';
+                return;
+            }
+            
+            // Filter only selected transport items
+            const selectedTransport = tripData.transport.filter(t => t.selected !== false);
+            
+            if (selectedTransport.length === 0) {
+                container.innerHTML = '<p class="empty-message">No transport selected. Please select transport options.</p>';
+                return;
+            }
+            
+            container.innerHTML = selectedTransport.map(transport => {
+                const icon = getTransportIcon(transport.type);
+                const date = formatDate(transport.date);
+                
+                return `
+                    <div class="transport-item">
+                        <div class="transport-info">
+                            <div class="transport-icon">${icon}</div>
+                            <div class="transport-details">
+                                <h4>${transport.from || "Departure"} to ${transport.to || "Arrival"}</h4>
+                                <p>${date} • ${transport.time || "TBD"} • ${transport.duration || "Duration not specified"}</p>
+                            </div>
+                        </div>
+                        <div class="transport-price">₹${(transport.price || 0).toLocaleString('en-IN')}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderHotelsSummary() {
+            const container = document.getElementById('hotelsSummary');
+            
+            if (!tripData.hotels || tripData.hotels.length === 0) {
+                container.innerHTML = '<p class="empty-message">No hotels selected. Please select hotels first.</p>';
+                return;
+            }
+            
+            container.innerHTML = tripData.hotels.map(hotel => {
+                const checkIn = formatDate(hotel.checkIn);
+                const checkOut = formatDate(hotel.checkOut);
+                
+                return `
+                    <div class="hotel-item">
+                        <div class="hotel-info">
+                            <div class="hotel-icon">🏨</div>
+                            <div class="hotel-details">
+                                <h4>${hotel.name || "Hotel"}</h4>
+                                <p>${hotel.city || "City"} • ${hotel.nights || 2} nights (${checkIn} - ${checkOut})</p>
+                                <p>${hotel.roomType || "Room"} • ₹${(hotel.price || 0).toLocaleString('en-IN')}/night</p>
+                            </div>
+                        </div>
+                        <div class="hotel-price">₹${(hotel.total || 0).toLocaleString('en-IN')}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function calculateTotals() {
+            console.log('Calculating totals...');
+            
+            // Calculate transport total
+            let transportTotal = 0;
+            if (tripData.transport && tripData.transport.length > 0) {
+                transportTotal = tripData.transport
+                    .filter(t => t.selected !== false)
+                    .reduce((sum, t) => sum + (t.price || 0), 0);
+            }
+            
+            // Calculate hotels total
+            let hotelsTotal = 0;
+            if (tripData.hotels && tripData.hotels.length > 0) {
+                hotelsTotal = tripData.hotels.reduce((sum, h) => sum + (h.total || 0), 0);
+            }
+            
+            // Calculate addons total
+            const addonPrices = {
+                sim: 499,
+                activities: 1999,
+                insurance: 1299,
+                localTransport: 2499
+            };
+            
+            let addonsTotal = 0;
+            Object.keys(selectedAddons).forEach(addon => {
+                if (selectedAddons[addon]) {
+                    addonsTotal += addonPrices[addon] || 0;
+                }
+            });
+            
+            // Calculate individual addon costs
+            document.getElementById('simCost').textContent = selectedAddons.sim ? `₹${addonPrices.sim.toLocaleString('en-IN')}` : '₹0';
+            document.getElementById('activitiesCost').textContent = selectedAddons.activities ? `₹${addonPrices.activities.toLocaleString('en-IN')}` : '₹0';
+            document.getElementById('insuranceCost').textContent = selectedAddons.insurance ? `₹${addonPrices.insurance.toLocaleString('en-IN')}` : '₹0';
+            document.getElementById('localTransportCost').textContent = selectedAddons.localTransport ? `₹${addonPrices.localTransport.toLocaleString('en-IN')}` : '₹0';
+            
+            // Update UI
+            document.getElementById('transportTotal').textContent = `₹${transportTotal.toLocaleString('en-IN')}`;
+            document.getElementById('hotelsTotal').textContent = `₹${hotelsTotal.toLocaleString('en-IN')}`;
+            
+            // Calculate subtotal
+            const subtotal = transportTotal + hotelsTotal + addonsTotal;
+            document.getElementById('subtotal').textContent = `₹${subtotal.toLocaleString('en-IN')}`;
+            
+            // Calculate taxes (18% GST)
+            const taxes = Math.round(subtotal * 0.18);
+            document.getElementById('taxes').textContent = `₹${taxes.toLocaleString('en-IN')}`;
+            
+            // Calculate grand total
+            const grandTotal = subtotal + taxes;
+            totalAmount = grandTotal;
+            document.getElementById('grandTotal').textContent = `₹${grandTotal.toLocaleString('en-IN')}`;
+            
+            // Update total cost in overview
+            document.getElementById('totalCost').textContent = `₹${grandTotal.toLocaleString('en-IN')}`;
+            
+            // Save total to localStorage
+            localStorage.setItem('tripTotal', grandTotal.toString());
+            
+            // Save complete trip data
+            localStorage.setItem('completeTripData', JSON.stringify({
+                ...tripData,
+                addons: selectedAddons,
+                totalAmount: grandTotal,
+                transportTotal: transportTotal,
+                hotelsTotal: hotelsTotal,
+                addonsTotal: addonsTotal,
+                taxes: taxes
+            }));
+        }
+
+        function proceedToPayment() {
+            console.log('Proceeding to payment...');
+            
+            // Validate that all required selections are made
+            let isValid = true;
+            let errorMessage = '';
+            
+            // Check transport
+            if (!tripData.transport || tripData.transport.length === 0) {
+                isValid = false;
+                errorMessage = 'Please select transport options. Go back to Transport page.';
+            } else {
+                const selectedTransport = tripData.transport.filter(t => t.selected !== false);
+                if (selectedTransport.length === 0) {
+                    isValid = false;
+                    errorMessage = 'Please select at least one transport option.';
+                }
+            }
+            
+            // Check hotels
+            if (!tripData.hotels || tripData.hotels.length === 0) {
+                isValid = false;
+                errorMessage = 'Please select hotels for your stay. Go back to Hotels page.';
+            } else if (tripData.hotels.length < (tripData.destinations?.length || 2)) {
+                isValid = false;
+                errorMessage = 'Please select hotels for all destinations.';
+            }
+            
+            if (!isValid) {
+                showToast(errorMessage, 'error');
+                return;
+            }
+            
+            // Show loading state
+            const btn = document.getElementById('proceedToPayment');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = `
+                <div style="display: inline-block; width: 20px; height: 20px; border: 2px solid white; border-top-color: transparent; border-radius: 50%; animation: spin 1s linear infinite; margin-right: 8px;"></div>
+                <span>Processing...</span>
+            `;
+            btn.disabled = true;
+            
+            // Save all data to localStorage for payment page
+            const paymentData = {
+                tripDetails: {
+                    destinations: tripData.destinations,
+                    duration: tripData.duration,
+                    travelers: tripData.travelers,
+                    dates: {
+                        start: tripData.startDate,
+                        end: tripData.endDate
+                    }
+                },
+                itinerary: tripData.itinerary,
+                transport: tripData.transport.filter(t => t.selected !== false),
+                hotels: tripData.hotels,
+                addons: selectedAddons,
+                totals: {
+                    transportTotal: tripData.transport.filter(t => t.selected !== false).reduce((sum, t) => sum + (t.price || 0), 0),
+                    hotelsTotal: tripData.hotels.reduce((sum, h) => sum + (h.total || 0), 0),
+                    addonsTotal: Object.keys(selectedAddons).filter(k => selectedAddons[k]).reduce((sum, k) => {
+                        const prices = { sim: 499, activities: 1999, insurance: 1299, localTransport: 2499 };
+                        return sum + (prices[k] || 0);
+                    }, 0),
+                    subtotal: totalAmount / 1.18,
+                    taxes: totalAmount * 0.18 / 1.18,
+                    grandTotal: totalAmount
+                }
+            };
+            
+            localStorage.setItem('paymentData', JSON.stringify(paymentData));
+            localStorage.setItem('tripTotal', totalAmount.toString());
+            
+            console.log('Saved payment data:', paymentData);
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Check if payment.html exists, if not create it
+                window.location.href = 'payment.html';
+            }, 1500);
+        }
+
+        // Utility functions
+        function formatDate(dateString) {
+            if (!dateString) return "Not specified";
+            try {
+                const date = new Date(dateString);
+                if (isNaN(date.getTime())) {
+                    return dateString;
+                }
+                return date.toLocaleDateString('en-IN', {
+                    day: 'numeric',
+                    month: 'short',
+                    year: 'numeric'
+                });
+            } catch (e) {
+                return dateString;
+            }
+        }
+
+        function getDateAfterDays(startDate, days) {
+            try {
+                const date = new Date(startDate);
+                date.setDate(date.getDate() + days);
+                return date.toISOString().split('T')[0];
+            } catch (e) {
+                // Fallback: calculate approximate date
+                return startDate;
+            }
+        }
+
+        function getTransportIcon(type) {
+            const icons = {
+                flight: '✈️',
+                train: '🚆',
+                bus: '🚌',
+                car: '🚗',
+                taxi: '🚕'
+            };
+            return icons[type] || '🚗';
+        }
+
+        function getAddonName(addon) {
+            const names = {
+                sim: 'Local SIM Card',
+                activities: 'Activity Passes',
+                insurance: 'Travel Insurance',
+                localTransport: 'Local Transport'
+            };
+            return names[addon] || addon;
+        }
+
+        function showToast(message, type = 'info') {
+            // Remove existing toasts
+            document.querySelectorAll('.toast').forEach(toast => {
+                toast.remove();
+            });
+            
+            // Create toast element
+            const toast = document.createElement('div');
+            toast.className = `toast ${type === 'error' ? 'toast-error' : type === 'warning' ? 'toast-warning' : ''}`;
+            toast.innerHTML = `
+                <div class="toast-message">${message}</div>
+                <button class="toast-close" onclick="this.parentElement.remove()">&times;</button>
+            `;
+            
+            // Add styles
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'error' ? '#ef4444' : type === 'warning' ? '#f59e0b' : '#10b981'};
+                color: white;
+                padding: 12px 16px;
+                border-radius: 8px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                min-width: 300px;
+                z-index: 10000;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                animation: slideIn 0.3s ease;
+            `;
+            
+            // Add to document
+            document.body.appendChild(toast);
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (toast.parentNode) {
+                    toast.style.animation = 'slideOut 0.3s ease';
+                    setTimeout(() => {
+                        if (toast.parentNode) {
+                            toast.parentNode.removeChild(toast);
+                        }
+                    }, 300);
+                }
+            }, 5000);
+        }
+
+        // Add animation for spinner
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes spin {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+            
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

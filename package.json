@@ -1,0 +1,24 @@
+{
+  "name": "trip-planner-india",
+  "version": "1.0.0",
+  "description": "AI-powered trip planning platform for India",
+  "main": "index.html",
+  "scripts": {
+    "start": "live-server .",
+    "dev": "live-server . --watch=assets/",
+    "build": "echo 'Build process not configured'",
+    "test": "echo 'No tests specified'"
+  },
+  "keywords": [
+    "travel",
+    "trip-planner",
+    "india",
+    "ai",
+    "itinerary"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}

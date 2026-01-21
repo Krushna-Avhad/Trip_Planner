@@ -1,0 +1,130 @@
+🗂️ TRIP PLANNER — VISUAL FILE & THEME MAP
+trip-planner/
+│
+├── index.html                  ← Landing / Home page (theme-primary hero, region badges)
+├── trip-setup.html             ← Trip Setup (theme-highlight cards, region filters)
+├── itinerary.html              ← AI Itinerary (theme-highlight, theme-primary headers)
+├── transport.html              ← Transport selection (theme-highlight cards, badge-theme for classes)
+├── hotels.html                 ← Hotel selection (theme-highlight, theme-primary, badge-region)
+├── summary.html                ← Trip summary (theme-highlight cards, brand-secondary prices)
+├── payment.html                ← Payment checkout (btn-theme, alert-success/error/info)
+├── confirmation.html           ← Trip confirmed (theme-primary hero, theme-secondary CTA)
+├── README.md                   ← Project documentation
+└── package.json                ← Optional npm dependencies
+
+assets/
+├── css/
+│   ├── base.css                ← Typography, spacing, resets (applies globally)
+│   ├── variables.css           ← Brand colors, themes, region accents, alerts
+│   ├── components.css          ← Buttons, cards, badges, modals (theme-highlight / theme-primary)
+│   ├── layout.css              ← Navbar, footer, grids, responsive layouts
+│   └── pages.css               ← Page-specific tweaks (hero overrides per theme)
+│
+├── js/
+│   ├── main.js                 ← Theme switch, region switch, AI assistant toggle
+│   ├── itinerary.js            ← AI itinerary population & DOM updates
+│   ├── transport.js            ← Transport selection logic & dynamic pricing
+│   ├── hotels.js               ← Hotel filters, selection, sorting
+│   ├── summary.js              ← Aggregate itinerary, transport, hotel totals
+│   └── payment.js              ← Payment validation & feedback (success/error)
+│
+├── images/                     ← Hero images, hotel images, destination thumbnails
+├── icons/                      ← SVGs for badges, transport, AI chat, buttons
+└── fonts/                      ← Inter (base), Merriweather (headings), optional icons
+
+components/
+├── navbar.html                 ← Brand + region filter + navigation links
+├── footer.html                 ← Footer with contact, social links
+├── card.html                   ← Generic card for itinerary/hotel/transport (theme-highlight)
+├── modal.html                  ← Pop-ups (AI chat, confirmations)
+└── badge.html                  ← Region / theme badges (badge-theme, badge-region)
+
+api/
+├── trips.js                    ← AI itinerary fetching
+├── hotels.js                   ← Fetch hotel data
+└── transport.js                ← Fetch transport options
+
+data/
+├── regions.json                ← Name, code, accent color
+├── themes.json                 ← Travel theme colors (primary, secondary, highlight)
+├── cities.json                 ← Optional: Name, region, theme, images
+└── sample-itinerary.json       ← Example AI-generated trips for dev/testing
+
+🎨 THEME & REGION MAPPING
+Folder / File	Visual Control	Theme Usage	Region Usage
+index.html	Hero / cards	theme-primary hero, theme-highlight cards	Region badges
+trip-setup.html	Form + buttons	theme-primary / btn-theme buttons	Region dropdown / badges
+itinerary.html	Cards, day headers	theme-highlight cards, theme-primary titles	Region badge on map / card
+transport.html	Transport cards	theme-highlight, theme-primary class badges	Region pin on map
+hotels.html	Hotel cards	theme-highlight, theme-primary	Region badge for location
+summary.html	Total & cards	theme-highlight cards, brand-secondary prices	Region badge optional
+payment.html	Buttons, alerts	btn-theme buttons, alert-success/error/info	None
+confirmation.html	Hero / CTA	theme-primary hero, theme-secondary CTA	Optional region tag
+components/	Buttons, badges, cards, modals	Theme-primary/highlight/secondary	Badge-region only
+assets/css/variables.css	Colors & themes	All theme-primary/secondary/highlight	All region accents
+assets/js/	Dynamic changes	Change classes to switch theme	Change region badges / filters dynamically
+
+✅ Notes:
+
+Theme dominates UI → hero, cards, buttons
+
+Region is subtle → badges, map pins, filters
+
+Brand colors → navbar, footer, global CTAs
+
+Alerts / AI messages → independent system colors (info, success, error)
+
+CSS variables → central control of all colors; dynamic switching via JS
+
+
+
+trip-planner/
+│
+├── index.html                  ← Landing / Home page (theme-primary hero, region badges)
+├── trip-setup.html             ← Trip Setup (theme-highlight cards, region filters)
+├── itinerary.html              ← AI Itinerary (theme-highlight, theme-primary headers)
+├── transport.html              ← Transport selection (theme-highlight cards, badge-theme for classes)
+├── hotels.html                 ← Hotel selection (theme-highlight, theme-primary, badge-region)
+├── summary.html                ← Trip summary (theme-highlight cards, brand-secondary prices)
+├── payment.html                ← Payment checkout (btn-theme, alert-success/error/info)
+├── confirmation.html           ← Trip confirmed (theme-primary hero, theme-secondary CTA)
+├── README.md                   ← Project documentation
+└── package.json                ← Optional npm dependencies
+
+assets/
+├── css/
+│   ├── base.css                ← Typography, spacing, resets (applies globally)
+│   ├── variables.css           ← Brand colors, themes, region accents, alerts
+│   ├── components.css          ← Buttons, cards, badges, modals (theme-highlight / theme-primary)
+│   ├── layout.css              ← Navbar, footer, grids, responsive layouts
+│   └── pages.css               ← Page-specific tweaks (hero overrides per theme)
+│
+├── js/
+│   ├── main.js                 ← Theme switch, region switch, AI assistant toggle
+│   ├── itinerary.js            ← AI itinerary population & DOM updates
+│   ├── transport.js            ← Transport selection logic & dynamic pricing
+│   ├── hotels.js               ← Hotel filters, selection, sorting
+│   ├── summary.js              ← Aggregate itinerary, transport, hotel totals
+│   └── payment.js              ← Payment validation & feedback (success/error)
+│
+├── images/                     ← Hero images, hotel images, destination thumbnails
+├── icons/                      ← SVGs for badges, transport, AI chat, buttons
+└── fonts/                      ← Inter (base), Merriweather (headings), optional icons
+
+components/
+├── navbar.html                 ← Brand + region filter + navigation links
+├── footer.html                 ← Footer with contact, social links
+├── card.html                   ← Generic card for itinerary/hotel/transport (theme-highlight)
+├── modal.html                  ← Pop-ups (AI chat, confirmations)
+└── badge.html                  ← Region / theme badges (badge-theme, badge-region)
+
+api/
+├── trips.js                    ← AI itinerary fetching
+├── hotels.js                   ← Fetch hotel data
+└── transport.js                ← Fetch transport options
+
+data/
+├── regions.json                ← Name, code, accent color
+├── themes.json                 ← Travel theme colors (primary, secondary, highlight)
+├── cities.json                 ← Optional: Name, region, theme, images
+└── sample-itinerary.json       ← Example AI-generated trips for dev/testing

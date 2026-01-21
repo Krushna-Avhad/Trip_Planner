@@ -1,0 +1,4092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Hotels - Trip Planner India</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* PASTE THE SAME CSS HERE */
+        
+/* ===== RESET & BASE STYLES ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.5;
+    color: #1f2937;
+    background-color: #f9fafb;
+    min-height: 100vh;
+}
+
+/* ===== TYPOGRAPHY ===== */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Merriweather', serif;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #111827;
+}
+
+h1 { font-size: 2.25rem; }
+h2 { font-size: 1.875rem; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; }
+h5 { font-size: 1.125rem; }
+h6 { font-size: 1rem; }
+
+p {
+    margin-bottom: 1rem;
+}
+
+a {
+    color: #2563eb;
+    text-decoration: none;
+    transition: color 150ms ease;
+}
+
+a:hover {
+    color: #1d4ed8;
+}
+
+/* ===== UTILITY CLASSES ===== */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.section {
+    padding: 3rem 0;
+}
+
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.flex {
+    display: flex;
+}
+
+.flex-col {
+    flex-direction: column;
+}
+
+.items-center {
+    align-items: center;
+}
+
+.justify-between {
+    justify-content: space-between;
+}
+
+.justify-center {
+    justify-content: center;
+}
+
+.gap-sm { gap: 0.5rem; }
+.gap-md { gap: 1rem; }
+.gap-lg { gap: 1.5rem; }
+
+.mt-sm { margin-top: 0.5rem; }
+.mt-md { margin-top: 1rem; }
+.mt-lg { margin-top: 1.5rem; }
+
+.mb-sm { margin-bottom: 0.5rem; }
+.mb-md { margin-bottom: 1rem; }
+.mb-lg { margin-bottom: 1.5rem; }
+
+.bg-light {
+    background-color: #f3f4f6;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    border-radius: 0.5rem;
+    border: none;
+    cursor: pointer;
+    transition: all 150ms ease;
+    gap: 0.5rem;
+    font-family: 'Inter', sans-serif;
+}
+
+.btn-primary {
+    background: #2563eb;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.btn-secondary {
+    background: #f3f4f6;
+    color: #374151;
+    border: 1px solid #e5e7eb;
+}
+
+.btn-secondary:hover {
+    background: #e5e7eb;
+    border-color: #d1d5db;
+}
+
+.btn-outline {
+    background: transparent;
+    color: #2563eb;
+    border: 2px solid #2563eb;
+}
+
+.btn-outline:hover {
+    background: #2563eb;
+    color: white;
+}
+
+.btn-icon {
+    padding: 0.5rem;
+}
+
+.btn-sm {
+    padding: 0.25rem 1rem;
+    font-size: 0.875rem;
+}
+
+.btn-lg {
+    padding: 1rem 2rem;
+    font-size: 1.125rem;
+}
+
+.btn-full {
+    width: 100%;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.icon {
+    width: 20px;
+    height: 20px;
+}
+
+/* ===== CARDS ===== */
+.card {
+    background: white;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: all 300ms ease;
+    border: 1px solid #e5e7eb;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+.card-footer {
+    padding: 1.5rem;
+    border-top: 1px solid #e5e7eb;
+    background: #f9fafb;
+}
+
+.card-title {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    color: #111827;
+}
+
+/* ===== BADGES ===== */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 0.375rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.badge-primary {
+    background: #2563eb;
+    color: white;
+}
+
+.badge-success {
+    background: #10b981;
+    color: white;
+}
+
+.badge-warning {
+    background: #f59e0b;
+    color: white;
+}
+
+.badge-error {
+    background: #ef4444;
+    color: white;
+}
+
+.badge-info {
+    background: #3b82f6;
+    color: white;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    background: white;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 1rem 0;
+}
+
+.navbar-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.navbar-logo {
+    height: 2.5rem;
+    width: auto;
+}
+
+.navbar-menu {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    list-style: none;
+}
+
+.navbar-link {
+    color: #374151;
+    font-weight: 500;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.5rem;
+}
+
+.navbar-link:hover {
+    color: #2563eb;
+    background: #f3f4f6;
+}
+
+.navbar-link.active {
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.navbar-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #374151;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    background: #111827;
+    color: #e5e7eb;
+    padding: 3rem 0 1.5rem;
+    margin-top: auto;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.footer-section h3 {
+    color: white;
+    font-size: 1.125rem;
+    margin-bottom: 1.5rem;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-links a {
+    color: #d1d5db;
+    transition: color 150ms ease;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+.footer-bottom {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #374151;
+    text-align: center;
+    color: #9ca3af;
+}
+
+/* ===== GRID SYSTEM ===== */
+.grid {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.grid-auto {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+/* ===== PROGRESS BAR ===== */
+.setup-progress {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.setup-progress::before {
+    content: '';
+    position: absolute;
+    top: 1.5rem;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #e5e7eb;
+    z-index: 1;
+}
+
+.progress-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.step-number {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: #e5e7eb;
+    color: #4b5563;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    border: 2px solid white;
+}
+
+.progress-step.active .step-number {
+    background: #2563eb;
+    color: white;
+}
+
+.progress-step.completed .step-number {
+    background: #10b981;
+    color: white;
+}
+
+.step-label {
+    font-size: 0.875rem;
+    color: #4b5563;
+    font-weight: 500;
+}
+
+.progress-step.active .step-label {
+    color: #2563eb;
+    font-weight: 600;
+}
+
+/* ===== PAGE HEADERS ===== */
+.page-title {
+    font-size: 1.875rem;
+    margin-bottom: 0.5rem;
+    color: #111827;
+}
+
+.page-subtitle {
+    font-size: 1.125rem;
+    color: #4b5563;
+    margin-bottom: 3rem;
+}
+
+.section-title {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: #111827;
+}
+
+.section-subtitle {
+    color: #4b5563;
+    font-size: 1rem;
+    margin-bottom: 2rem;
+}
+
+/* ===== FORMS ===== */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #374151;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+    transition: all 150ms ease;
+    font-family: 'Inter', sans-serif;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.form-control::placeholder {
+    color: #9ca3af;
+}
+
+.select-wrapper {
+    position: relative;
+}
+
+.select-wrapper::after {
+    content: '';
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid #9ca3af;
+    pointer-events: none;
+}
+
+/* ===== CHECKBOX & RADIO ===== */
+.checkbox-item,
+.radio-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+.checkbox-item input[type="checkbox"],
+.radio-item input[type="radio"] {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.checkbox-label,
+.radio-label {
+    font-size: 1rem;
+    color: #374151;
+}
+
+/* ===== SELECTION CARDS ===== */
+.selection-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.selection-card {
+    position: relative;
+    background: white;
+    border: 2px solid #e5e7eb;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 300ms ease;
+}
+
+.selection-card:hover {
+    border-color: #2563eb;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.selection-card input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.selection-card input[type="radio"]:checked + label {
+    color: #2563eb;
+}
+
+.selection-card input[type="radio"]:checked + label .selection-icon {
+    background: #2563eb;
+    color: white;
+}
+
+.selection-card label {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    cursor: pointer;
+}
+
+.selection-icon {
+    font-size: 2rem;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 0.75rem;
+    background: #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.5rem;
+    transition: all 300ms ease;
+}
+
+.selection-card h3 {
+    font-size: 1.125rem;
+    margin-bottom: 0.25rem;
+    color: #111827;
+}
+
+.selection-card p {
+    font-size: 0.875rem;
+    color: #4b5563;
+    margin-bottom: 1rem;
+}
+
+.selection-details {
+    list-style: none;
+    font-size: 0.875rem;
+    color: #4b5563;
+}
+
+.selection-details li {
+    margin-bottom: 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.selection-details li::before {
+    content: '✓';
+    color: #10b981;
+    font-weight: bold;
+}
+
+/* ===== FORM GRID ===== */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.date-input-group {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.date-separator {
+    color: #6b7280;
+    font-weight: 500;
+}
+
+.duration-display {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    color: #2563eb;
+    font-weight: 500;
+}
+
+.counter-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.counter-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid #d1d5db;
+    background: white;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.125rem;
+    font-weight: 600;
+    transition: all 150ms ease;
+}
+
+.counter-btn:hover {
+    background: #f3f4f6;
+    border-color: #9ca3af;
+}
+
+/* ===== BUDGET PREVIEW ===== */
+.budget-preview {
+    background: #f9fafb;
+    padding: 2rem;
+    border-radius: 0.75rem;
+    border: 1px solid #e5e7eb;
+}
+
+.budget-card {
+    background: white;
+    border-radius: 0.75rem;
+    padding: 2rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.budget-estimate {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.budget-amount {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #2563eb;
+}
+
+.budget-label {
+    font-size: 1.125rem;
+    color: #374151;
+    font-weight: 500;
+}
+
+.budget-value {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: #2563eb;
+}
+
+.budget-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.budget-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.budget-item:last-child {
+    border-bottom: none;
+}
+
+/* ===== FORM ACTIONS ===== */
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid #e5e7eb;
+}
+
+/* ===== ITINERARY STYLES ===== */
+.itinerary-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.itinerary-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.itinerary-overview {
+    margin-bottom: 3rem;
+}
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    padding: 2rem;
+}
+
+.overview-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.overview-icon {
+    font-size: 2rem;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 0.75rem;
+    background: #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.overview-label {
+    font-size: 0.875rem;
+    color: #4b5563;
+    margin-bottom: 0.25rem;
+}
+
+.overview-value {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #111827;
+}
+
+/* ===== DAY CARDS ===== */
+.itinerary-days {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.day-card {
+    background: white;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e5e7eb;
+}
+
+.day-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem;
+    background: #f9fafb;
+    border-bottom: 1px solid #e5e7eb;
+    cursor: pointer;
+}
+
+.day-number {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2563eb;
+    width: 3rem;
+    height: 3rem;
+    background: white;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #2563eb;
+}
+
+.day-title {
+    flex: 1;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #111827;
+    margin-left: 1.5rem;
+}
+
+.day-toggle {
+    background: none;
+    border: none;
+    font-size: 1.25rem;
+    cursor: pointer;
+    color: #6b7280;
+    transition: transform 300ms ease;
+}
+
+.day-content {
+    padding: 1.5rem;
+}
+
+/* ===== TIMELINE ===== */
+.timeline {
+    position: relative;
+    padding-left: 2rem;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #e5e7eb;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: calc(-2rem - 5px);
+    top: 0;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #2563eb;
+    border: 2px solid white;
+    box-shadow: 0 0 0 3px #2563eb;
+}
+
+.timeline-time {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #2563eb;
+    margin-bottom: 0.25rem;
+}
+
+.timeline-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 0.25rem;
+}
+
+.timeline-description {
+    color: #4b5563;
+    margin-bottom: 0.5rem;
+}
+
+.timeline-meta {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* ===== TRANSPORT STYLES ===== */
+.transport-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3rem;
+}
+
+.transport-summary {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+}
+
+.summary-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.summary-label {
+    color: #4b5563;
+    font-size: 0.875rem;
+}
+
+.summary-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2563eb;
+}
+
+.transport-filter {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 0.5rem 1.5rem;
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 150ms ease;
+}
+
+.filter-btn:hover {
+    background: #e5e7eb;
+    border-color: #d1d5db;
+}
+
+.filter-btn.active {
+    background: #2563eb;
+    color: white;
+    border-color: #2563eb;
+}
+
+.transport-section {
+    margin-bottom: 3rem;
+}
+
+.transport-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    transition: all 300ms ease;
+}
+
+.transport-card:hover {
+    border-color: #2563eb;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.transport-badge {
+    background: #f3f4f6;
+    color: #374151;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.375rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.transport-price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2563eb;
+}
+
+.transport-route {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 1rem 0;
+    padding: 1rem;
+    background: #f9fafb;
+    border-radius: 0.5rem;
+}
+
+.route-from,
+.route-to {
+    flex: 1;
+}
+
+.route-city {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 0.25rem;
+}
+
+.route-time {
+    font-size: 0.875rem;
+    color: #4b5563;
+}
+
+.route-arrow {
+    font-size: 1.5rem;
+    color: #9ca3af;
+    margin: 0 1.5rem;
+}
+
+.transport-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.detail-item span:first-child {
+    font-size: 0.875rem;
+    color: #4b5563;
+}
+
+.detail-item span:last-child {
+    font-weight: 500;
+    color: #111827;
+}
+
+/* ===== SELECTED ITEMS ===== */
+.selected-transport,
+.selected-hotels {
+    margin-bottom: 3rem;
+}
+
+.selected-items {
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: #f9fafb;
+    border-radius: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.empty-message {
+    color: #9ca3af;
+    text-align: center;
+    font-style: italic;
+    margin: auto;
+}
+
+.transport-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid #e5e7eb;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #111827;
+}
+
+/* ===== HOTEL STYLES ===== */
+.hotels-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3rem;
+}
+
+.hotels-summary {
+    display: flex;
+    gap: 2rem;
+}
+
+.hotels-filters {
+    margin-bottom: 3rem;
+    padding: 2rem;
+}
+
+.filter-group {
+    margin-bottom: 1.5rem;
+}
+
+.filter-group:last-child {
+    margin-bottom: 0;
+}
+
+.filter-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #374151;
+}
+
+.price-range {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.price-range input[type="range"] {
+    width: 100%;
+    height: 6px;
+    background: #e5e7eb;
+    border-radius: 3px;
+    outline: none;
+    -webkit-appearance: none;
+}
+
+.price-range input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    background: #2563eb;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.price-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.875rem;
+    color: #4b5563;
+}
+
+.star-rating-filter {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.star-btn {
+    padding: 0.5rem 1rem;
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 150ms ease;
+}
+
+.star-btn:hover {
+    background: #e5e7eb;
+}
+
+.star-btn.active {
+    background: #2563eb;
+    color: white;
+    border-color: #2563eb;
+}
+
+.amenities-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.city-section {
+    margin-bottom: 3rem;
+}
+
+.city-section:last-child {
+    margin-bottom: 0;
+}
+
+.city-nights {
+    font-size: 0.875rem;
+    color: #4b5563;
+    font-weight: normal;
+    margin-left: 0.5rem;
+}
+
+/* ===== HOTEL CARDS ===== */
+.hotel-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    transition: all 300ms ease;
+}
+
+.hotel-card:hover {
+    border-color: #2563eb;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.hotel-image {
+    height: 200px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hotel-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 300ms ease;
+}
+
+.hotel-card:hover .hotel-image img {
+    transform: scale(1.05);
+}
+
+.hotel-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.375rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+.hotel-content {
+    padding: 1.5rem;
+}
+
+.hotel-name {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    color: #111827;
+}
+
+.hotel-location {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: #4b5563;
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+}
+
+.hotel-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.stars {
+    color: #fbbf24;
+}
+
+.rating {
+    font-size: 0.875rem;
+    color: #4b5563;
+}
+
+.hotel-amenities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.amenity {
+    font-size: 0.75rem;
+    background: #f3f4f6;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.375rem;
+    color: #374151;
+}
+
+.hotel-price {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.price-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.price-label {
+    font-size: 0.875rem;
+    color: #4b5563;
+}
+
+.price-amount {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2563eb;
+}
+
+.hotels-total {
+    padding-top: 1.5rem;
+    border-top: 1px solid #e5e7eb;
+}
+
+.total-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 0.25rem;
+}
+
+.total-details {
+    text-align: right;
+    font-size: 0.875rem;
+    color: #4b5563;
+}
+
+/* ===== SUMMARY PAGE STYLES ===== */
+.summary-header {
+    margin-bottom: 3rem;
+}
+
+.summary-overview {
+    margin-bottom: 3rem;
+}
+
+.summary-total {
+    font-size: 1.5rem;
+    color: #2563eb;
+}
+
+.summary-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.summary-section .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.btn-link {
+    color: #2563eb;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    transition: color 150ms ease;
+}
+
+.btn-link:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+.itinerary-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.itinerary-day {
+    padding: 1rem;
+    background: #f9fafb;
+    border-radius: 0.5rem;
+    border-left: 3px solid #2563eb;
+}
+
+.day-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.day-number {
+    font-weight: 700;
+    color: #2563eb;
+    background: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.375rem;
+    border: 1px solid #2563eb;
+}
+
+.day-title {
+    font-weight: 600;
+    color: #111827;
+}
+
+.day-activities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.activity {
+    font-size: 0.875rem;
+    color: #4b5563;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.activity::before {
+    content: '•';
+    color: #2563eb;
+}
+
+.transport-summary-items,
+.hotels-summary-items {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.transport-item,
+.hotel-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: #f9fafb;
+    border-radius: 0.5rem;
+}
+
+.transport-type,
+.hotel-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.type-icon {
+    font-size: 1.5rem;
+}
+
+.type-name {
+    font-weight: 600;
+    color: #111827;
+}
+
+.type-details,
+.hotel-details {
+    font-size: 0.875rem;
+    color: #4b5563;
+}
+
+.hotel-name {
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 0.25rem;
+}
+
+.transport-cost,
+.hotel-cost {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #2563eb;
+}
+
+.transport-total,
+.hotels-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    border-top: 1px solid #e5e7eb;
+    font-weight: 600;
+    color: #111827;
+}
+
+/* ===== BUDGET BREAKDOWN ===== */
+.budget-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.budget-item {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.budget-category {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.category-name {
+    font-weight: 500;
+    color: #111827;
+}
+
+.category-percent {
+    font-size: 0.875rem;
+    color: #4b5563;
+    margin-left: 0.5rem;
+}
+
+.budget-bar {
+    height: 8px;
+    background: #e5e7eb;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: #2563eb;
+    border-radius: 4px;
+}
+
+.budget-amount {
+    text-align: right;
+    font-weight: 600;
+    color: #111827;
+    min-width: 80px;
+}
+
+.budget-total {
+    padding-top: 1.5rem;
+    border-top: 1px solid #e5e7eb;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    color: #374151;
+}
+
+.total-row.grand-total {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #111827;
+    padding-top: 1rem;
+    border-top: 2px solid #d1d5db;
+}
+
+.summary-options {
+    margin-bottom: 2rem;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.option-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 150ms ease;
+}
+
+.option-item:hover {
+    border-color: #2563eb;
+    background: #f9fafb;
+}
+
+.option-item input[type="checkbox"] {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.option-content {
+    flex: 1;
+}
+
+.option-title {
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 0.25rem;
+}
+
+.option-description {
+    font-size: 0.875rem;
+    color: #4b5563;
+    margin-bottom: 0.25rem;
+}
+
+.option-price {
+    font-weight: 600;
+    color: #2563eb;
+}
+
+.summary-info {
+    margin-bottom: 2rem;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.info-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+.info-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.info-content h4 {
+    font-size: 1.125rem;
+    margin-bottom: 0.25rem;
+    color: #111827;
+}
+
+.info-content p {
+    font-size: 0.875rem;
+    color: #4b5563;
+    margin-bottom: 0;
+}
+
+/* ===== PAYMENT PAGE STYLES ===== */
+.payment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3rem;
+}
+
+.payment-total {
+    text-align: right;
+}
+
+.total-label {
+    display: block;
+    font-size: 0.875rem;
+    color: #4b5563;
+    margin-bottom: 0.25rem;
+}
+
+.total-amount {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: #2563eb;
+}
+
+.payment-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.payment-section {
+    margin-bottom: 2rem;
+}
+
+.order-items {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    color: #374151;
+}
+
+.order-item.total {
+    padding-top: 1rem;
+    border-top: 2px solid #d1d5db;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.payment-methods {
+    margin-top: 1.5rem;
+}
+
+.method-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.method-tab {
+    flex: 1;
+    min-width: 150px;
+    padding: 1rem;
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 150ms ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.method-tab:hover {
+    background: #e5e7eb;
+}
+
+.method-tab.active {
+    background: #2563eb;
+    color: white;
+    border-color: #2563eb;
+}
+
+.method-content {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.method-content.active {
+    display: block;
+}
+
+.upi-apps {
+    margin-top: 1.5rem;
+}
+
+.apps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.upi-app {
+    padding: 1rem;
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: all 150ms ease;
+}
+
+.upi-app:hover {
+    background: #e5e7eb;
+    border-color: #d1d5db;
+}
+
+.upi-app img {
+    width: 2rem;
+    height: 2rem;
+}
+
+.upi-app span {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #374151;
+}
+
+.payment-summary {
+    position: sticky;
+    top: 2rem;
+    height: fit-content;
+}
+
+.summary-card {
+    background: #f9fafb;
+    border-radius: 0.75rem;
+    padding: 2rem;
+    border: 1px solid #e5e7eb;
+}
+
+.trip-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.info-label {
+    font-size: 0.875rem;
+    color: #4b5563;
+}
+
+.info-value {
+    font-weight: 500;
+    color: #111827;
+}
+
+.hotel-summary,
+.transport-summary {
+    margin-bottom: 2rem;
+}
+
+.hotel-summary h4,
+.transport-summary h4 {
+    font-size: 1.125rem;
+    margin-bottom: 1rem;
+    color: #111827;
+}
+
+.hotel-list,
+.transport-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.hotel-list li,
+.transport-list li {
+    font-size: 0.875rem;
+    color: #4b5563;
+    margin-bottom: 0.25rem;
+    padding-left: 1rem;
+    position: relative;
+}
+
+.hotel-list li::before,
+.transport-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #10b981;
+    font-weight: bold;
+}
+
+.payment-security {
+    padding-top: 2rem;
+    border-top: 1px solid #e5e7eb;
+    text-align: center;
+}
+
+.security-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    background: #10b981;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.security-info {
+    font-size: 0.875rem;
+    color: #4b5563;
+}
+
+.loading-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.9);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.loading-overlay.active {
+    display: flex;
+}
+
+.loading-content {
+    text-align: center;
+    max-width: 400px;
+    padding: 3rem;
+    background: white;
+    border-radius: 0.75rem;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.loading-spinner {
+    width: 4rem;
+    height: 4rem;
+    border: 4px solid #e5e7eb;
+    border-top-color: #2563eb;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 1.5rem;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== CONFIRMATION PAGE STYLES ===== */
+.confirmation-hero {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.confirmation-icon {
+    margin-bottom: 2rem;
+}
+
+.icon-circle {
+    width: 8rem;
+    height: 8rem;
+    background: #10b981;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.icon-circle svg {
+    width: 3rem;
+    height: 3rem;
+    stroke: white;
+    stroke-width: 3;
+}
+
+.confirmation-badge {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.confirmation-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+}
+
+.confirmation-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.detail-section {
+    padding: 2rem;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.detail-label {
+    font-size: 0.875rem;
+    color: #4b5563;
+}
+
+.detail-value {
+    font-weight: 500;
+    color: #111827;
+}
+
+.detail-value.amount {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #2563eb;
+}
+
+.hotel-confirmations,
+.transport-confirmations {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.hotel-confirmation,
+.transport-confirmation {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 1.5rem;
+    background: #f9fafb;
+    border-radius: 0.75rem;
+    border: 1px solid #e5e7eb;
+}
+
+.hotel-info h4,
+.transport-type h4 {
+    font-size: 1.125rem;
+    margin-bottom: 0.25rem;
+    color: #111827;
+}
+
+.hotel-dates,
+.timing {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.875rem;
+    color: #4b5563;
+}
+
+.hotel-dates span,
+.timing span {
+    display: block;
+}
+
+.transport-type {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.type-icon {
+    font-size: 2rem;
+}
+
+.next-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.step-item {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+
+.step-number {
+    width: 2.5rem;
+    height: 2.5rem;
+    background: #2563eb;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.step-content h4 {
+    font-size: 1.125rem;
+    margin-bottom: 0.25rem;
+    color: #111827;
+}
+
+.step-content p {
+    color: #4b5563;
+    margin-bottom: 0;
+}
+
+.ai-suggestions {
+    background: linear-gradient(135deg, #eff6ff, white);
+}
+
+.ai-suggestions .card-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.ai-icon {
+    font-size: 1.5rem;
+}
+
+.suggestions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.suggestion-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid #e5e7eb;
+    transition: all 300ms ease;
+}
+
+.suggestion-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.suggestion-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.suggestion-content h4 {
+    font-size: 1.125rem;
+    margin-bottom: 0.25rem;
+    color: #111827;
+}
+
+.suggestion-content p {
+    font-size: 0.875rem;
+    color: #4b5563;
+    margin-bottom: 0;
+}
+
+.confirmation-cta {
+    background: #f9fafb;
+    border-radius: 0.75rem;
+    padding: 3rem;
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.confirmation-cta h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: #111827;
+}
+
+.confirmation-cta p {
+    font-size: 1.125rem;
+    color: #4b5563;
+    margin-bottom: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+/* ===== AI ASSISTANT ===== */
+.ai-assistant {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 350px;
+    height: 500px;
+    background: white;
+    border-radius: 0.75rem;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+    transform: translateY(100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 300ms ease;
+}
+
+.ai-assistant.active {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+}
+
+.ai-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f9fafb;
+    border-radius: 0.75rem 0.75rem 0 0;
+}
+
+.ai-header h4 {
+    margin: 0;
+    color: #111827;
+}
+
+.ai-close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #6b7280;
+    padding: 0;
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.375rem;
+}
+
+.ai-close:hover {
+    background: #f3f4f6;
+}
+
+.ai-messages {
+    flex: 1;
+    padding: 1.5rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.ai-message {
+    display: flex;
+    gap: 1rem;
+    animation: fadeIn 0.3s ease;
+}
+
+.ai-message.ai {
+    flex-direction: row;
+}
+
+.ai-message.user {
+    flex-direction: row-reverse;
+}
+
+.ai-avatar {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.875rem;
+}
+
+.ai-message.ai .ai-avatar {
+    background: #2563eb;
+    color: white;
+}
+
+.ai-message.user .ai-avatar {
+    background: #10b981;
+    color: white;
+}
+
+.ai-content {
+    max-width: 80%;
+}
+
+.ai-message.ai .ai-content {
+    background: #f3f4f6;
+    padding: 1rem;
+    border-radius: 0.75rem 0.75rem 0.75rem 0;
+}
+
+.ai-message.user .ai-content {
+    background: #2563eb;
+    color: white;
+    padding: 1rem;
+    border-radius: 0.75rem 0.75rem 0 0.75rem;
+}
+
+.ai-content p {
+    margin: 0;
+    font-size: 0.875rem;
+}
+
+.ai-time {
+    display: block;
+    font-size: 0.75rem;
+    color: #6b7280;
+    margin-top: 0.25rem;
+}
+
+.ai-message.user .ai-time {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.ai-input {
+    padding: 1.5rem;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.ai-input input {
+    flex: 1;
+    padding: 0.5rem 1rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+}
+
+.ai-input input:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.ai-send {
+    padding: 0.5rem 1.5rem;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 150ms ease;
+}
+
+.ai-send:hover {
+    background: #1d4ed8;
+}
+
+.ai-toggle {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 1.5rem;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    z-index: 999;
+    transition: all 300ms ease;
+}
+
+.ai-toggle:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.ai-icon {
+    font-size: 1.5rem;
+}
+
+.ai-label {
+    font-weight: 500;
+}
+
+/* ===== RESPONSIVE STYLES ===== */
+@media (max-width: 768px) {
+    .navbar-menu {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: white;
+        flex-direction: column;
+        padding: 1.5rem;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        transform: translateY(-100%);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 300ms ease;
+        z-index: 99;
+    }
+    
+    .navbar-menu.active {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+    
+    .navbar-toggle {
+        display: block;
+    }
+    
+    .grid-2,
+    .grid-3,
+    .grid-4 {
+        grid-template-columns: 1fr;
+    }
+    
+    .payment-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .payment-summary {
+        position: static;
+        order: -1;
+    }
+    
+    .confirmation-actions,
+    .cta-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .ai-assistant {
+        width: calc(100% - 2rem * 2);
+        height: 400px;
+        right: 2rem;
+        left: 2rem;
+    }
+    
+    .hotel-confirmation,
+    .transport-confirmation {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .form-actions .btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 1rem;
+    }
+    
+    .page-title {
+        font-size: 1.5rem;
+    }
+    
+    .page-subtitle {
+        font-size: 1rem;
+    }
+    
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .overview-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .overview-item {
+        gap: 1rem;
+    }
+    
+    .ai-assistant {
+        width: calc(100% - 1rem * 2);
+        right: 1rem;
+        left: 1rem;
+        bottom: 1rem;
+    }
+    
+    .ai-toggle {
+        right: 1rem;
+        bottom: 1rem;
+        padding: 0.5rem;
+    }
+    
+    .ai-label {
+        display: none;
+    }
+}
+
+/* ===== MODAL STYLES ===== */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.active {
+    display: flex;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-content {
+    background: white;
+    border-radius: 1rem;
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.modal-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-title {
+    margin: 0;
+    color: #111827;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #6b7280;
+    padding: 0;
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.375rem;
+}
+
+.modal-close:hover {
+    background: #f3f4f6;
+}
+
+.modal-body {
+    padding: 1.5rem;
+}
+
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <span style="color: #2563eb; font-size: 1.5rem;">🏔️</span>
+                <span>Trip Planner India</span>
+            </a>
+            <button class="navbar-toggle">☰</button>
+            <ul class="navbar-menu">
+                <li><a href="index.html" class="navbar-link">Home</a></li>
+                <li><a href="trip-setup.html" class="navbar-link">Plan Trip</a></li>
+                <li><a href="itinerary.html" class="navbar-link">Itinerary</a></li>
+                <li><a href="transport.html" class="navbar-link">Transport</a></li>
+                <li><a href="hotels.html" class="navbar-link active">Hotels</a></li>
+                <li><a href="summary.html" class="navbar-link">Summary</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container section">
+        <!-- Progress Bar -->
+        <div class="setup-progress">
+            <div class="progress-step completed">
+                <div class="step-number">✓</div>
+                <div class="step-label">Trip Setup</div>
+            </div>
+            <div class="progress-step completed">
+                <div class="step-number">✓</div>
+                <div class="step-label">Itinerary</div>
+            </div>
+            <div class="progress-step completed">
+                <div class="step-number">✓</div>
+                <div class="step-label">Transport</div>
+            </div>
+            <div class="progress-step active">
+                <div class="step-number">4</div>
+                <div class="step-label">Hotels</div>
+            </div>
+            <div class="progress-step">
+                <div class="step-number">5</div>
+                <div class="step-label">Summary</div>
+            </div>
+            <div class="progress-step">
+                <div class="step-number">6</div>
+                <div class="step-label">Payment</div>
+            </div>
+        </div>
+
+        <div class="hotels-header">
+            <div>
+                <h1 class="page-title">Select Your Accommodation</h1>
+                <p class="page-subtitle">Choose hotels for your stay in each city</p>
+            </div>
+            <div class="hotels-summary">
+                <div class="summary-item">
+                    <span class="summary-label">Total Nights:</span>
+                    <span class="summary-value" id="totalNights">4</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Selected Cost:</span>
+                    <span class="summary-value" id="hotelsTotal">₹0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="card" style="margin-bottom: 2rem;">
+            <div class="card-body">
+                <div class="flex items-center justify-between">
+                    <div class="stat-item">
+                        <div class="stat-number">2</div>
+                        <div class="stat-label">Cities</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="selectedHotelsCount">0</div>
+                        <div class="stat-label">Hotels Selected</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">4</div>
+                        <div class="stat-label">Total Nights</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">2</div>
+                        <div class="stat-label">Travelers</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="hotels-filters card">
+            <h3 class="card-title">Filter Hotels</h3>
+            <div class="filter-grid">
+                <div class="filter-group">
+                    <label class="filter-label">Price Range</label>
+                    <div class="price-range">
+                        <input type="range" id="priceRange" min="1000" max="20000" value="10000" step="500">
+                        <div class="price-labels">
+                            <span>₹1,000</span>
+                            <span id="currentPrice">₹10,000</span>
+                            <span>₹20,000</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <label class="filter-label">Star Rating</label>
+                    <div class="star-rating-filter">
+                        <button class="star-btn active" data-stars="all">All</button>
+                        <button class="star-btn" data-stars="5">⭐⭐⭐⭐⭐</button>
+                        <button class="star-btn" data-stars="4">⭐⭐⭐⭐</button>
+                        <button class="star-btn" data-stars="3">⭐⭐⭐</button>
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <label class="filter-label">Sort by</label>
+                    <div class="sort-options">
+                        <button class="sort-btn active" data-sort="recommended">Recommended</button>
+                        <button class="sort-btn" data-sort="price-low">Price: Low to High</button>
+                        <button class="sort-btn" data-sort="price-high">Price: High to Low</button>
+                        <button class="sort-btn" data-sort="rating">Rating</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="filter-group">
+                <label class="filter-label">Amenities</label>
+                <div class="amenities-filter">
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="amenity" value="wifi" checked>
+                        <span>WiFi</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="amenity" value="pool">
+                        <span>Swimming Pool</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="amenity" value="spa">
+                        <span>Spa</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="amenity" value="parking">
+                        <span>Parking</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="amenity" value="gym">
+                        <span>Gym</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="amenity" value="restaurant">
+                        <span>Restaurant</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Shimla Hotels -->
+        <div class="city-section">
+            <div class="city-header">
+                <h2 class="section-title">
+                    <span class="section-icon">🏨</span>
+                    Hotels in Shimla
+                    <span class="city-nights">(2 nights)</span>
+                </h2>
+                <div class="city-info">
+                    <span>Check-in: Dec 15, 2024</span>
+                    <span>Check-out: Dec 17, 2024</span>
+                </div>
+            </div>
+            <div class="grid grid-3" id="shimlaHotels">
+                <!-- Hotel cards will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Manali Hotels -->
+        <div class="city-section">
+            <div class="city-header">
+                <h2 class="section-title">
+                    <span class="section-icon">🏨</span>
+                    Hotels in Manali
+                    <span class="city-nights">(2 nights)</span>
+                </h2>
+                <div class="city-info">
+                    <span>Check-in: Dec 17, 2024</span>
+                    <span>Check-out: Dec 19, 2024</span>
+                </div>
+            </div>
+            <div class="grid grid-3" id="manaliHotels">
+                <!-- Hotel cards will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Selected Hotels Summary -->
+        <div class="selected-hotels card">
+            <div class="card-header">
+                <h3 class="card-title">Selected Hotels</h3>
+                <button class="btn btn-sm btn-secondary" id="clearHotelSelection">
+                    Clear All
+                </button>
+            </div>
+            <div class="card-body">
+                <div class="selected-items" id="selectedHotels">
+                    <p class="empty-message">No hotels selected yet. Select hotels from above.</p>
+                </div>
+                <div class="hotels-total">
+                    <div class="total-info">
+                        <span>Total Accommodation Cost:</span>
+                        <span id="selectedHotelTotal">₹0</span>
+                    </div>
+                    <div class="total-details">
+                        <span>For 4 nights × 2 travelers</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="form-actions">
+                    <a href="transport.html" class="btn btn-secondary">
+                        <svg class="icon" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                        </svg>
+                        <span>Back to Transport</span>
+                    </a>
+                    <button class="btn btn-primary" id="saveHotels">
+                        <span>Save & Continue to Summary</span>
+                        <svg class="icon" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Room Selection Modal -->
+        <div id="roomSelectionModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title">Select Room Type</h3>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div id="roomOptions">
+                        <!-- Room options will be loaded here -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" id="cancelRoomSelection">Cancel</button>
+                    <button class="btn btn-primary" id="confirmRoomSelection">Select Room</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-section">
+                <h3>Trip Planner India</h3>
+                <p>AI-powered travel planning for the modern Indian traveler.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="trip-setup.html">Plan a Trip</a></li>
+                    <li><a href="itinerary.html">Itinerary</a></li>
+                    <li><a href="hotels.html">Hotels</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul class="footer-links">
+                    <li><a href="mailto:help@tripplannerindia.com">help@tripplannerindia.com</a></li>
+                    <li><a href="tel:+911800123456">+91 1800-123-456</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Trip Planner India. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- AI Assistant -->
+    <div id="aiAssistant" class="ai-assistant">
+        <div class="ai-header">
+            <h4>🤖 Travel Assistant</h4>
+            <button class="ai-close">&times;</button>
+        </div>
+        <div class="ai-messages">
+            <div class="ai-message ai">
+                <div class="ai-avatar">🤖</div>
+                <div class="ai-content">
+                    <p>Looking for the perfect hotel? I can suggest based on your budget and preferred amenities!</p>
+                </div>
+            </div>
+        </div>
+        <div class="ai-input">
+            <input type="text" placeholder="Ask about hotels, amenities, or locations..." />
+            <button class="ai-send">Send</button>
+        </div>
+    </div>
+
+    <button id="aiAssistantToggle" class="ai-toggle">
+        <span class="ai-icon">🤖</span>
+        <span class="ai-label">AI Assistant</span>
+    </button>
+
+    <script>
+        
+        
+        // Hotel Data
+        const hotelData = {
+            shimla: [
+                {
+                    id: "shimla-hotel-1",
+                    name: "Mountain View Resort",
+                    location: "Near Mall Road, Shimla",
+                    rating: 4.8,
+                    reviews: 124,
+                    stars: 4,
+                    price: 3500,
+                    image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400&h=300&fit=crop",
+                    amenities: ["wifi", "pool", "restaurant", "parking", "spa", "gym"],
+                    description: "Luxury resort with panoramic mountain views",
+                    rooms: [
+                        { type: "Standard Room", price: 3500, capacity: 2, amenities: ["King Bed", "Mountain View", "AC"] },
+                        { type: "Deluxe Suite", price: 5500, capacity: 3, amenities: ["King Bed", "Living Area", "Balcony", "Mountain View"] },
+                        { type: "Family Room", price: 7500, capacity: 4, amenities: ["2 Queen Beds", "Extra Space", "Kitchenette"] }
+                    ]
+                },
+                {
+                    id: "shimla-hotel-2",
+                    name: "Heritage Shimla Hotel",
+                    location: "The Ridge, Shimla",
+                    rating: 4.9,
+                    reviews: 89,
+                    stars: 5,
+                    price: 6500,
+                    image: "https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=400&h=300&fit=crop",
+                    amenities: ["wifi", "restaurant", "spa", "parking", "gym"],
+                    description: "Historic hotel with colonial architecture",
+                    rooms: [
+                        { type: "Heritage Room", price: 6500, capacity: 2, amenities: ["Four-poster Bed", "Period Furniture", "Garden View"] },
+                        { type: "Royal Suite", price: 9500, capacity: 3, amenities: ["Separate Living", "Private Balcony", "Butler Service"] }
+                    ]
+                },
+                {
+                    id: "shimla-hotel-3",
+                    name: "Hilltop Inn",
+                    location: "Jakhu Hills, Shimla",
+                    rating: 4.5,
+                    reviews: 67,
+                    stars: 3,
+                    price: 2200,
+                    image: "https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=400&h=300&fit=crop",
+                    amenities: ["wifi", "restaurant", "parking"],
+                    description: "Cozy inn with breathtaking valley views",
+                    rooms: [
+                        { type: "Standard Room", price: 2200, capacity: 2, amenities: ["Queen Bed", "Valley View"] },
+                        { type: "Superior Room", price: 3200, capacity: 3, amenities: ["King Bed", "Balcony", "Valley View"] }
+                    ]
+                },
+                {
+                    id: "shimla-hotel-4",
+                    name: "Snow Valley Resort",
+                    location: "Kufri, Shimla",
+                    rating: 4.7,
+                    reviews: 92,
+                    stars: 4,
+                    price: 4200,
+                    image: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=400&h=300&fit=crop",
+                    amenities: ["wifi", "pool", "restaurant", "spa", "gym", "parking"],
+                    description: "All-inclusive resort with adventure activities",
+                    rooms: [
+                        { type: "Valley View Room", price: 4200, capacity: 2, amenities: ["King Bed", "Valley View", "Private Deck"] },
+                        { type: "Adventure Suite", price: 5800, capacity: 3, amenities: ["King Bed", "Sofa Bed", "Mountain Gear Storage"] }
+                    ]
+                }
+            ],
+            manali: [
+                {
+                    id: "manali-hotel-1",
+                    name: "River Valley Hotel",
+                    location: "Old Manali",
+                    rating: 4.6,
+                    reviews: 78,
+                    stars: 3,
+                    price: 2500,
+                    image: "https://images.unsplash.com/photo-1568084680786-a84f91d1153c?w=400&h=300&fit=crop",
+                    amenities: ["wifi", "restaurant", "parking"],
+                    description: "Riverside hotel with traditional Himachali architecture",
+                    rooms: [
+                        { type: "River View Room", price: 2500, capacity: 2, amenities: ["King Bed", "River View"] },
+                        { type: "Deluxe Room", price: 3500, capacity: 3, amenities: ["King Bed", "Sofa", "River View"] }
+                    ]
+                },
+                {
+                    id: "manali-hotel-2",
+                    name: "Snowpeak Luxury Resort",
+                    location: "Solang Valley Road",
+                    rating: 4.9,
+                    reviews: 112,
+                    stars: 5,
+                    price: 8500,
+                    image: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=400&h=300&fit=crop",
+                    amenities: ["wifi", "pool", "spa", "gym", "restaurant", "parking"],
+                    description: "Luxury resort with ski-in/ski-out access",
+                    rooms: [
+                        { type: "Mountain View Suite", price: 8500, capacity: 2, amenities: ["King Bed", "Fireplace", "Private Jacuzzi"] },
+                        { type: "Presidential Suite", price: 15000, capacity: 4, amenities: ["2 Bedrooms", "Living Room", "Kitchen", "Private Pool"] }
+                    ]
+                },
+                {
+                    id: "manali-hotel-3",
+                    name: "Apple Orchard Stay",
+                    location: "Naggar, Manali",
+                    rating: 4.4,
+                    reviews: 45,
+                    stars: 3,
+                    price: 1800,
+                    image: "https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?w=400&h=300&fit=crop",
+                    amenities: ["wifi", "restaurant", "parking"],
+                    description: "Traditional homestay in apple orchards",
+                    rooms: [
+                        { type: "Orchard Cottage", price: 1800, capacity: 2, amenities: ["Double Bed", "Garden View", "Private Entrance"] },
+                        { type: "Family Cottage", price: 3200, capacity: 4, amenities: ["2 Rooms", "Kitchenette", "Garden"] }
+                    ]
+                },
+                {
+                    id: "manali-hotel-4",
+                    name: "Himalayan Adventure Lodge",
+                    location: "Vashisht, Manali",
+                    rating: 4.3,
+                    reviews: 56,
+                    stars: 3,
+                    price: 2000,
+                    image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=400&h=300&fit=crop",
+                    amenities: ["wifi", "restaurant", "parking", "gym"],
+                    description: "Adventure-focused lodge with guided tours",
+                    rooms: [
+                        { type: "Adventure Room", price: 2000, capacity: 2, amenities: ["Twin Beds", "Gear Storage"] },
+                        { type: "Explorer Suite", price: 3800, capacity: 3, amenities: ["King Bed", "Extra Bed", "Mountain View"] }
+                    ]
+                }
+            ]
+        };
+
+        // State
+        let selectedHotels = {
+            shimla: null,
+            manali: null
+        };
+        let currentFilters = {
+            maxPrice: 10000,
+            minStars: 0,
+            sortBy: 'recommended',
+            amenities: ['wifi']
+        };
+        let currentHotelForRoomSelection = null;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM loaded, initializing hotels page...');
+            
+            // Initialize hotels
+            renderHotels();
+            
+            // Filter event listeners
+            initFilters();
+            
+            // Initialize buttons
+            initButtons();
+            
+            // Initialize AI Assistant
+            initAIAssistant();
+            
+            // Initialize navbar
+            initNavbar();
+            
+            // Initialize modal
+            initModal();
+            
+            // Load saved selections
+            loadSavedSelections();
+            
+            // Update stats
+            updateStats();
+        });
+
+        function initFilters() {
+            console.log('Initializing filters...');
+            
+            // Price range filter
+            const priceRange = document.getElementById('priceRange');
+            const currentPrice = document.getElementById('currentPrice');
+            
+            if (priceRange && currentPrice) {
+                priceRange.addEventListener('input', function() {
+                    const price = parseInt(this.value);
+                    currentPrice.textContent = `₹${price.toLocaleString('en-IN')}`;
+                    currentFilters.maxPrice = price;
+                    renderHotels();
+                });
+            }
+            
+            // Star rating filter
+            document.querySelectorAll('.star-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove active class from all star buttons
+                    document.querySelectorAll('.star-btn').forEach(b => {
+                        b.classList.remove('active');
+                    });
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Update filter
+                    const stars = this.dataset.stars;
+                    currentFilters.minStars = stars === 'all' ? 0 : parseInt(stars);
+                    renderHotels();
+                });
+            });
+            
+            // Sort options
+            document.querySelectorAll('.sort-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove active class from all sort buttons
+                    document.querySelectorAll('.sort-btn').forEach(b => {
+                        b.classList.remove('active');
+                    });
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Update sort
+                    currentFilters.sortBy = this.dataset.sort;
+                    renderHotels();
+                });
+            });
+            
+            // Amenities filter
+            document.querySelectorAll('input[name="amenity"]').forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const checkedAmenities = Array.from(document.querySelectorAll('input[name="amenity"]:checked'))
+                        .map(cb => cb.value);
+                    currentFilters.amenities = checkedAmenities;
+                    renderHotels();
+                });
+            });
+        }
+
+        function initButtons() {
+            console.log('Initializing buttons...');
+            
+            // Clear all button
+            const clearBtn = document.getElementById('clearHotelSelection');
+            if (clearBtn) {
+                clearBtn.addEventListener('click', clearAllSelections);
+            }
+            
+            // Save and continue button
+            const saveBtn = document.getElementById('saveHotels');
+            if (saveBtn) {
+                saveBtn.addEventListener('click', saveAndContinue);
+            }
+        }
+
+        function initModal() {
+            console.log('Initializing modal...');
+            
+            const modal = document.getElementById('roomSelectionModal');
+            const closeBtn = document.querySelector('.modal-close');
+            const cancelBtn = document.getElementById('cancelRoomSelection');
+            const confirmBtn = document.getElementById('confirmRoomSelection');
+            
+            if (!modal || !closeBtn || !cancelBtn || !confirmBtn) {
+                console.error('Modal elements not found!');
+                return;
+            }
+            
+            // Close modal
+            closeBtn.addEventListener('click', () => {
+                console.log('Closing modal');
+                modal.classList.remove('active');
+            });
+            
+            cancelBtn.addEventListener('click', () => {
+                console.log('Cancelling room selection');
+                modal.classList.remove('active');
+            });
+            
+            // Confirm room selection
+            confirmBtn.addEventListener('click', () => {
+                console.log('Confirming room selection...');
+                const selectedRoom = document.querySelector('input[name="roomType"]:checked');
+                
+                if (selectedRoom && currentHotelForRoomSelection) {
+                    const hotelId = currentHotelForRoomSelection.hotelId;
+                    const city = currentHotelForRoomSelection.city;
+                    const roomType = selectedRoom.value;
+                    
+                    console.log(`Hotel: ${hotelId}, City: ${city}, Room: ${roomType}`);
+                    
+                    // Find the hotel
+                    const hotel = findHotelById(hotelId);
+                    if (hotel) {
+                        console.log('Found hotel:', hotel.name);
+                        const room = hotel.rooms.find(r => r.type === roomType);
+                        if (room) {
+                            console.log('Found room:', room);
+                            
+                            // Update selection
+                            selectedHotels[city] = {
+                                hotel: hotel,
+                                room: room,
+                                nights: city === 'shimla' ? 2 : 2 // 2 nights per city
+                            };
+                            
+                            // Save to localStorage
+                            localStorage.setItem('selectedHotels', JSON.stringify(selectedHotels));
+                            console.log('Saved to localStorage:', selectedHotels[city]);
+                            
+                            // Re-render hotels
+                            renderHotels();
+                            updateSelectedDisplay();
+                            updateStats();
+                            
+                            // Show success message
+                            showToast(`Selected ${hotel.name} - ${room.type}`, 'success');
+                        } else {
+                            console.error('Room not found:', roomType);
+                            showToast('Room not found', 'error');
+                        }
+                    } else {
+                        console.error('Hotel not found:', hotelId);
+                        showToast('Hotel not found', 'error');
+                    }
+                } else {
+                    console.error('No room selected or hotel data missing');
+                    showToast('Please select a room type', 'error');
+                }
+                
+                modal.classList.remove('active');
+            });
+            
+            // Close modal when clicking outside
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    console.log('Clicked outside modal');
+                    modal.classList.remove('active');
+                }
+            });
+        }
+
+        function renderHotels() {
+            console.log('Rendering hotels...');
+            
+            // Render Shimla hotels
+            renderCityHotels('shimla', 'shimlaHotels');
+            
+            // Render Manali hotels
+            renderCityHotels('manali', 'manaliHotels');
+            
+            // Add event listeners to newly rendered hotel cards
+            addHotelEventListeners();
+        }
+
+        function renderCityHotels(city, containerId) {
+            console.log(`Rendering ${city} hotels...`);
+            const container = document.getElementById(containerId);
+            if (!container) {
+                console.error(`Container ${containerId} not found!`);
+                return;
+            }
+            
+            let hotels = [...hotelData[city]];
+            
+            // Apply filters
+            hotels = hotels.filter(hotel => {
+                // Price filter
+                if (hotel.price > currentFilters.maxPrice) return false;
+                
+                // Star rating filter
+                if (currentFilters.minStars > 0 && hotel.stars < currentFilters.minStars) return false;
+                
+                // Amenities filter
+                if (currentFilters.amenities.length > 0) {
+                    const hasAllAmenities = currentFilters.amenities.every(amenity => 
+                        hotel.amenities.includes(amenity)
+                    );
+                    if (!hasAllAmenities) return false;
+                }
+                
+                return true;
+            });
+            
+            // Apply sorting
+            switch(currentFilters.sortBy) {
+                case 'price-low':
+                    hotels.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    hotels.sort((a, b) => b.price - a.price);
+                    break;
+                case 'rating':
+                    hotels.sort((a, b) => b.rating - a.rating);
+                    break;
+                case 'recommended':
+                default:
+                    // Sort by rating first, then price
+                    hotels.sort((a, b) => {
+                        if (b.rating !== a.rating) {
+                            return b.rating - a.rating;
+                        }
+                        return a.price - b.price;
+                    });
+                    break;
+            }
+            
+            // Render hotels
+            container.innerHTML = hotels.map(hotel => createHotelCard(hotel, city)).join('');
+        }
+
+        function addHotelEventListeners() {
+            console.log('Adding hotel event listeners...');
+            
+            // Add event listeners to "Select Hotel" buttons
+            document.querySelectorAll('.select-hotel').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const hotelId = this.dataset.hotelId;
+                    const city = this.dataset.city;
+                    console.log(`Selecting hotel: ${hotelId} in ${city}`);
+                    openRoomSelectionModal(hotelId, city);
+                });
+            });
+            
+            // Add event listeners to "Remove" buttons
+            document.querySelectorAll('.remove-hotel').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const hotelId = this.dataset.hotelId;
+                    console.log(`Removing hotel: ${hotelId}`);
+                    removeHotelSelection(hotelId);
+                });
+            });
+        }
+
+        function createHotelCard(hotel, city) {
+            const isSelected = selectedHotels[city] && selectedHotels[city].hotel.id === hotel.id;
+            const nights = city === 'shimla' ? 2 : 2;
+            const totalPrice = hotel.price * nights * 2; // 2 travelers
+            
+            // Create stars display
+            const stars = '⭐'.repeat(hotel.stars);
+            
+            // Create amenities icons
+            const amenityIcons = {
+                wifi: '📶',
+                pool: '🏊',
+                spa: '💆',
+                parking: '🅿️',
+                gym: '💪',
+                restaurant: '🍽️'
+            };
+            
+            return `
+                <div class="hotel-card ${isSelected ? 'selected' : ''}" data-hotel-id="${hotel.id}">
+                    <div class="hotel-image">
+                        <div class="hotel-image-placeholder" style="background: linear-gradient(135deg, #${Math.floor(Math.random()*16777215).toString(16)}, #${Math.floor(Math.random()*16777215).toString(16)}); height: 200px; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem;">
+                            🏨
+                        </div>
+                        <div class="hotel-badge">${stars}</div>
+                        ${isSelected ? '<div class="selected-badge">✓ Selected</div>' : ''}
+                    </div>
+                    <div class="hotel-content">
+                        <h3 class="hotel-name">${hotel.name}</h3>
+                        <div class="hotel-location">
+                            <span class="location-icon">📍</span>
+                            <span>${hotel.location}</span>
+                        </div>
+                        <div class="hotel-rating">
+                            <span class="stars">${'★'.repeat(Math.floor(hotel.rating))}${hotel.rating % 1 >= 0.5 ? '½' : ''}</span>
+                            <span class="rating">${hotel.rating.toFixed(1)} (${hotel.reviews} reviews)</span>
+                        </div>
+                        <div class="hotel-amenities">
+                            ${hotel.amenities.map(amenity => `
+                                <span class="amenity" title="${amenity}">${amenityIcons[amenity] || '✓'} ${amenity}</span>
+                            `).join('')}
+                        </div>
+                        <div class="hotel-description">
+                            ${hotel.description}
+                        </div>
+                        <div class="hotel-price">
+                            <div class="price-info">
+                                <span class="price-label">₹${hotel.price.toLocaleString('en-IN')}/night × ${nights} nights × 2 travelers</span>
+                                <span class="price-amount">₹${totalPrice.toLocaleString('en-IN')}</span>
+                            </div>
+                            ${isSelected ? 
+                                `<button class="btn btn-outline btn-sm remove-hotel" data-hotel-id="${hotel.id}">
+                                    Remove
+                                </button>` :
+                                `<button class="btn btn-outline btn-sm select-hotel" data-hotel-id="${hotel.id}" data-city="${city}">
+                                    Select Hotel
+                                </button>`
+                            }
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openRoomSelectionModal(hotelId, city) {
+            console.log(`Opening room selection modal for hotel ${hotelId} in ${city}`);
+            
+            const hotel = findHotelById(hotelId);
+            if (!hotel) {
+                console.error(`Hotel ${hotelId} not found!`);
+                showToast('Hotel not found', 'error');
+                return;
+            }
+            
+            currentHotelForRoomSelection = { hotelId, city };
+            const modal = document.getElementById('roomSelectionModal');
+            const roomOptions = document.getElementById('roomOptions');
+            
+            if (!modal || !roomOptions) {
+                console.error('Modal elements not found!');
+                return;
+            }
+            
+            // Render room options
+            roomOptions.innerHTML = hotel.rooms.map((room, index) => `
+                <label class="room-option ${index === 0 ? 'selected' : ''}">
+                    <input type="radio" name="roomType" value="${room.type}" ${index === 0 ? 'checked' : ''}>
+                    <div class="room-content">
+                        <div class="room-header">
+                            <h4>${room.type}</h4>
+                            <div class="room-price">₹${room.price.toLocaleString('en-IN')}/night</div>
+                        </div>
+                        <div class="room-details">
+                            <div class="room-capacity">👥 ${room.capacity} persons</div>
+                            <div class="room-amenities">
+                                ${room.amenities.map(amenity => `<span class="room-amenity">${amenity}</span>`).join('')}
+                            </div>
+                        </div>
+                        <div class="room-total">
+                            Total for ${city === 'shimla' ? 2 : 2} nights × 2 travelers: 
+                            <strong>₹${(room.price * (city === 'shimla' ? 2 : 2) * 2).toLocaleString('en-IN')}</strong>
+                        </div>
+                    </div>
+                </label>
+            `).join('');
+            
+            // Add event listeners to room options
+            roomOptions.querySelectorAll('.room-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove selected class from all options
+                    roomOptions.querySelectorAll('.room-option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    
+                    // Check the radio button
+                    const radio = this.querySelector('input[type="radio"]');
+                    if (radio) {
+                        radio.checked = true;
+                    }
+                });
+            });
+            
+            // Show modal
+            modal.classList.add('active');
+            console.log('Modal shown');
+        }
+
+        function findHotelById(hotelId) {
+            console.log(`Finding hotel by ID: ${hotelId}`);
+            
+            // Search in all cities
+            for (const city of ['shimla', 'manali']) {
+                const hotels = hotelData[city];
+                if (hotels) {
+                    const hotel = hotels.find(h => h.id === hotelId);
+                    if (hotel) {
+                        console.log(`Found hotel in ${city}: ${hotel.name}`);
+                        return hotel;
+                    }
+                }
+            }
+            console.error(`Hotel ${hotelId} not found in any city`);
+            return null;
+        }
+
+        function removeHotelSelection(hotelId) {
+            console.log(`Removing hotel selection: ${hotelId}`);
+            
+            // Find which city has this hotel selected
+            let cityToRemove = null;
+            for (const [city, selection] of Object.entries(selectedHotels)) {
+                if (selection && selection.hotel.id === hotelId) {
+                    cityToRemove = city;
+                    break;
+                }
+            }
+            
+            if (cityToRemove) {
+                selectedHotels[cityToRemove] = null;
+                
+                // Save to localStorage
+                localStorage.setItem('selectedHotels', JSON.stringify(selectedHotels));
+                console.log(`Removed hotel from ${cityToRemove}`);
+                
+                // Re-render hotels
+                renderHotels();
+                updateSelectedDisplay();
+                updateStats();
+                
+                // Show confirmation
+                showToast('Hotel selection removed', 'info');
+            } else {
+                console.error(`Hotel ${hotelId} not found in selected hotels`);
+            }
+        }
+
+        function clearAllSelections() {
+            console.log('Clearing all hotel selections');
+            
+            selectedHotels = {
+                shimla: null,
+                manali: null
+            };
+            
+            localStorage.removeItem('selectedHotels');
+            
+            renderHotels();
+            updateSelectedDisplay();
+            updateStats();
+            
+            showToast('All hotel selections cleared', 'info');
+        }
+
+        function updateSelectedDisplay() {
+            console.log('Updating selected hotels display...');
+            
+            const container = document.getElementById('selectedHotels');
+            const totalElement = document.getElementById('selectedHotelTotal');
+            const hotelsTotalElement = document.getElementById('hotelsTotal');
+            
+            if (!container || !totalElement || !hotelsTotalElement) {
+                console.error('Required display elements not found!');
+                return;
+            }
+            
+            let total = 0;
+            let html = '';
+            let selectedCount = 0;
+            
+            // Check each city
+            const cities = [
+                { key: 'shimla', name: 'Shimla', nights: 2 },
+                { key: 'manali', name: 'Manali', nights: 2 }
+            ];
+            
+            cities.forEach(city => {
+                if (selectedHotels[city.key]) {
+                    const selection = selectedHotels[city.key];
+                    const cityTotal = selection.room.price * city.nights * 2; // 2 travelers
+                    total += cityTotal;
+                    selectedCount++;
+                    
+                    html += `
+                        <div class="selected-hotel-item">
+                            <div class="selected-hotel-icon">🏨</div>
+                            <div class="selected-hotel-details">
+                                <div class="selected-hotel-title">${selection.hotel.name}</div>
+                                <div class="selected-hotel-location">📍 ${selection.hotel.location}</div>
+                                <div class="selected-hotel-info">
+                                    <span>${city.name} • ${city.nights} nights</span>
+                                    <span>${selection.room.type} • ${selection.room.capacity} persons</span>
+                                </div>
+                            </div>
+                            <div class="selected-hotel-price">
+                                <div class="selected-hotel-total">₹${cityTotal.toLocaleString('en-IN')}</div>
+                                <button class="btn btn-sm btn-outline remove-hotel" data-hotel-id="${selection.hotel.id}" style="margin-top: 0.5rem;">
+                                    Remove
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+            
+            if (html === '') {
+                container.innerHTML = '<p class="empty-message">No hotels selected yet. Select hotels from above.</p>';
+            } else {
+                container.innerHTML = html;
+                
+                // Add event listeners to remove buttons
+                container.querySelectorAll('.remove-hotel').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const hotelId = this.dataset.hotelId;
+                        removeHotelSelection(hotelId);
+                    });
+                });
+            }
+            
+            // Update total
+            const formattedTotal = `₹${total.toLocaleString('en-IN')}`;
+            totalElement.textContent = formattedTotal;
+            hotelsTotalElement.textContent = formattedTotal;
+            
+            // Update selected count
+            const selectedCountElement = document.getElementById('selectedHotelsCount');
+            if (selectedCountElement) {
+                selectedCountElement.textContent = selectedCount;
+            }
+            
+            console.log(`Updated display: ${selectedCount} hotels, total: ${formattedTotal}`);
+        }
+
+        function updateStats() {
+            const selectedCount = Object.values(selectedHotels).filter(h => h !== null).length;
+            const selectedCountElement = document.getElementById('selectedHotelsCount');
+            if (selectedCountElement) {
+                selectedCountElement.textContent = selectedCount;
+            }
+        }
+
+        function saveAndContinue() {
+            console.log('Saving and continuing...');
+            
+            // Check if both cities have hotels selected
+            const hasShimlaHotel = selectedHotels.shimla !== null;
+            const hasManaliHotel = selectedHotels.manali !== null;
+            
+            if (!hasShimlaHotel || !hasManaliHotel) {
+                showToast('Please select hotels for both cities', 'error');
+                return;
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('selectedHotels', JSON.stringify(selectedHotels));
+            
+            // Show loading state
+            const btn = document.getElementById('saveHotels');
+            if (btn) {
+                const originalText = btn.innerHTML;
+                btn.innerHTML = `
+                    <div class="loading-spinner" style="width: 20px; height: 20px; border: 2px solid white; border-top-color: transparent; border-radius: 50%; animation: spin 1s linear infinite; display: inline-block; margin-right: 8px;"></div>
+                    <span>Saving...</span>
+                `;
+                btn.disabled = true;
+                
+                // Simulate API call
+                setTimeout(() => {
+                    // Navigate to summary page
+                    window.location.href = 'summary.html';
+                }, 1000);
+            }
+        }
+
+        function loadSavedSelections() {
+            console.log('Loading saved selections...');
+            
+            const saved = localStorage.getItem('selectedHotels');
+            if (saved) {
+                try {
+                    selectedHotels = JSON.parse(saved);
+                    console.log('Loaded saved hotels:', selectedHotels);
+                    
+                    // Re-render hotels and update displays
+                    renderHotels();
+                    updateSelectedDisplay();
+                    updateStats();
+                } catch (e) {
+                    console.error('Error loading saved hotels:', e);
+                }
+            } else {
+                console.log('No saved hotels found');
+            }
+        }
+
+        function showToast(message, type = 'info') {
+            console.log(`Toast [${type}]: ${message}`);
+            
+            // Create toast element
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.innerHTML = `
+                <div class="toast-message">${message}</div>
+                <button class="toast-close">&times;</button>
+            `;
+            
+            // Add styles
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? '#10b981' : type === 'error' ? '#ef4444' : '#3b82f6'};
+                color: white;
+                padding: 12px 16px;
+                border-radius: 8px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                min-width: 300px;
+                z-index: 10000;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                animation: slideIn 0.3s ease;
+            `;
+            
+            const toastStyle = document.createElement('style');
+            toastStyle.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(toastStyle);
+            
+            // Add close button functionality
+            const closeBtn = toast.querySelector('.toast-close');
+            closeBtn.addEventListener('click', () => {
+                toast.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    if (toast.parentNode) {
+                        toast.parentNode.removeChild(toast);
+                    }
+                }, 300);
+            });
+            
+            // Add to document
+            document.body.appendChild(toast);
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (toast.parentNode) {
+                    toast.style.animation = 'slideOut 0.3s ease';
+                    setTimeout(() => {
+                        if (toast.parentNode) {
+                            toast.parentNode.removeChild(toast);
+                        }
+                    }, 300);
+                }
+            }, 5000);
+        }
+
+        function initAIAssistant() {
+            console.log('Initializing AI Assistant...');
+            
+            const aiToggle = document.getElementById('aiAssistantToggle');
+            const aiAssistant = document.getElementById('aiAssistant');
+            const aiClose = document.querySelector('.ai-close');
+            
+            if (aiToggle && aiAssistant && aiClose) {
+                aiToggle.addEventListener('click', () => {
+                    aiAssistant.classList.toggle('active');
+                });
+                
+                aiClose.addEventListener('click', () => {
+                    aiAssistant.classList.remove('active');
+                });
+            }
+            
+            const aiSend = document.querySelector('.ai-send');
+            const aiInput = document.querySelector('.ai-input input');
+            const aiMessages = document.querySelector('.ai-messages');
+            
+            function sendMessage() {
+                const message = aiInput.value.trim();
+                if (!message) return;
+                
+                const userMessage = document.createElement('div');
+                userMessage.className = 'ai-message user';
+                userMessage.innerHTML = `
+                    <div class="ai-avatar">👤</div>
+                    <div class="ai-content">
+                        <p>${message}</p>
+                        <span class="ai-time">${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>
+                    </div>
+                `;
+                aiMessages.appendChild(userMessage);
+                aiInput.value = '';
+                aiMessages.scrollTop = aiMessages.scrollHeight;
+                
+                setTimeout(() => {
+                    const responses = [
+                        "For Shimla, Mountain View Resort offers great mountain views. For heritage lovers, Heritage Shimla Hotel is perfect.",
+                        "In Manali, River Valley Hotel is great for budget travelers. Snowpeak Luxury Resort offers premium amenities.",
+                        "Consider your priorities: Mountain View Resort has a spa and pool, while Hilltop Inn is more budget-friendly.",
+                        "Remember to check hotel amenities. If you need WiFi and parking, filter by those amenities.",
+                        "For families, look for hotels with family rooms or connecting rooms. Mountain View Resort has great family options."
+                    ];
+                    
+                    const aiMessage = document.createElement('div');
+                    aiMessage.className = 'ai-message ai';
+                    aiMessage.innerHTML = `
+                        <div class="ai-avatar">🤖</div>
+                        <div class="ai-content">
+                            <p>${responses[Math.floor(Math.random() * responses.length)]}</p>
+                            <span class="ai-time">${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>
+                        </div>
+                    `;
+                    aiMessages.appendChild(aiMessage);
+                    aiMessages.scrollTop = aiMessages.scrollHeight;
+                }, 1000);
+            }
+            
+            if (aiSend && aiInput) {
+                aiSend.addEventListener('click', sendMessage);
+                aiInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') sendMessage();
+                });
+            }
+        }
+
+        function initNavbar() {
+            console.log('Initializing navbar...');
+            
+            const navbarToggle = document.querySelector('.navbar-toggle');
+            const navbarMenu = document.querySelector('.navbar-menu');
+            
+            if (navbarToggle && navbarMenu) {
+                navbarToggle.addEventListener('click', function() {
+                    navbarMenu.classList.toggle('active');
+                    this.innerHTML = navbarMenu.classList.contains('active') ? '✕' : '☰';
+                });
+            }
+        }
+    </script>
+
+    
+
+    <style>
+        /* Additional styles for hotels page */
+        .stat-item {
+            text-align: center;
+            padding: 0 1rem;
+        }
+        
+        .stat-number {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: #2563eb;
+            margin-bottom: 0.25rem;
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+        
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .sort-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .sort-btn {
+            padding: 0.5rem 1rem;
+            background: #f3f4f6;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 150ms ease;
+        }
+        
+        .sort-btn:hover {
+            background: #e5e7eb;
+        }
+        
+        .sort-btn.active {
+            background: #2563eb;
+            color: white;
+            border-color: #2563eb;
+        }
+        
+        .city-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .city-info {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+        
+        .hotel-card.selected {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+        
+        .hotel-image {
+            position: relative;
+        }
+        
+        .hotel-image-placeholder {
+            border-radius: 0.75rem 0.75rem 0 0;
+        }
+        
+        .selected-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: #10b981;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .hotel-description {
+            font-size: 0.875rem;
+            color: #4b5563;
+            margin: 1rem 0;
+            line-height: 1.5;
+        }
+        
+        .selected-hotel-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .selected-hotel-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .selected-hotel-icon {
+            font-size: 1.5rem;
+            width: 3rem;
+            height: 3rem;
+            background: #f3f4f6;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .selected-hotel-details {
+            flex: 1;
+        }
+        
+        .selected-hotel-title {
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 0.25rem;
+        }
+        
+        .selected-hotel-location {
+            font-size: 0.875rem;
+            color: #4b5563;
+            margin-bottom: 0.5rem;
+        }
+        
+        .selected-hotel-info {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.75rem;
+            color: #6b7280;
+        }
+        
+        .selected-hotel-price {
+            text-align: right;
+        }
+        
+        .selected-hotel-total {
+            font-weight: 700;
+            color: #2563eb;
+            font-size: 1.125rem;
+        }
+        
+        /* Room selection modal styles */
+        .room-option {
+            display: block;
+            padding: 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.5rem;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            transition: all 150ms ease;
+        }
+        
+        .room-option:hover {
+            border-color: #2563eb;
+            background: #f9fafb;
+        }
+        
+        .room-option.selected {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+        
+        .room-option input[type="radio"] {
+            display: none;
+        }
+        
+        .room-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .room-header h4 {
+            margin: 0;
+            color: #111827;
+        }
+        
+        .room-price {
+            font-weight: 700;
+            color: #2563eb;
+        }
+        
+        .room-details {
+            margin-bottom: 0.5rem;
+        }
+        
+        .room-capacity {
+            font-size: 0.875rem;
+            color: #4b5563;
+            margin-bottom: 0.5rem;
+        }
+        
+        .room-amenities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .room-amenity {
+            font-size: 0.75rem;
+            background: #f3f4f6;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.375rem;
+            color: #374151;
+        }
+        
+        .room-total {
+            font-size: 0.875rem;
+            color: #111827;
+            padding-top: 0.5rem;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .modal-footer {
+            padding: 1.5rem;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+    </style>
+</body>
+</html>

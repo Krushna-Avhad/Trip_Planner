@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - Trip Planner India</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        
+        
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+            color: #1f2937;
+            background-color: #f9fafb;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Merriweather', serif;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #111827;
+        }
+
+        h1 { font-size: 2.25rem; }
+        h2 { font-size: 1.875rem; }
+        h3 { font-size: 1.5rem; }
+        h4 { font-size: 1.25rem; }
+        h5 { font-size: 1.125rem; }
+        h6 { font-size: 1rem; }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .section {
+            padding: 3rem 0;
+        }
+
+        /* Progress Bar */
+        .setup-progress {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .setup-progress::before {
+            content: '';
+            position: absolute;
+            top: 1.5rem;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #e5e7eb;
+            z-index: 1;
+        }
+
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-number {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            background: #e5e7eb;
+            color: #4b5563;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            border: 2px solid white;
+        }
+
+        .progress-step.active .step-number {
+            background: #2563eb;
+            color: white;
+        }
+
+        .progress-step.completed .step-number {
+            background: #10b981;
+            color: white;
+        }
+
+        .step-label {
+            font-size: 0.875rem;
+            color: #4b5563;
+            font-weight: 500;
+        }
+
+        .progress-step.active .step-label {
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: all 300ms ease;
+            border: 1px solid #e5e7eb;
+            margin-bottom: 2rem;
+        }
+
+        .card-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            background: #f9fafb;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .card-footer {
+            padding: 1.5rem;
+            border-top: 1px solid #e5e7eb;
+            background: #f9fafb;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: #111827;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 0.5rem;
+            border: none;
+            cursor: pointer;
+            transition: all 150ms ease;
+            gap: 0.5rem;
+            font-family: 'Inter', sans-serif;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-secondary {
+            background: #f3f4f6;
+            color: #374151;
+            border: 1px solid #e5e7eb;
+        }
+
+        .btn-secondary:hover {
+            background: #e5e7eb;
+            border-color: #d1d5db;
+        }
+
+        .btn-success {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .btn-lg {
+            padding: 1rem 2rem;
+            font-size: 1.125rem;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: white;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 0;
+        }
+
+        .navbar-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .navbar-menu {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .navbar-link {
+            color: #374151;
+            font-weight: 500;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.5rem;
+        }
+
+        .navbar-link:hover {
+            color: #2563eb;
+            background: #f3f4f6;
+        }
+
+        .navbar-link.active {
+            color: #2563eb;
+            background: #eff6ff;
+        }
+
+        /* Payment Layout */
+        .payment-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .payment-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Payment Header */
+        .payment-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .payment-amount {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            margin-top: 1rem;
+        }
+
+        .amount-label {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        .amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        /* Payment Methods */
+        .payment-methods {
+            margin-bottom: 2rem;
+        }
+
+        .method-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .method-tab {
+            flex: 1;
+            min-width: 150px;
+            padding: 1rem;
+            background: #f3f4f6;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 150ms ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .method-tab:hover {
+            background: #e5e7eb;
+        }
+
+        .method-tab.active {
+            background: #2563eb;
+            color: white;
+            border-color: #2563eb;
+        }
+
+        .method-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .method-content.active {
+            display: block;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            transition: all 150ms ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-control::placeholder {
+            color: #9ca3af;
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+        }
+
+        .input-with-icon .form-control {
+            padding-left: 3rem;
+        }
+
+        /* UPI Apps */
+        .upi-apps {
+            margin-top: 1.5rem;
+        }
+
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .upi-app {
+            padding: 1rem;
+            background: #f3f4f6;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: all 150ms ease;
+        }
+
+        .upi-app:hover {
+            background: #e5e7eb;
+            border-color: #d1d5db;
+        }
+
+        .upi-app.selected {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: white;
+        }
+
+        .upi-app img {
+            width: 2rem;
+            height: 2rem;
+            object-fit: contain;
+        }
+
+        .upi-app span {
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        /* Order Summary */
+        .order-summary {
+            position: sticky;
+            top: 2rem;
+        }
+
+        .summary-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .summary-body {
+            padding: 1.5rem;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+
+        .summary-label {
+            color: #4b5563;
+        }
+
+        .summary-value {
+            font-weight: 500;
+            color: #111827;
+        }
+
+        .summary-total {
+            padding: 1.5rem;
+            border-top: 2px solid #d1d5db;
+            background: #f9fafb;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .total-row.grand-total {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #111827;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid #d1d5db;
+        }
+
+        /* Trip Details */
+        .trip-details {
+            margin-bottom: 2rem;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .detail-label {
+            font-size: 0.875rem;
+            color: #4b5563;
+        }
+
+        .detail-value {
+            font-weight: 500;
+            color: #111827;
+        }
+
+        /* Payment Security */
+        .payment-security {
+            text-align: center;
+            padding: 1.5rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .security-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #10b981;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .security-info {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        /* Footer */
+        .footer {
+            background: #111827;
+            color: #e5e7eb;
+            padding: 3rem 0 1.5rem;
+            margin-top: auto;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            color: white;
+            font-size: 1.125rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: #d1d5db;
+            transition: color 150ms ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #374151;
+            text-align: center;
+            color: #9ca3af;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 1rem;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-footer {
+            padding: 1.5rem;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes modalSlideIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Loading Spinner */
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #e5e7eb;
+            border-top-color: #2563eb;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        /* Success Animation */
+        .success-animation {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .checkmark {
+            width: 80px;
+            height: 80px;
+            background: #10b981;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            animation: scaleIn 0.5s ease;
+        }
+
+        .checkmark::after {
+            content: '✓';
+            color: white;
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #10b981;
+            color: white;
+            padding: 12px 16px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-width: 300px;
+            z-index: 10000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            animation: slideIn 0.3s ease;
+        }
+
+        .toast-error {
+            background: #ef4444;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .payment-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .order-summary {
+                position: static;
+                order: -1;
+            }
+            
+            .method-tab {
+                min-width: 120px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .method-tabs {
+                flex-direction: column;
+            }
+            
+            .method-tab {
+                width: 100%;
+            }
+            
+            .apps-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <span style="color: #2563eb; font-size: 1.5rem;">🏔️</span>
+                <span>Trip Planner India</span>
+            </a>
+            <ul class="navbar-menu">
+                <li><a href="index.html" class="navbar-link">Home</a></li>
+                <li><a href="trip-setup.html" class="navbar-link">Plan Trip</a></li>
+                <li><a href="summary.html" class="navbar-link">Summary</a></li>
+                <li><a href="payment.html" class="navbar-link active">Payment</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container section">
+        <!-- Progress Bar -->
+        <div class="setup-progress">
+            <div class="progress-step completed">
+                <div class="step-number">✓</div>
+                <div class="step-label">Trip Setup</div>
+            </div>
+            <div class="progress-step completed">
+                <div class="step-number">✓</div>
+                <div class="step-label">Itinerary</div>
+            </div>
+            <div class="progress-step completed">
+                <div class="step-number">✓</div>
+                <div class="step-label">Transport</div>
+            </div>
+            <div class="progress-step completed">
+                <div class="step-number">✓</div>
+                <div class="step-label">Hotels</div>
+            </div>
+            <div class="progress-step completed">
+                <div class="step-number">✓</div>
+                <div class="step-label">Summary</div>
+            </div>
+            <div class="progress-step active">
+                <div class="step-number">6</div>
+                <div class="step-label">Payment</div>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <div class="payment-header">
+            <h1 class="page-title">Complete Your Booking</h1>
+            <p class="page-subtitle">Secure payment for your amazing trip</p>
+            <div class="payment-amount">
+                <div class="amount-label">Total Amount to Pay</div>
+                <div class="amount" id="totalAmount">₹0</div>
+            </div>
+        </div>
+
+        <div class="payment-layout">
+            <!-- Left Column: Payment Methods -->
+            <div class="payment-section">
+                <!-- Payment Methods -->
+                <div class="payment-methods card">
+                    <div class="card-header">
+                        <h3 class="card-title">💳 Select Payment Method</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="method-tabs">
+                            <button class="method-tab active" data-method="card">
+                                <span>💳</span> Credit/Debit Card
+                            </button>
+                            <button class="method-tab" data-method="upi">
+                                <span>📱</span> UPI
+                            </button>
+                            <button class="method-tab" data-method="netbanking">
+                                <span>🏦</span> Net Banking
+                            </button>
+                            <button class="method-tab" data-method="wallet">
+                                <span>👛</span> Wallet
+                            </button>
+                        </div>
+
+                        <!-- Card Payment Form -->
+                        <div class="method-content active" id="cardForm">
+                            <form id="cardPaymentForm">
+                                <div class="form-group">
+                                    <label class="form-label">Card Number</label>
+                                    <div class="input-with-icon">
+                                        <span class="input-icon">💳</span>
+                                        <input type="text" class="form-control" id="cardNumber" 
+                                               placeholder="1234 5678 9012 3456" maxlength="19"
+                                               required>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Expiry Date</label>
+                                        <input type="text" class="form-control" id="expiryDate" 
+                                               placeholder="MM/YY" maxlength="5" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">CVV</label>
+                                        <input type="password" class="form-control" id="cvv" 
+                                               placeholder="123" maxlength="3" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Cardholder Name</label>
+                                    <input type="text" class="form-control" id="cardholderName" 
+                                           placeholder="John Doe" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="saveCard">
+                                        Save this card for future payments
+                                    </label>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- UPI Payment Form -->
+                        <div class="method-content" id="upiForm">
+                            <div class="form-group">
+                                <label class="form-label">Enter UPI ID</label>
+                                <div class="input-with-icon">
+                                    <span class="input-icon">📱</span>
+                                    <input type="text" class="form-control" id="upiId" 
+                                           placeholder="yourname@upi" required>
+                                </div>
+                            </div>
+
+                            <div class="upi-apps">
+                                <label class="form-label">Or select UPI app</label>
+                                <div class="apps-grid">
+                                    <div class="upi-app" data-app="googlepay">
+                                        <div style="width: 32px; height: 32px; background: linear-gradient(45deg, #5F6368, #EA4335, #FBBC05, #34A853); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">GP</div>
+                                        <span>Google Pay</span>
+                                    </div>
+                                    <div class="upi-app" data-app="phonepay">
+                                        <div style="width: 32px; height: 32px; background: #5F259F; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">PP</div>
+                                        <span>PhonePe</span>
+                                    </div>
+                                    <div class="upi-app" data-app="paytm">
+                                        <div style="width: 32px; height: 32px; background: #00BAF2; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">PT</div>
+                                        <span>Paytm</span>
+                                    </div>
+                                    <div class="upi-app" data-app="amazonpay">
+                                        <div style="width: 32px; height: 32px; background: #FF9900; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">AP</div>
+                                        <span>Amazon Pay</span>
+                                    </div>
+                                    <div class="upi-app" data-app="bhim">
+                                        <div style="width: 32px; height: 32px; background: #3B5998; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">BH</div>
+                                        <span>BHIM</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Net Banking Form -->
+                        <div class="method-content" id="netbankingForm">
+                            <div class="form-group">
+                                <label class="form-label">Select Bank</label>
+                                <select class="form-control" id="bankSelect">
+                                    <option value="">Select your bank</option>
+                                    <option value="sbi">State Bank of India</option>
+                                    <option value="hdfc">HDFC Bank</option>
+                                    <option value="icici">ICICI Bank</option>
+                                    <option value="axis">Axis Bank</option>
+                                    <option value="kotak">Kotak Mahindra Bank</option>
+                                    <option value="pnb">Punjab National Bank</option>
+                                    <option value="yes">Yes Bank</option>
+                                    <option value="indusind">IndusInd Bank</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Wallet Form -->
+                        <div class="method-content" id="walletForm">
+                            <div class="form-group">
+                                <label class="form-label">Select Wallet</label>
+                                <div class="apps-grid">
+                                    <div class="upi-app" data-app="paytm">
+                                        <div style="width: 32px; height: 32px; background: #00BAF2; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">PT</div>
+                                        <span>Paytm</span>
+                                    </div>
+                                    <div class="upi-app" data-app="amazonpay">
+                                        <div style="width: 32px; height: 32px; background: #FF9900; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">AP</div>
+                                        <span>Amazon Pay</span>
+                                    </div>
+                                    <div class="upi-app" data-app="mobikwik">
+                                        <div style="width: 32px; height: 32px; background: #E31937; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">MK</div>
+                                        <span>MobiKwik</span>
+                                    </div>
+                                    <div class="upi-app" data-app="freecharge">
+                                        <div style="width: 32px; height: 32px; background: #FF326A; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">FC</div>
+                                        <span>Freecharge</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="contact-info card">
+                    <div class="card-header">
+                        <h3 class="card-title">📧 Contact Information</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="contactForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">First Name</label>
+                                    <input type="text" class="form-control" id="firstName" 
+                                           placeholder="John" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" id="lastName" 
+                                           placeholder="Doe" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Email Address</label>
+                                <div class="input-with-icon">
+                                    <span class="input-icon">✉️</span>
+                                    <input type="email" class="form-control" id="email" 
+                                           placeholder="john@example.com" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Phone Number</label>
+                                <div class="input-with-icon">
+                                    <span class="input-icon">📞</span>
+                                    <input type="tel" class="form-control" id="phone" 
+                                           placeholder="+91 9876543210" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="sendUpdates" checked>
+                                    Send booking updates via WhatsApp
+                                </label>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Order Summary -->
+            <div class="order-summary">
+                <div class="card">
+                    <div class="summary-header">
+                        <h3 class="card-title">📋 Order Summary</h3>
+                    </div>
+                    
+                    <div class="trip-details summary-body">
+                        <div class="detail-item">
+                            <div class="detail-label">Trip</div>
+                            <div class="detail-value" id="tripName">Shimla-Manali Adventure</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Duration</div>
+                            <div class="detail-value" id="tripDuration">5 Days</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Travelers</div>
+                            <div class="detail-value" id="travelersCount">2 Adults</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Dates</div>
+                            <div class="detail-value" id="tripDates">Dec 15 - Dec 19, 2024</div>
+                        </div>
+                    </div>
+
+                    <div class="summary-body">
+                        <h4 style="margin-bottom: 1rem; color: #111827;">Cost Breakdown</h4>
+                        
+                        <div class="summary-item">
+                            <span class="summary-label">Transport</span>
+                            <span class="summary-value" id="transportCost">₹0</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Accommodation</span>
+                            <span class="summary-value" id="accommodationCost">₹0</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Add-ons</span>
+                            <span class="summary-value" id="addonsCost">₹0</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Subtotal</span>
+                            <span class="summary-value" id="subtotalCost">₹0</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">GST (18%)</span>
+                            <span class="summary-value" id="taxCost">₹0</span>
+                        </div>
+                    </div>
+
+                    <div class="summary-total">
+                        <div class="total-row grand-total">
+                            <span>Total Amount</span>
+                            <span id="grandTotal">₹0</span>
+                        </div>
+                    </div>
+
+                    <div class="payment-security">
+                        <div class="security-badge">
+                            <span>🔒</span>
+                            <span>Secure Payment</span>
+                        </div>
+                        <p class="security-info">
+                            Your payment is secured with 256-bit SSL encryption. We don't store your card details.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons" style="margin-top: 1.5rem;">
+                    <button class="btn btn-secondary btn-full" id="backButton">
+                        <span>←</span> Back to Summary
+                    </button>
+                    <button class="btn btn-success btn-full btn-lg" id="payNowButton" style="margin-top: 1rem;">
+                        <span>💳</span> Pay Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Payment Processing Modal -->
+    <div class="modal" id="processingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Processing Payment</h3>
+            </div>
+            <div class="modal-body">
+                <div class="loading-spinner"></div>
+                <p style="text-align: center; margin-top: 1.5rem; color: #4b5563;">
+                    Please wait while we process your payment. Do not close this window.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="success-animation">
+                    <div class="checkmark"></div>
+                    <h3 style="margin-bottom: 1rem; color: #10b981;">Payment Successful!</h3>
+                    <p style="color: #4b5563; margin-bottom: 1.5rem;">
+                        Your booking has been confirmed. Booking details have been sent to your email.
+                    </p>
+                    <div class="booking-details" style="text-align: left; background: #f9fafb; padding: 1.5rem; border-radius: 0.75rem; margin-bottom: 1.5rem;">
+                        <h4 style="margin-bottom: 1rem; color: #111827;">Booking Details</h4>
+                        <p><strong>Booking ID:</strong> <span id="bookingId">TPI-2024-001234</span></p>
+                        <p><strong>Amount Paid:</strong> <span id="paidAmount">₹0</span></p>
+                        <p><strong>Payment Method:</strong> <span id="paymentMethod">Credit Card</span></p>
+                        <p><strong>Transaction ID:</strong> <span id="transactionId">TXN001234567890</span></p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="downloadInvoice">
+                    <span>📄</span> Download Invoice
+                </button>
+                <button class="btn btn-primary" id="viewBooking">
+                    <span>👁️</span> View Booking
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-section">
+                <h3>Trip Planner India</h3>
+                <p>AI-powered travel planning for the modern Indian traveler.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="trip-setup.html">Plan a Trip</a></li>
+                    <li><a href="summary.html">Summary</a></li>
+                    <li><a href="payment.html">Payment</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul class="footer-links">
+                    <li><a href="mailto:help@tripplannerindia.com">help@tripplannerindia.com</a></li>
+                    <li><a href="tel:+911800123456">+91 1800-123-456</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Trip Planner India. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Payment Data
+        let paymentData = null;
+        let currentPaymentMethod = 'card';
+        let selectedUPIApp = null;
+        let selectedWallet = null;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Loading payment page...');
+            
+            // Load payment data from localStorage
+            loadPaymentData();
+            
+            // Initialize event listeners
+            initEventListeners();
+            
+            // Initialize form validation
+            initFormValidation();
+        });
+
+        function loadPaymentData() {
+            console.log('Loading payment data...');
+            
+            // Try multiple possible data sources
+            const dataSources = ['paymentData', 'completeTripData', 'tripTotal'];
+            
+            for (const source of dataSources) {
+                const data = localStorage.getItem(source);
+                if (data) {
+                    try {
+                        if (source === 'paymentData') {
+                            paymentData = JSON.parse(data);
+                            console.log('Loaded payment data:', paymentData);
+                            renderOrderSummary();
+                            break;
+                        } else if (source === 'completeTripData') {
+                            const tripData = JSON.parse(data);
+                            // Convert to payment data format
+                            paymentData = {
+                                tripDetails: {
+                                    destinations: tripData.destinations || ['Shimla', 'Manali'],
+                                    duration: tripData.duration || 5,
+                                    travelers: tripData.travelers || 2,
+                                    dates: {
+                                        start: tripData.startDate || '2024-12-15',
+                                        end: tripData.endDate || '2024-12-19'
+                                    }
+                                },
+                                totals: {
+                                    transportTotal: tripData.transportTotal || 20000,
+                                    hotelsTotal: tripData.hotelsTotal || 24000,
+                                    addonsTotal: tripData.addonsTotal || 0,
+                                    subtotal: tripData.totalAmount / 1.18 || 0,
+                                    taxes: tripData.totalAmount * 0.18 / 1.18 || 0,
+                                    grandTotal: tripData.totalAmount || 44000
+                                }
+                            };
+                            console.log('Converted trip data to payment data:', paymentData);
+                            renderOrderSummary();
+                            break;
+                        } else if (source === 'tripTotal') {
+                            const total = parseFloat(data) || 44000;
+                            paymentData = {
+                                totals: {
+                                    grandTotal: total,
+                                    subtotal: total / 1.18,
+                                    taxes: total * 0.18 / 1.18,
+                                    transportTotal: total * 0.45,
+                                    hotelsTotal: total * 0.45,
+                                    addonsTotal: total * 0.10
+                                }
+                            };
+                            renderOrderSummary();
+                            break;
+                        }
+                    } catch (e) {
+                        console.error(`Error loading data from ${source}:`, e);
+                    }
+                }
+            }
+            
+            // If still no data, use defaults
+            if (!paymentData) {
+                console.log('No payment data found, using defaults');
+                paymentData = {
+                    tripDetails: {
+                        destinations: ['Shimla', 'Manali'],
+                        duration: 5,
+                        travelers: 2,
+                        dates: {
+                            start: '2024-12-15',
+                            end: '2024-12-19'
+                        }
+                    },
+                    totals: {
+                        transportTotal: 20000,
+                        hotelsTotal: 24000,
+                        addonsTotal: 0,
+                        subtotal: 37288,
+                        taxes: 6712,
+                        grandTotal: 44000
+                    }
+                };
+                renderOrderSummary();
+            }
+        }
+
+        function initEventListeners() {
+            // Payment method tabs
+            document.querySelectorAll('.method-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Remove active class from all tabs
+                    document.querySelectorAll('.method-tab').forEach(t => {
+                        t.classList.remove('active');
+                    });
+                    
+                    // Add active class to clicked tab
+                    this.classList.add('active');
+                    
+                    // Get method type
+                    currentPaymentMethod = this.dataset.method;
+                    
+                    // Hide all method content
+                    document.querySelectorAll('.method-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    
+                    // Show selected method content
+                    document.getElementById(`${currentPaymentMethod}Form`).classList.add('active');
+                    
+                    // Update payment button text
+                    updatePayButtonText();
+                });
+            });
+            
+            // UPI app selection
+            document.querySelectorAll('.upi-app').forEach(app => {
+                app.addEventListener('click', function() {
+                    // Remove selected class from all apps
+                    document.querySelectorAll('.upi-app').forEach(a => {
+                        a.classList.remove('selected');
+                    });
+                    
+                    // Add selected class to clicked app
+                    this.classList.add('selected');
+                    
+                    // Set selected app
+                    const appType = this.dataset.app;
+                    if (currentPaymentMethod === 'upi') {
+                        selectedUPIApp = appType;
+                        document.getElementById('upiId').value = `${appType}@upi`;
+                    } else if (currentPaymentMethod === 'wallet') {
+                        selectedWallet = appType;
+                    }
+                });
+            });
+            
+            // Card input formatting
+            document.getElementById('cardNumber').addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+                let formatted = '';
+                for (let i = 0; i < value.length; i++) {
+                    if (i > 0 && i % 4 === 0) formatted += ' ';
+                    formatted += value[i];
+                }
+                e.target.value = formatted;
+            });
+            
+            document.getElementById('expiryDate').addEventListener('input', function(e) {
+                let value = e.target.value.replace(/[^0-9]/gi, '');
+                if (value.length >= 2) {
+                    value = value.substring(0, 2) + '/' + value.substring(2);
+                }
+                e.target.value = value.substring(0, 5);
+            });
+            
+            document.getElementById('cvv').addEventListener('input', function(e) {
+                e.target.value = e.target.value.replace(/[^0-9]/gi, '').substring(0, 3);
+            });
+            
+            // Back button
+            document.getElementById('backButton').addEventListener('click', function() {
+                window.location.href = 'summary.html';
+            });
+            
+            // Pay now button
+            document.getElementById('payNowButton').addEventListener('click', function() {
+                processPayment();
+            });
+            
+            // Success modal buttons
+            document.getElementById('downloadInvoice').addEventListener('click', function() {
+                downloadInvoice();
+            });
+            
+            document.getElementById('viewBooking').addEventListener('click', function() {
+                window.location.href = 'confirmation.html';
+            });
+            
+            // Auto-fill contact form with saved data
+            autoFillContactForm();
+        }
+
+        function initFormValidation() {
+            // Real-time validation for card number
+            document.getElementById('cardNumber').addEventListener('blur', function() {
+                const cardNumber = this.value.replace(/\s+/g, '');
+                if (cardNumber.length < 16) {
+                    showInputError(this, 'Invalid card number');
+                } else {
+                    clearInputError(this);
+                }
+            });
+            
+            // Real-time validation for expiry date
+            document.getElementById('expiryDate').addEventListener('blur', function() {
+                const value = this.value;
+                if (!/^\d{2}\/\d{2}$/.test(value)) {
+                    showInputError(this, 'Invalid expiry date');
+                } else {
+                    const [month, year] = value.split('/').map(Number);
+                    const currentYear = new Date().getFullYear() % 100;
+                    const currentMonth = new Date().getMonth() + 1;
+                    
+                    if (month < 1 || month > 12) {
+                        showInputError(this, 'Invalid month');
+                    } else if (year < currentYear || (year === currentYear && month < currentMonth)) {
+                        showInputError(this, 'Card expired');
+                    } else {
+                        clearInputError(this);
+                    }
+                }
+            });
+            
+            // Real-time validation for CVV
+            document.getElementById('cvv').addEventListener('blur', function() {
+                if (this.value.length < 3) {
+                    showInputError(this, 'Invalid CVV');
+                } else {
+                    clearInputError(this);
+                }
+            });
+            
+            // Real-time validation for email
+            document.getElementById('email').addEventListener('blur', function() {
+                const email = this.value;
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    showInputError(this, 'Invalid email address');
+                } else {
+                    clearInputError(this);
+                }
+            });
+            
+            // Real-time validation for phone
+            document.getElementById('phone').addEventListener('blur', function() {
+                const phone = this.value.replace(/\D/g, '');
+                if (phone.length < 10) {
+                    showInputError(this, 'Invalid phone number');
+                } else {
+                    clearInputError(this);
+                }
+            });
+        }
+
+        function autoFillContactForm() {
+            // Try to load saved contact info
+            const savedContact = localStorage.getItem('contactInfo');
+            if (savedContact) {
+                try {
+                    const contact = JSON.parse(savedContact);
+                    document.getElementById('firstName').value = contact.firstName || '';
+                    document.getElementById('lastName').value = contact.lastName || '';
+                    document.getElementById('email').value = contact.email || '';
+                    document.getElementById('phone').value = contact.phone || '';
+                } catch (e) {
+                    console.error('Error loading contact info:', e);
+                }
+            }
+            
+            // Auto-save contact info on input
+            const contactInputs = ['firstName', 'lastName', 'email', 'phone'];
+            contactInputs.forEach(id => {
+                document.getElementById(id).addEventListener('input', function() {
+                    saveContactInfo();
+                });
+            });
+        }
+
+        function saveContactInfo() {
+            const contactInfo = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value
+            };
+            localStorage.setItem('contactInfo', JSON.stringify(contactInfo));
+        }
+
+        function renderOrderSummary() {
+            if (!paymentData || !paymentData.totals) {
+                console.error('No payment data to render');
+                return;
+            }
+            
+            const totals = paymentData.totals;
+            const details = paymentData.tripDetails;
+            
+            // Update total amount display
+            document.getElementById('totalAmount').textContent = `₹${totals.grandTotal.toLocaleString('en-IN')}`;
+            document.getElementById('grandTotal').textContent = `₹${totals.grandTotal.toLocaleString('en-IN')}`;
+            
+            // Update cost breakdown
+            document.getElementById('transportCost').textContent = `₹${totals.transportTotal.toLocaleString('en-IN')}`;
+            document.getElementById('accommodationCost').textContent = `₹${totals.hotelsTotal.toLocaleString('en-IN')}`;
+            document.getElementById('addonsCost').textContent = `₹${totals.addonsTotal.toLocaleString('en-IN')}`;
+            document.getElementById('subtotalCost').textContent = `₹${Math.round(totals.subtotal).toLocaleString('en-IN')}`;
+            document.getElementById('taxCost').textContent = `₹${Math.round(totals.taxes).toLocaleString('en-IN')}`;
+            
+            // Update trip details
+            if (details) {
+                const tripName = details.destinations ? details.destinations.join(' - ') : 'Shimla-Manali Adventure';
+                const duration = details.duration ? `${details.duration} Days` : '5 Days';
+                const travelers = details.travelers ? `${details.travelers} Adults` : '2 Adults';
+                
+                let tripDates = 'Dec 15 - Dec 19, 2024';
+                if (details.dates) {
+                    const startDate = formatDate(details.dates.start);
+                    const endDate = formatDate(details.dates.end);
+                    tripDates = `${startDate} - ${endDate}`;
+                }
+                
+                document.getElementById('tripName').textContent = tripName;
+                document.getElementById('tripDuration').textContent = duration;
+                document.getElementById('travelersCount').textContent = travelers;
+                document.getElementById('tripDates').textContent = tripDates;
+            }
+        }
+
+        function updatePayButtonText() {
+            const button = document.getElementById('payNowButton');
+            let text = 'Pay Now';
+            let icon = '💳';
+            
+            switch(currentPaymentMethod) {
+                case 'card':
+                    text = 'Pay with Card';
+                    icon = '💳';
+                    break;
+                case 'upi':
+                    text = 'Pay via UPI';
+                    icon = '📱';
+                    break;
+                case 'netbanking':
+                    text = 'Pay via Net Banking';
+                    icon = '🏦';
+                    break;
+                case 'wallet':
+                    text = 'Pay with Wallet';
+                    icon = '👛';
+                    break;
+            }
+            
+            button.innerHTML = `<span>${icon}</span> ${text}`;
+        }
+
+        function validateForms() {
+            let isValid = true;
+            const errors = [];
+            
+            // Validate contact form
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            
+            if (!firstName) {
+                errors.push('First name is required');
+                showInputError(document.getElementById('firstName'), 'Required field');
+                isValid = false;
+            }
+            
+            if (!lastName) {
+                errors.push('Last name is required');
+                showInputError(document.getElementById('lastName'), 'Required field');
+                isValid = false;
+            }
+            
+            if (!email) {
+                errors.push('Email is required');
+                showInputError(document.getElementById('email'), 'Required field');
+                isValid = false;
+            } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                errors.push('Invalid email address');
+                showInputError(document.getElementById('email'), 'Invalid email');
+                isValid = false;
+            }
+            
+            if (!phone) {
+                errors.push('Phone number is required');
+                showInputError(document.getElementById('phone'), 'Required field');
+                isValid = false;
+            } else if (phone.replace(/\D/g, '').length < 10) {
+                errors.push('Invalid phone number');
+                showInputError(document.getElementById('phone'), 'Invalid phone');
+                isValid = false;
+            }
+            
+            // Validate payment method specific forms
+            switch(currentPaymentMethod) {
+                case 'card':
+                    const cardNumber = document.getElementById('cardNumber').value.replace(/\s+/g, '');
+                    const expiryDate = document.getElementById('expiryDate').value;
+                    const cvv = document.getElementById('cvv').value;
+                    const cardholderName = document.getElementById('cardholderName').value.trim();
+                    
+                    if (!cardNumber || cardNumber.length < 16) {
+                        errors.push('Invalid card number');
+                        showInputError(document.getElementById('cardNumber'), 'Invalid card number');
+                        isValid = false;
+                    }
+                    
+                    if (!expiryDate || !/^\d{2}\/\d{2}$/.test(expiryDate)) {
+                        errors.push('Invalid expiry date');
+                        showInputError(document.getElementById('expiryDate'), 'Invalid expiry date');
+                        isValid = false;
+                    }
+                    
+                    if (!cvv || cvv.length < 3) {
+                        errors.push('Invalid CVV');
+                        showInputError(document.getElementById('cvv'), 'Invalid CVV');
+                        isValid = false;
+                    }
+                    
+                    if (!cardholderName) {
+                        errors.push('Cardholder name is required');
+                        showInputError(document.getElementById('cardholderName'), 'Required field');
+                        isValid = false;
+                    }
+                    break;
+                    
+                case 'upi':
+                    const upiId = document.getElementById('upiId').value.trim();
+                    if (!upiId || !upiId.includes('@')) {
+                        errors.push('Invalid UPI ID');
+                        showInputError(document.getElementById('upiId'), 'Invalid UPI ID');
+                        isValid = false;
+                    }
+                    break;
+                    
+                case 'netbanking':
+                    const bankSelect = document.getElementById('bankSelect').value;
+                    if (!bankSelect) {
+                        errors.push('Please select a bank');
+                        isValid = false;
+                    }
+                    break;
+                    
+                case 'wallet':
+                    if (!selectedWallet) {
+                        errors.push('Please select a wallet');
+                        isValid = false;
+                    }
+                    break;
+            }
+            
+            if (!isValid) {
+                const errorMessage = errors.length > 0 ? errors[0] : 'Please fill all required fields correctly';
+                showToast(errorMessage, 'error');
+            }
+            
+            return isValid;
+        }
+
+        function processPayment() {
+            console.log('Processing payment...');
+            
+            // Validate forms
+            if (!validateForms()) {
+                return;
+            }
+            
+            // Save contact info
+            saveContactInfo();
+            
+            // Show processing modal
+            document.getElementById('processingModal').classList.add('active');
+            
+            // Disable pay button
+            const payButton = document.getElementById('payNowButton');
+            payButton.disabled = true;
+            payButton.innerHTML = '<span>⏳</span> Processing...';
+            
+            // Simulate payment processing
+            setTimeout(() => {
+                // Hide processing modal
+                document.getElementById('processingModal').classList.remove('active');
+                
+                // Generate booking details
+                const bookingId = generateBookingId();
+                const transactionId = generateTransactionId();
+                const paidAmount = paymentData.totals.grandTotal;
+                
+                // Update success modal
+                document.getElementById('bookingId').textContent = bookingId;
+                document.getElementById('paidAmount').textContent = `₹${paidAmount.toLocaleString('en-IN')}`;
+                document.getElementById('paymentMethod').textContent = getPaymentMethodText();
+                document.getElementById('transactionId').textContent = transactionId;
+                
+                // Save booking to localStorage
+                saveBooking(bookingId, transactionId, paidAmount);
+                
+                // Show success modal
+                setTimeout(() => {
+                    document.getElementById('successModal').classList.add('active');
+                }, 500);
+                
+            }, 3000); // Simulate 3 second payment processing
+        }
+
+        function getPaymentMethodText() {
+            switch(currentPaymentMethod) {
+                case 'card': return 'Credit/Debit Card';
+                case 'upi': return `UPI (${selectedUPIApp || document.getElementById('upiId').value})`;
+                case 'netbanking': 
+                    const bankSelect = document.getElementById('bankSelect');
+                    return `Net Banking (${bankSelect.options[bankSelect.selectedIndex].text})`;
+                case 'wallet': return `Wallet (${selectedWallet})`;
+                default: return 'Payment';
+            }
+        }
+
+        function generateBookingId() {
+            const timestamp = new Date().getTime();
+            const random = Math.floor(Math.random() * 10000);
+            return `TPI-${new Date().getFullYear()}-${random.toString().padStart(6, '0')}`;
+        }
+
+        function generateTransactionId() {
+            const timestamp = new Date().getTime();
+            const random = Math.floor(Math.random() * 1000000000);
+            return `TXN${timestamp}${random}`.substring(0, 16);
+        }
+
+        function saveBooking(bookingId, transactionId, amount) {
+            const bookingData = {
+                bookingId: bookingId,
+                transactionId: transactionId,
+                amount: amount,
+                paymentMethod: currentPaymentMethod,
+                timestamp: new Date().toISOString(),
+                tripDetails: paymentData.tripDetails,
+                totals: paymentData.totals,
+                contactInfo: {
+                    firstName: document.getElementById('firstName').value,
+                    lastName: document.getElementById('lastName').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value
+                },
+                status: 'confirmed'
+            };
+            
+            // Save to localStorage
+            localStorage.setItem('bookingConfirmation', JSON.stringify(bookingData));
+            
+            // Also save to booking history
+            let bookingHistory = JSON.parse(localStorage.getItem('bookingHistory') || '[]');
+            bookingHistory.unshift(bookingData);
+            localStorage.setItem('bookingHistory', JSON.stringify(bookingHistory.slice(0, 10))); // Keep last 10 bookings
+            
+            console.log('Booking saved:', bookingData);
+        }
+
+        function downloadInvoice() {
+            // Create invoice data
+            const invoiceData = {
+                bookingId: document.getElementById('bookingId').textContent,
+                amount: document.getElementById('paidAmount').textContent,
+                date: new Date().toLocaleDateString('en-IN'),
+                details: paymentData
+            };
+            
+            // In a real app, this would generate and download a PDF
+            // For now, we'll show a toast and save as JSON
+            const dataStr = JSON.stringify(invoiceData, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = `invoice-${invoiceData.bookingId}.json`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+            
+            showToast('Invoice downloaded as JSON', 'success');
+        }
+
+        function showInputError(input, message) {
+            clearInputError(input);
+            input.style.borderColor = '#ef4444';
+            
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'input-error';
+            errorDiv.textContent = message;
+            errorDiv.style.color = '#ef4444';
+            errorDiv.style.fontSize = '0.75rem';
+            errorDiv.style.marginTop = '0.25rem';
+            
+            input.parentNode.appendChild(errorDiv);
+        }
+
+        function clearInputError(input) {
+            input.style.borderColor = '#d1d5db';
+            const errorDiv = input.parentNode.querySelector('.input-error');
+            if (errorDiv) {
+                errorDiv.remove();
+            }
+        }
+
+        function showToast(message, type = 'info') {
+            // Remove existing toasts
+            document.querySelectorAll('.toast').forEach(toast => {
+                toast.remove();
+            });
+            
+            // Create toast element
+            const toast = document.createElement('div');
+            toast.className = `toast ${type === 'error' ? 'toast-error' : ''}`;
+            toast.innerHTML = `
+                <div class="toast-message">${message}</div>
+                <button class="toast-close" onclick="this.parentElement.remove()">&times;</button>
+            `;
+            
+            // Add to document
+            document.body.appendChild(toast);
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (toast.parentNode) {
+                    toast.style.animation = 'slideOut 0.3s ease';
+                    setTimeout(() => {
+                        if (toast.parentNode) {
+                            toast.parentNode.removeChild(toast);
+                        }
+                    }, 300);
+                }
+            }, 5000);
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return "Not specified";
+            try {
+                const date = new Date(dateString);
+                return date.toLocaleDateString('en-IN', {
+                    day: 'numeric',
+                    month: 'short',
+                    year: 'numeric'
+                });
+            } catch (e) {
+                return dateString;
+            }
+        }
+
+        // Add animations to document head
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes spin {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+            
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+            
+            @keyframes modalSlideIn {
+                from { opacity: 0; transform: translateY(-20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            
+            @keyframes scaleIn {
+                from { transform: scale(0); opacity: 0; }
+                to { transform: scale(1); opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{
+    "themes": [
+        {
+            "id": "beaches",
+            "name": "Beach Vacation",
+            "description": "Relax on pristine shores and enjoy water sports",
+            "icon": "🏝️",
+            "suggested_regions": ["south", "west"],
+            "activities": ["Beach relaxation", "Water sports", "Island hopping", "Sunset cruises"],
+            "primary_color": "#3498db"
+        },
+        {
+            "id": "hills",
+            "name": "Hill Stations",
+            "description": "Escape to cool mountain retreats and scenic views",
+            "icon": "⛰️",
+            "suggested_regions": ["north", "south", "east"],
+            "activities": ["Trekking", "Camping", "Toy train rides", "Mountain views"],
+            "primary_color": "#2ecc71"
+        },
+        {
+            "id": "heritage",
+            "name": "Heritage & Culture",
+            "description": "Explore ancient monuments and rich cultural heritage",
+            "icon": "🏛️",
+            "suggested_regions": ["north", "west", "south"],
+            "activities": ["Historical sites", "Museum visits", "Cultural shows", "Local crafts"],
+            "primary_color": "#e67e22"
+        },
+        {
+            "id": "spiritual",
+            "name": "Spiritual Journey",
+            "description": "Discover peace at sacred sites and meditation retreats",
+            "icon": "🕉️",
+            "suggested_regions": ["north", "south", "east"],
+            "activities": ["Temple visits", "Meditation", "Yoga retreats", "Pilgrimages"],
+            "primary_color": "#9b59b6"
+        }
+    ]
+}

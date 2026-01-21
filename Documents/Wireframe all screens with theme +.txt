@@ -1,0 +1,217 @@
+Wireframe all screens with theme + region applied
+
+YES 🔥 This is the next boss-level step — let’s make the full wireframe map for the Trip Planner with theme + region system applied.
+
+I’ll do it screen by screen, include theme application, region accents, and functional notes so it’s ready for design → frontend coding.
+
+🖌️ TRIP PLANNER — SCREEN-BY-SCREEN WIREFRAME
+
+Global Rules:
+
+Primary UI elements: use theme colors
+
+Region accents: small badges, map markers, filter tags
+
+Background: var(--bg-main)
+
+Buttons / cards inherit theme-primary/secondary/highlight
+
+1️⃣ Landing / Home Page
+
+Purpose: Introduce planner, let user start trip planning
+
+Sections:
+
+Hero section:
+
+Background: theme-primary
+
+Title: Plan your perfect trip to India
+
+CTA Button: btn-theme
+
+Optional image/illustration of travel (beach/hills/heritage/spiritual)
+
+Quick Search / Filter:
+
+Regions dropdown: region accent
+
+Travel themes: Beaches, Hills, Heritage, Spiritual → badge-theme
+
+Date picker, number of travelers
+
+Featured Trips / Suggestions:
+
+Cards: theme-highlight background, shadow, hover effect
+
+Theme tag on top-left of card: badge-theme
+
+Region badge on top-right: badge-region
+
+Footer: Standard navigation
+
+Brand colors: var(--brand-primary / brand-secondary)
+
+2️⃣ Trip Setup Screen
+
+Purpose: Collect basic trip info
+
+Sections:
+
+Trip Form:
+
+Input fields: .input style
+
+Dropdowns: Region (accent), Theme (theme-primary/secondary)
+
+Start/end dates
+
+Travelers
+
+Travel style: Budget / Standard / Luxury
+
+“Generate Itinerary” button: btn-theme
+
+Notes:
+
+Dynamic hints: e.g., budget estimate → alert-info
+
+3️⃣ AI-Generated Itinerary Screen
+
+Purpose: Show day-wise plan
+
+Sections:
+
+Hero header: Your AI Travel Plan → theme-primary background, text white
+
+Day-wise itinerary cards:
+
+Card: theme-highlight
+
+Day title: theme-primary
+
+Activities list
+
+Optional “Add / Remove / Modify” button: btn-theme
+
+Region badge: badge-region for map reference
+
+AI chat: floating assistant → alert-info / accent colors
+
+4️⃣ Transport Selection Screen
+
+Purpose: Let user pick transport per leg
+
+Sections:
+
+Tabs for Flight / Train / Cab / Cruise → btn-theme for active
+
+Transport card:
+
+Background: theme-highlight
+
+Price: brand-secondary
+
+Class / AC options (dynamic price) → badge-theme
+
+Budget update section: alert-info
+
+5️⃣ Hotel Selection Screen
+
+Purpose: Choose stay
+
+Sections:
+
+Filters sidebar:
+
+Price, Star rating, Amenities → use badge-region for location hints
+
+Hotel cards:
+
+Card background: theme-highlight
+
+Hotel name: theme-primary
+
+Rating: badge-theme
+
+CTA: “Select” → btn-theme
+
+6️⃣ Trip Summary Screen
+
+Purpose: Final review before payment
+
+Sections:
+
+Itinerary summary: cards per day → theme-highlight
+
+Transport summary: card → price in brand-secondary
+
+Hotel summary: card
+
+Budget / total price: brand-primary text, success alert for discounts
+
+Modify itinerary → btn-theme
+
+7️⃣ Payment Screen
+
+Purpose: Secure checkout
+
+Sections:
+
+Payment method tabs: Credit / Debit / UPI → btn-theme / btn-secondary
+
+Payment status:
+
+Success → alert-success
+
+Failure → alert-error
+
+Confirm button: btn-theme
+
+8️⃣ Confirmation Screen
+
+Purpose: Trip booked successfully
+
+Sections:
+
+Hero: “Your Trip is Ready!” → theme-primary / white text
+
+Download PDF button: btn-theme
+
+Share / Email: btn-secondary
+
+AI suggestions: “Here are extra things to do…” → alert-info / theme-secondary highlights
+
+9️⃣ AI Travel Assistant (Persistent)
+
+Placement: Floating button bottom-right, accessible from all screens
+
+Chat bubble: accent color
+
+Response cards: theme-highlight
+
+Action buttons in chat: btn-theme
+
+10️⃣ Notes on Theme + Region Application
+Component	Theme	Region
+Hero section	theme-primary	optional region tag
+CTA buttons	theme-primary / secondary	N/A
+Cards (Itinerary / Transport / Hotels)	theme-highlight	region badge
+Tags / Badges	theme-primary / theme-secondary	region-accent
+Alerts / AI messages	alert-info / alert-success	N/A
+Floating AI assistant	accent	optional region accent
+Footer / Navbar	brand-primary / brand-secondary	N/A
+
+💡 Summary Wireframe Logic:
+
+Theme = experience → dominates UI, hero, cards, buttons
+
+Region = context → subtle, badges, filter tags, map
+
+Brand colors = consistency → navbar, footer, global CTAs
+
+Alerts = system feedback → payments, AI, budget
+
+If you want, I can next make an actual visual wireframe diagram (boxes + layout + theme colors applied) that’s ready to hand over for frontend coding.
+
+Do you want me to do that next?

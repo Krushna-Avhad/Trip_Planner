@@ -1,0 +1,863 @@
+You're absolutely right! The application is currently static with hardcoded data. Let's transform it into a dynamic, API-driven application. I'll guide you through integrating real APIs for each component.
+
+1. API Integration Plan
+We'll use a combination of free travel APIs and mock APIs for demonstration:
+
+Real APIs to Integrate:
+Transport API - Amadeus, Google Flights, Skyscanner
+
+Hotels API - Booking.com, Hotels.com, Amadeus Hotel
+
+Weather API - OpenWeatherMap
+
+Currency API - ExchangeRate-API
+
+Places/Attractions API - Google Places, Foursquare
+
+Mock APIs (for development):
+We'll use JSON Server or Mockoon for local testing
+
+2. Updated Project Structure
+Let me create a complete API-integrated version. We'll start with a backend configuration file and update each page:
+
+Step 1: Create config.js - API Configuration
+javascript
+// config.js
+const API_CONFIG = {
+    // Mock API Base URL (using JSON Server)
+    BASE_URL: 'http://localhost:3000',
+    
+    // Real APIs (Replace with actual keys in production)
+    AMADEUS: {
+        CLIENT_ID: 'YOUR_AMADEUS_API_KEY',
+        CLIENT_SECRET: 'YOUR_AMADEUS_SECRET',
+        BASE_URL: 'https://test.api.amadeus.com/v1'
+    },
+    
+    OPENWEATHER: {
+        API_KEY: 'YOUR_OPENWEATHER_API_KEY',
+        BASE_URL: 'https://api.openweathermap.org/data/2.5'
+    },
+    
+    GOOGLE_PLACES: {
+        API_KEY: 'YOUR_GOOGLE_API_KEY',
+        BASE_URL: 'https://maps.googleapis.com/maps/api/place'
+    },
+    
+    CURRENCY: {
+        API_KEY: 'YOUR_CURRENCY_API_KEY',
+        BASE_URL: 'https://api.exchangerate-api.com/v4/latest'
+    },
+    
+    // Mock endpoints
+    ENDPOINTS: {
+        // Trip endpoints
+        TRIPS: '/trips',
+        TRIP_BY_ID: '/trips/:id',
+        
+        // Transport endpoints
+        FLIGHTS: '/flights/search',
+        TRAINS: '/trains/search',
+        BUSES: '/buses/search',
+        
+        // Hotel endpoints
+        HOTELS: '/hotels/search',
+        HOTEL_DETAILS: '/hotels/:id',
+        
+        // Itinerary endpoints
+        ITINERARY: '/itinerary/:tripId',
+        
+        // Booking endpoints
+        BOOKINGS: '/bookings',
+        BOOKING_BY_ID: '/bookings/:id',
+        
+        // User endpoints
+        USERS: '/users',
+        USER_PROFILE: '/users/:id'
+    }
+};
+
+export default API_CONFIG;
+Step 2: Create api-service.js - API Service Layer
+javascript
+// api-service.js
+import API_CONFIG from './config.js';
+
+class APIService {
+    constructor() {
+        this.baseUrl = API_CONFIG.BASE_URL;
+        this.endpoints = API_CONFIG.ENDPOINTS;
+    }
+
+    // Generic API request method
+    async request(endpoint, method = 'GET', data = null, headers = {}) {
+        const url = `${this.baseUrl}${endpoint}`;
+        
+        const options = {
+            method,
+            headers: {
+                'Content-Type': 'application/json',
+                ...headers
+            }
+        };
+
+        if (data && (method === 'POST' || method === 'PUT' || method === 'PATCH')) {
+            options.body = JSON.stringify(data);
+        }
+
+        try {
+            const response = await fetch(url, options);
+            
+            if (!response.ok) {
+                throw new Error(`API Error: ${response.status} ${response.statusText}`);
+            }
+
+            return await response.json();
+        } catch (error) {
+            console.error('API Request Failed:', error);
+            throw error;
+        }
+    }
+
+    // Trip Management
+    async createTrip(tripData) {
+        return this.request(this.endpoints.TRIPS, 'POST', tripData);
+    }
+
+    async getTrip(tripId) {
+        const endpoint = this.endpoints.TRIP_BY_ID.replace(':id', tripId);
+        return this.request(endpoint);
+    }
+
+    async updateTrip(tripId, updates) {
+        const endpoint = this.endpoints.TRIP_BY_ID.replace(':id', tripId);
+        return this.request(endpoint, 'PUT', updates);
+    }
+
+    // Transport Search
+    async searchFlights(params) {
+        return this.request(this.endpoints.FLIGHTS, 'POST', params);
+    }
+
+    async searchTrains(params) {
+        return this.request(this.endpoints.TRAINS, 'POST', params);
+    }
+
+    async searchBuses(params) {
+        return this.request(this.endpoints.BUSES, 'POST', params);
+    }
+
+    // Hotels Search
+    async searchHotels(params) {
+        return this.request(this.endpoints.HOTELS, 'POST', params);
+    }
+
+    async getHotelDetails(hotelId) {
+        const endpoint = this.endpoints.HOTEL_DETAILS.replace(':id', hotelId);
+        return this.request(endpoint);
+    }
+
+    // Itinerary Management
+    async saveItinerary(tripId, itinerary) {
+        const endpoint = this.endpoints.ITINERARY.replace(':tripId', tripId);
+        return this.request(endpoint, 'POST', itinerary);
+    }
+
+    async getItinerary(tripId) {
+        const endpoint = this.endpoints.ITINERARY.replace(':tripId', tripId);
+        return this.request(endpoint);
+    }
+
+    // Booking Management
+    async createBooking(bookingData) {
+        return this.request(this.endpoints.BOOKINGS, 'POST', bookingData);
+    }
+
+    async getBooking(bookingId) {
+        const endpoint = this.endpoints.BOOKING_BY_ID.replace(':id', bookingId);
+        return this.request(endpoint);
+    }
+
+    // User Management
+    async registerUser(userData) {
+        return this.request(this.endpoints.USERS, 'POST', userData);
+    }
+
+    async loginUser(credentials) {
+        return this.request(`${this.endpoints.USERS}/login`, 'POST', credentials);
+    }
+
+    async getUserProfile(userId) {
+        const endpoint = this.endpoints.USER_PROFILE.replace(':id', userId);
+        return this.request(endpoint);
+    }
+
+    // Real APIs (Amadeus)
+    async getRealFlights(params) {
+        // This would use Amadeus API
+        const token = await this.getAmadeusToken();
+        const response = await fetch(
+            `${API_CONFIG.AMADEUS.BASE_URL}/shopping/flight-offers?origin=${params.origin}&destination=${params.destination}&departureDate=${params.departureDate}&adults=${params.adults}`,
+            {
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            }
+        );
+        return response.json();
+    }
+
+    async getAmadeusToken() {
+        // Implementation for Amadeus token
+        return 'mock-token';
+    }
+
+    // Weather API
+    async getWeather(city) {
+        const response = await fetch(
+            `${API_CONFIG.OPENWEATHER.BASE_URL}/weather?q=${city}&appid=${API_CONFIG.OPENWEATHER.API_KEY}&units=metric`
+        );
+        return response.json();
+    }
+
+    // Currency Conversion
+    async convertCurrency(amount, from, to) {
+        const response = await fetch(
+            `${API_CONFIG.CURRENCY.BASE_URL}/${from}`
+        );
+        const data = await response.json();
+        const rate = data.rates[to];
+        return amount * rate;
+    }
+}
+
+export default new APIService();
+Step 3: Update trip-setup.html - Dynamic Destinations
+html
+<!-- Add this to trip-setup.html head -->
+<script type="module">
+    import APIService from './api-service.js';
+
+    document.addEventListener('DOMContentLoaded', async function() {
+        // Load popular destinations from API
+        await loadDestinations();
+        
+        // Update event listeners
+        initDynamicEventListeners();
+    });
+
+    async function loadDestinations() {
+        try {
+            // In real app, this would come from API
+            const popularDestinations = await APIService.request('/destinations/popular');
+            
+            const destinationsGrid = document.getElementById('destinationsGrid');
+            if (destinationsGrid) {
+                destinationsGrid.innerHTML = popularDestinations.map(dest => `
+                    <label class="selection-card">
+                        <input type="checkbox" name="destinations" value="${dest.id}" data-city="${dest.city}">
+                        <div class="selection-icon">${dest.icon || '📍'}</div>
+                        <h3>${dest.city}</h3>
+                        <p>${dest.description}</p>
+                        <div class="selection-details">
+                            <li>Best time: ${dest.bestSeason}</li>
+                            <li>Avg cost: ₹${dest.avgCost}/day</li>
+                            <li>Top attraction: ${dest.topAttraction}</li>
+                        </div>
+                        <div class="weather-info" data-city="${dest.city}">
+                            Loading weather...
+                        </div>
+                    </label>
+                `).join('');
+
+                // Load weather for each destination
+                popularDestinations.forEach(async dest => {
+                    await loadWeather(dest.city);
+                });
+            }
+        } catch (error) {
+            console.error('Error loading destinations:', error);
+            // Fallback to static data
+            loadStaticDestinations();
+        }
+    }
+
+    async function loadWeather(city) {
+        try {
+            const weather = await APIService.getWeather(city);
+            const element = document.querySelector(`[data-city="${city}"] .weather-info`);
+            if (element) {
+                element.innerHTML = `
+                    <small>🌡️ ${Math.round(weather.main.temp)}°C | ${weather.weather[0].description}</small>
+                `;
+            }
+        } catch (error) {
+            console.error('Error loading weather:', error);
+        }
+    }
+
+    function initDynamicEventListeners() {
+        // Date validation based on destination weather
+        document.getElementById('startDate').addEventListener('change', validateDates);
+        document.getElementById('endDate').addEventListener('change', validateDates);
+        
+        // Dynamic budget calculation
+        document.querySelectorAll('input[name="destinations"]').forEach(checkbox => {
+            checkbox.addEventListener('change', calculateDynamicBudget);
+        });
+    }
+
+    async function validateDates() {
+        const startDate = new Date(document.getElementById('startDate').value);
+        const endDate = new Date(document.getElementById('endDate').value);
+        
+        // Validate date range
+        if (startDate >= endDate) {
+            showToast('End date must be after start date', 'error');
+            return false;
+        }
+        
+        // Check destination seasons (would call API)
+        const selectedDestinations = Array.from(document.querySelectorAll('input[name="destinations"]:checked'))
+            .map(cb => cb.dataset.city);
+        
+        // Validate season for each destination
+        for (const city of selectedDestinations) {
+            const isValidSeason = await checkSeason(city, startDate);
+            if (!isValidSeason) {
+                showToast(`${city} might not be ideal in ${startDate.toLocaleString('default', { month: 'long' })}, consider changing dates`, 'warning');
+            }
+        }
+        
+        return true;
+    }
+
+    async function calculateDynamicBudget() {
+        const selectedDestinations = Array.from(document.querySelectorAll('input[name="destinations"]:checked'))
+            .map(cb => cb.value);
+        
+        const travelers = parseInt(document.getElementById('travelers').value) || 2;
+        const startDate = new Date(document.getElementById('startDate').value);
+        const endDate = new Date(document.getElementById('endDate').value);
+        
+        if (!startDate || !endDate || selectedDestinations.length === 0) {
+            return;
+        }
+        
+        const days = Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24));
+        
+        try {
+            // Call API to get estimated costs
+            const budgetEstimate = await APIService.request('/budget/estimate', 'POST', {
+                destinations: selectedDestinations,
+                travelers: travelers,
+                days: days,
+                travelDates: {
+                    start: startDate.toISOString().split('T')[0],
+                    end: endDate.toISOString().split('T')[0]
+                }
+            });
+            
+            updateBudgetDisplay(budgetEstimate);
+        } catch (error) {
+            console.error('Error calculating budget:', error);
+        }
+    }
+
+    async function saveTrip() {
+        const tripData = {
+            tripType: document.querySelector('input[name="tripType"]:checked')?.value,
+            destinations: Array.from(document.querySelectorAll('input[name="destinations"]:checked'))
+                .map(cb => cb.dataset.city),
+            startDate: document.getElementById('startDate').value,
+            endDate: document.getElementById('endDate').value,
+            travelers: parseInt(document.getElementById('travelers').value),
+            budget: parseInt(document.getElementById('budget').value),
+            notes: document.getElementById('notes')?.value || ''
+        };
+
+        try {
+            // Save to API
+            const savedTrip = await APIService.createTrip(tripData);
+            
+            // Store trip ID for later use
+            localStorage.setItem('currentTripId', savedTrip.id);
+            localStorage.setItem('tripData', JSON.stringify(savedTrip));
+            
+            // Navigate to next page
+            window.location.href = 'itinerary.html';
+        } catch (error) {
+            console.error('Error saving trip:', error);
+            showToast('Failed to save trip. Please try again.', 'error');
+        }
+    }
+</script>
+Step 4: Update transport.html - Real Transport Search
+html
+<!-- Add this to transport.html -->
+<script type="module">
+    import APIService from './api-service.js';
+
+    document.addEventListener('DOMContentLoaded', async function() {
+        // Load trip data
+        const tripData = JSON.parse(localStorage.getItem('tripData') || '{}');
+        
+        if (!tripData.destinations || tripData.destinations.length < 2) {
+            showToast('Please select destinations first', 'error');
+            setTimeout(() => window.location.href = 'trip-setup.html', 2000);
+            return;
+        }
+        
+        // Initialize transport search
+        initTransportSearch(tripData);
+    });
+
+    async function initTransportSearch(tripData) {
+        const routes = calculateRoutes(tripData.destinations, tripData.startDate, tripData.duration);
+        
+        // Display routes
+        renderRoutes(routes);
+        
+        // Search transport for each route
+        for (const route of routes) {
+            await searchTransportForRoute(route);
+        }
+    }
+
+    function calculateRoutes(destinations, startDate, duration) {
+        const routes = [];
+        const start = new Date(startDate);
+        
+        for (let i = 0; i < destinations.length - 1; i++) {
+            const route = {
+                from: destinations[i],
+                to: destinations[i + 1],
+                date: new Date(start.getTime() + (i * 2 * 24 * 60 * 60 * 1000)), // 2 days at each destination
+                travelers: tripData.travelers || 2
+            };
+            routes.push(route);
+        }
+        
+        // Return route
+        if (destinations.length > 1) {
+            routes.push({
+                from: destinations[destinations.length - 1],
+                to: destinations[0],
+                date: new Date(start.getTime() + ((destinations.length - 1) * 2 * 24 * 60 * 60 * 1000)),
+                travelers: tripData.travelers || 2
+            });
+        }
+        
+        return routes;
+    }
+
+    async function searchTransportForRoute(route) {
+        try {
+            // Search flights
+            const flights = await APIService.searchFlights({
+                origin: getCityCode(route.from),
+                destination: getCityCode(route.to),
+                departureDate: route.date.toISOString().split('T')[0],
+                adults: route.travelers
+            });
+            
+            // Search trains
+            const trains = await APIService.searchTrains({
+                from: route.from,
+                to: route.to,
+                date: route.date.toISOString().split('T')[0],
+                passengers: route.travelers
+            });
+            
+            // Search buses
+            const buses = await APIService.searchBuses({
+                origin: route.from,
+                destination: route.to,
+                date: route.date.toISOString().split('T')[0],
+                seats: route.travelers
+            });
+            
+            renderTransportOptions(route, { flights, trains, buses });
+        } catch (error) {
+            console.error('Error searching transport:', error);
+            // Show mock data as fallback
+            renderMockTransportOptions(route);
+        }
+    }
+
+    function renderTransportOptions(route, options) {
+        const containerId = `transport-${route.from}-${route.to}`.toLowerCase().replace(/\s+/g, '-');
+        const container = document.getElementById(containerId);
+        
+        if (!container) return;
+        
+        container.innerHTML = '';
+        
+        // Render flights
+        if (options.flights && options.flights.length > 0) {
+            container.innerHTML += `
+                <div class="transport-section">
+                    <h4>✈️ Flights</h4>
+                    <div class="transport-options">
+                        ${options.flights.slice(0, 3).map(flight => `
+                            <div class="transport-card">
+                                <div class="transport-header">
+                                    <span class="transport-badge">✈️ Flight</span>
+                                    <span class="transport-price">₹${flight.price.toLocaleString('en-IN')}</span>
+                                </div>
+                                <div class="transport-route">
+                                    <div class="route-from">
+                                        <div class="route-city">${flight.origin}</div>
+                                        <div class="route-time">${flight.departureTime}</div>
+                                    </div>
+                                    <div class="route-arrow">→</div>
+                                    <div class="route-to">
+                                        <div class="route-city">${flight.destination}</div>
+                                        <div class="route-time">${flight.arrivalTime}</div>
+                                    </div>
+                                </div>
+                                <div class="transport-details">
+                                    <div class="detail-item">
+                                        <span>Duration</span>
+                                        <span>${flight.duration}</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span>Airline</span>
+                                        <span>${flight.airline}</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span>Stops</span>
+                                        <span>${flight.stops}</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline btn-sm select-transport" 
+                                        data-type="flight" 
+                                        data-id="${flight.id}"
+                                        data-price="${flight.price}">
+                                    Select
+                                </button>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Render trains and buses similarly...
+    }
+</script>
+Step 5: Update hotels.html - Real Hotel Search
+html
+<script type="module">
+    import APIService from './api-service.js';
+
+    document.addEventListener('DOMContentLoaded', async function() {
+        const tripData = JSON.parse(localStorage.getItem('tripData') || '{}');
+        
+        if (!tripData.destinations || tripData.destinations.length === 0) {
+            showToast('Please complete trip setup first', 'error');
+            setTimeout(() => window.location.href = 'trip-setup.html', 2000);
+            return;
+        }
+        
+        // Search hotels for each destination
+        await searchHotelsForDestinations(tripData);
+    });
+
+    async function searchHotelsForDestinations(tripData) {
+        const { destinations, startDate, travelers } = tripData;
+        const checkInDate = new Date(startDate);
+        
+        for (let i = 0; i < destinations.length; i++) {
+            const city = destinations[i];
+            const checkIn = new Date(checkInDate.getTime() + (i * 2 * 24 * 60 * 60 * 1000));
+            const checkOut = new Date(checkIn.getTime() + (2 * 24 * 60 * 60 * 1000));
+            
+            try {
+                const hotels = await APIService.searchHotels({
+                    city: city,
+                    checkIn: checkIn.toISOString().split('T')[0],
+                    checkOut: checkOut.toISOString().split('T')[0],
+                    guests: travelers,
+                    rooms: Math.ceil(travelers / 2)
+                });
+                
+                renderHotelsForCity(city, hotels, checkIn, checkOut);
+            } catch (error) {
+                console.error(`Error searching hotels in ${city}:`, error);
+                renderMockHotels(city, checkIn, checkOut);
+            }
+        }
+    }
+
+    async function renderHotelsForCity(city, hotels, checkIn, checkOut) {
+        const containerId = `${city.toLowerCase()}-hotels`;
+        const container = document.getElementById(containerId);
+        
+        if (!container) return;
+        
+        container.innerHTML = hotels.map(hotel => `
+            <div class="hotel-card" data-hotel-id="${hotel.id}">
+                <div class="hotel-image">
+                    <img src="${hotel.images[0] || 'https://via.placeholder.com/400x300'}" alt="${hotel.name}" loading="lazy">
+                    <div class="hotel-badge">${'⭐'.repeat(hotel.rating)}</div>
+                </div>
+                <div class="hotel-content">
+                    <h3 class="hotel-name">${hotel.name}</h3>
+                    <div class="hotel-location">
+                        <span>📍</span>
+                        <span>${hotel.address}</span>
+                    </div>
+                    <div class="hotel-rating">
+                        <span class="stars">${'★'.repeat(Math.floor(hotel.rating))}</span>
+                        <span class="rating">${hotel.rating.toFixed(1)} (${hotel.reviews} reviews)</span>
+                    </div>
+                    <div class="hotel-amenities">
+                        ${hotel.amenities.slice(0, 5).map(amenity => `
+                            <span class="amenity">${amenity}</span>
+                        `).join('')}
+                    </div>
+                    <div class="hotel-price">
+                        <div class="price-info">
+                            <span class="price-label">₹${hotel.pricePerNight.toLocaleString('en-IN')}/night</span>
+                            <span class="price-amount">₹${(hotel.pricePerNight * 2 * travelers).toLocaleString('en-IN')}</span>
+                        </div>
+                        <button class="btn btn-outline btn-sm view-hotel-details" 
+                                data-hotel-id="${hotel.id}">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+        
+        // Add event listeners
+        container.querySelectorAll('.view-hotel-details').forEach(btn => {
+            btn.addEventListener('click', async function() {
+                const hotelId = this.dataset.hotelId;
+                await showHotelDetails(hotelId);
+            });
+        });
+    }
+</script>
+Step 6: Create db.json - Mock API Database
+json
+{
+  "trips": [],
+  "flights": [
+    {
+      "id": 1,
+      "origin": "DEL",
+      "destination": "SLV",
+      "airline": "IndiGo",
+      "flightNumber": "6E-205",
+      "departureTime": "08:30",
+      "arrivalTime": "10:15",
+      "duration": "1h 45m",
+      "price": 4500,
+      "seatsAvailable": 45,
+      "stops": 0
+    },
+    {
+      "id": 2,
+      "origin": "DEL",
+      "destination": "SLV",
+      "airline": "Air India",
+      "flightNumber": "AI-409",
+      "departureTime": "14:20",
+      "arrivalTime": "16:05",
+      "duration": "1h 45m",
+      "price": 5200,
+      "seatsAvailable": 32,
+      "stops": 0
+    }
+  ],
+  "trains": [
+    {
+      "id": 1,
+      "trainNumber": "12011",
+      "trainName": "Shatabdi Express",
+      "from": "Delhi",
+      "to": "Shimla",
+      "departureTime": "07:40",
+      "arrivalTime": "14:10",
+      "duration": "6h 30m",
+      "price": 2500,
+      "class": "AC Chair Car",
+      "seatsAvailable": 120
+    }
+  ],
+  "hotels": [
+    {
+      "id": 1,
+      "name": "Mountain View Resort",
+      "city": "Shimla",
+      "address": "Near Mall Road, Shimla",
+      "rating": 4.5,
+      "pricePerNight": 3500,
+      "amenities": ["wifi", "pool", "restaurant", "spa", "parking"],
+      "images": [],
+      "reviews": 124,
+      "description": "Luxury resort with panoramic mountain views"
+    }
+  ],
+  "destinations": [
+    {
+      "id": 1,
+      "city": "Shimla",
+      "state": "Himachal Pradesh",
+      "country": "India",
+      "description": "Queen of Hills with colonial architecture",
+      "bestSeason": "March to June",
+      "avgCost": 3000,
+      "topAttraction": "The Ridge & Mall Road",
+      "icon": "🏔️"
+    },
+    {
+      "id": 2,
+      "city": "Manali",
+      "state": "Himachal Pradesh",
+      "country": "India",
+      "description": "Adventure capital with snow-capped mountains",
+      "bestSeason": "October to February",
+      "avgCost": 2500,
+      "topAttraction": "Solang Valley & Hadimba Temple",
+      "icon": "⛰️"
+    }
+  ],
+  "bookings": [],
+  "users": []
+}
+Step 7: Setup Instructions
+Option A: Using JSON Server (Quick Start)
+Install JSON Server:
+
+bash
+npm install -g json-server
+Create db.json file (use the content above)
+
+Start JSON Server:
+
+bash
+json-server --watch db.json --port 3000
+Update config.js to use:
+
+javascript
+BASE_URL: 'http://localhost:3000'
+Option B: Using Real APIs
+Get API Keys:
+
+Amadeus API: https://developers.amadeus.com/
+
+OpenWeather: https://openweathermap.org/api
+
+Google Places: https://developers.google.com/maps/documentation/places/web-service
+
+ExchangeRate-API: https://www.exchangerate-api.com/
+
+Update config.js with real keys
+
+Create backend proxy (to avoid CORS issues):
+
+javascript
+// proxy-server.js
+const express = require('express');
+const cors = require('cors');
+const axios = require('axios');
+
+const app = express();
+app.use(cors());
+app.use(express.json());
+
+// Amadeus API proxy
+app.post('/api/flights/search', async (req, res) => {
+    try {
+        const token = await getAmadeusToken();
+        const response = await axios.get('https://test.api.amadeus.com/v2/shopping/flight-offers', {
+            headers: { Authorization: `Bearer ${token}` },
+            params: req.body
+        });
+        res.json(response.data);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+
+// Add other API endpoints...
+
+app.listen(3001, () => {
+    console.log('Proxy server running on port 3001');
+});
+Step 8: Run the Application
+Start backend:
+
+bash
+# Using JSON Server
+json-server --watch db.json --port 3000
+
+# Or using Node.js proxy
+node proxy-server.js
+Update HTML files to use module imports
+
+Serve HTML files using a local server:
+
+bash
+npx serve .
+Step 9: Enhanced Features to Add
+Real-time Availability Check
+
+Price Tracking & Alerts
+
+User Authentication
+
+Payment Gateway Integration
+
+Email/SMS Notifications
+
+Booking Modifications
+
+Reviews & Ratings
+
+Loyalty Program
+
+Complete API Flow:
+text
+User → Frontend → API Service → Backend API → External APIs
+           ↓
+     Local Storage (cache)
+           ↓
+     Real-time Updates
+Benefits of This Architecture:
+Scalability: Can handle real users
+
+Maintainability: Separated concerns
+
+Flexibility: Easy to switch APIs
+
+Performance: Caching and optimization
+
+Security: API keys protected in backend
+
+Next Steps:
+Implement user authentication
+
+Add payment gateway (Razorpay/Stripe)
+
+Integrate email service (SendGrid/Mailgun)
+
+Add real-time notifications
+
+Implement booking management dashboard 
+
+Would you like me to:
+
+Create the complete backend with Node.js/Express?
+
+Add user authentication?
+
+Integrate a specific payment gateway?
+
+Add more real APIs?
+
+This setup will transform your static app into a fully dynamic, production-ready travel booking platform! 🚀
+

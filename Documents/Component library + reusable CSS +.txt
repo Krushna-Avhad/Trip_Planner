@@ -1,0 +1,234 @@
+Component library + reusable CSS + color mapping
+
+Perfect! 💥 Now we move from design theory → actual frontend architecture.
+I’ll give you a full Component Library + reusable CSS + color mapping system for the Trip Planner. This will make your project scalable, maintainable, and boss-impressive.
+
+🧩 TRIP PLANNER COMPONENT LIBRARY + CSS SYSTEM
+1️⃣ COLOR VARIABLES (REUSABLE CSS)
+/* === GLOBAL BRAND COLORS === */
+:root {
+  --brand-primary: #1C1F4A;   /* Navbar, footer, buttons */
+  --brand-secondary: #C9A24D; /* Premium badges, highlights */
+  --bg-main: #F9F6F1;         /* Page background */
+  --text-main: #2B2B2B;       /* Main text */
+  --accent: #0E6F6C;          /* Interactive hints, hover states */
+
+  /* Transaction / AI feedback */
+  --success: #2E7D32;
+  --warning: #F59E0B;
+  --error: #B91C1C;
+  --info: #2563EB;
+}
+
+/* === THEMES === */
+.theme-beach {
+  --theme-primary: #00796B;
+  --theme-secondary: #4FC3F7;
+  --theme-highlight: #FFF8EC;
+}
+.theme-hills {
+  --theme-primary: #1E5631;
+  --theme-secondary: #9CA3AF;
+  --theme-highlight: #F8FAFC;
+}
+.theme-heritage {
+  --theme-primary: #6A1B2B;
+  --theme-secondary: #C9A24D;
+  --theme-highlight: #EFE1C6;
+}
+.theme-spiritual {
+  --theme-primary: #D97706;
+  --theme-secondary: #1E3A8A;
+  --theme-highlight: #F3F4F6;
+}
+
+/* === REGIONS (SUBTLE ACCENTS) === */
+.region-north { --region-accent: #E07A1F; }
+.region-south { --region-accent: #2F5D50; }
+.region-east  { --region-accent: #2563EB; }
+.region-west  { --region-accent: #D4B483; }
+.region-ne    { --region-accent: #7C3AED; }
+
+
+✅ Benefit: Change theme dynamically by toggling a single class on <body> or container.
+
+2️⃣ TYPOGRAPHY & SPACING (GLOBAL)
+:root {
+  --font-base: 'Inter', sans-serif;
+  --font-heading: 'Merriweather', serif;
+  --font-size-base: 16px;
+  --font-size-lg: 20px;
+  --font-size-xl: 28px;
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --border-radius: 12px;
+}
+
+3️⃣ COMPONENT LIBRARY
+3.1 Buttons
+/* Primary button */
+.btn-primary {
+  background-color: var(--brand-primary);
+  color: #fff;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--border-radius);
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.btn-primary:hover {
+  background-color: var(--accent);
+}
+
+/* Secondary button */
+.btn-secondary {
+  background-color: var(--brand-secondary);
+  color: #fff;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--border-radius);
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.btn-secondary:hover {
+  opacity: 0.9;
+}
+
+/* Theme button (e.g., itinerary CTA) */
+.btn-theme {
+  background-color: var(--theme-primary);
+  color: #fff;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--border-radius);
+  font-weight: 600;
+}
+.btn-theme:hover {
+  background-color: var(--theme-secondary);
+}
+
+3.2 Cards
+.card {
+  background-color: var(--theme-highlight); /* Dynamic per theme */
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+  transition: transform 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+}
+
+
+Examples:
+
+Itinerary card
+
+Hotel card
+
+Transport card
+
+3.3 Badges / Tags
+.badge {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: 12px;
+  border-radius: var(--border-radius);
+  font-weight: 500;
+  display: inline-block;
+}
+
+/* Region accent badge */
+.badge-region {
+  background-color: var(--region-accent);
+  color: #fff;
+}
+
+/* Travel type badge */
+.badge-theme {
+  background-color: var(--theme-primary);
+  color: #fff;
+}
+
+3.4 Inputs / Forms
+.input {
+  padding: var(--spacing-sm);
+  border-radius: var(--border-radius);
+  border: 1px solid #ccc;
+  width: 100%;
+  font-size: var(--font-size-base);
+  margin-bottom: var(--spacing-md);
+  transition: all 0.2s ease;
+}
+.input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+3.5 Alerts / Messages
+.alert {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--border-radius);
+  margin-bottom: var(--spacing-md);
+  font-weight: 500;
+}
+.alert-success { background-color: var(--success); color: #fff; }
+.alert-warning { background-color: var(--warning); color: #fff; }
+.alert-error   { background-color: var(--error); color: #fff; }
+.alert-info    { background-color: var(--info); color: #fff; }
+
+3.6 Navigation / Tabs
+.navbar {
+  background-color: var(--brand-primary);
+  color: #fff;
+  padding: var(--spacing-md) var(--spacing-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-item {
+  margin-left: var(--spacing-lg);
+  cursor: pointer;
+}
+.nav-item:hover {
+  color: var(--accent);
+}
+
+4️⃣ HOW TO APPLY DYNAMIC THEMES
+
+Wrap <body> with theme class:
+
+<body class="theme-beach region-south">
+
+
+All buttons, cards, badges inherit theme + region colors automatically
+
+Switch theme dynamically in JS:
+
+document.body.className = 'theme-heritage region-north';
+
+
+✅ Scalable, maintainable, ready for AI-powered trip planner UI
+
+If you want, I can make a full visual component cheat sheet next, with:
+
+Hero section
+
+Itinerary card
+
+Hotel card
+
+Transport card
+
+AI chat
+
+Payment & summary cards
+
+All with theme + region color mapping applied, so you have ready-to-use design code.
+
+Do you want me to do that next?

@@ -1,0 +1,94 @@
+trip-planner/
+│
+├── index.html                  # Landing/Home page
+├── trip-setup.html             # Trip setup page (region, theme, travelers)
+├── itinerary.html              # AI-generated itinerary screen
+├── transport.html              # Transport selection screen
+├── hotels.html                 # Hotel selection screen
+├── summary.html                # Trip summary before payment
+├── payment.html                # Payment checkout screen
+├── confirmation.html           # Trip confirmation screen
+│
+├── assets/
+│   ├── css/
+│   │   ├── base.css            # Global resets, typography, spacing
+│   │   ├── variables.css       # CSS variables (themes, brand, region)
+│   │   ├── components.css      # Buttons, cards, badges, forms
+│   │   ├── layout.css          # Navbar, footer, grid system
+│   │   └── pages.css           # Page-specific styling
+│   │
+│   ├── js/
+│   │   ├── main.js             # Global JS (theme switch, region switch)
+│   │   ├── itinerary.js        # AI itinerary logic + DOM updates
+│   │   ├── transport.js        # Transport selection logic
+│   │   ├── hotels.js           # Hotel selection logic
+│   │   ├── summary.js          # Trip summary calculations
+│   │   └── payment.js          # Payment validation & feedback
+│   │
+│   ├── images/                 # All images (hero, city thumbnails, hotels)
+│   ├── icons/                  # SVG icons, badges, buttons
+│   └── fonts/                  # Custom fonts (Inter, Merriweather)
+│
+├── components/                 # Reusable HTML snippets (partial components)
+│   ├── navbar.html
+│   ├── footer.html
+│   ├── card.html
+│   ├── modal.html              # For AI chat & confirmations
+│   └── badge.html
+│
+├── api/                        # Placeholder for future API integration
+│   ├── trips.js                # Fetch trips / AI itinerary
+│   ├── hotels.js               # Fetch hotel data
+│   └── transport.js            # Fetch transport options
+│
+├── data/                       # Static JSON for early development
+│   ├── regions.json
+│   ├── themes.json
+│   ├── cities.json
+│   └── sample-itinerary.json
+│
+├── README.md                   # Project overview, setup instructions
+└── package.json                # For future npm / dependencies (optional)
+
+
+✅ Key Notes on Structure
+
+HTML Pages:
+
+Separate per screen → easy to debug & scale
+
+Can later migrate to SPA if you add React / Vue (for now simple multi-page)
+
+CSS:
+
+base.css: reset, typography, spacing
+
+variables.css: all themes, regions, brand colors
+
+components.css: reusable buttons, cards, badges
+
+layout.css: navbar, footer, grid system
+
+pages.css: page-specific overrides
+
+JS:
+
+main.js handles global things: theme switch, region switch, AI assistant toggle
+
+Other JS files are screen-specific
+
+Components Folder:
+
+Modular HTML snippets → easy reuse (cards, navbar, modal, badges)
+
+API Folder:
+
+Ready for future integration (AI itinerary, transport, hotel data)
+
+Data Folder:
+
+Static JSON → helpful for early dev without APIs
+
+Images / Icons / Fonts:
+
+Organized for easy theme swapping and future regions/themes

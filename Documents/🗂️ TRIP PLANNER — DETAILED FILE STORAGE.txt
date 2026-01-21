@@ -1,0 +1,88 @@
+🗂️ TRIP PLANNER — DETAILED FILE STORAGE
+1️⃣ Root Files
+File	Purpose	Notes
+index.html	Landing / Home Page	Hero, featured trips, quick search
+trip-setup.html	Trip Setup Screen	Region, travel theme, dates, travelers
+itinerary.html	AI-Generated Itinerary Screen	Day-wise AI plan cards
+transport.html	Transport Selection	Flight / Train / Cab / Cruise options
+hotels.html	Hotel Selection Screen	Hotel cards, filters
+summary.html	Trip Summary	Final review of itinerary, transport, hotels
+payment.html	Payment Screen	Checkout, payment methods, validation
+confirmation.html	Confirmation Screen	Booking complete, download/share trip
+README.md	Project Documentation	Setup instructions, project overview
+package.json	NPM dependencies (optional)	For future JS libraries (like AI API calls)
+2️⃣ assets/ Folder
+a) css/
+File	Purpose	Notes
+base.css	Reset, typography, spacing	Universal styles for body, headings, paragraphs
+variables.css	Brand colors, themes, regions, alerts	Example: --theme-primary, --region-accent
+components.css	Buttons, cards, badges, inputs, modals	Reusable component styles
+layout.css	Navbar, footer, grid system, header, footer, responsive rules	Layout + positioning
+pages.css	Page-specific overrides	Example: hero section unique layout per page
+b) js/
+File	Purpose	Notes
+main.js	Global JS	Theme switch, region switch, AI assistant toggle, menu toggle
+itinerary.js	AI itinerary logic	Populate day-wise plan, add/remove activities
+transport.js	Transport selection logic	Price calculation, class selection (AC/Non-AC, first/second/third)
+hotels.js	Hotel selection logic	Filters, sorting, selection, booking summary
+summary.js	Trip summary logic	Aggregate all selections, calculate total cost dynamically
+payment.js	Payment logic	Validation, success/failure feedback
+c) images/
+Type	Purpose	Notes
+Hero / Banner	Hero images for landing, themes	e.g., beach, hills, heritage, spiritual
+Destinations	City / Region thumbnails	Used in cards, filters
+Hotels	Hotel images	For hotel selection cards
+Transport	Flight / Train / Cab / Cruise icons	Optional illustrations for transport options
+Misc	Logos, buttons, badges	Brand consistency, accents
+d) icons/
+Type	Purpose	Notes
+SVG / PNG	Small icons for UI	Filter icons, star ratings, payment icons, AI chat icons
+Badges	Region / theme badges	Small accent visuals
+Buttons	Action icons	e.g., plus, minus, download, share
+e) fonts/
+Font	Purpose	Notes
+Inter	Base text	Clean, readable
+Merriweather	Headings / titles	Elegant, premium feel
+Optional	Icons (FontAwesome / custom)	Optional for extra UI polish
+3️⃣ components/
+
+Reusable HTML snippets / partials
+
+Component	Purpose	Notes
+navbar.html	Navigation bar	Brand logo, region filter, links
+footer.html	Footer	Contact info, social links, copyright
+card.html	Generic card structure	For itinerary, hotels, transport (theme-highlight background)
+modal.html	Pop-ups	AI chat, confirmations, info
+badge.html	Tag / label	Region / travel theme badges, small highlights
+4️⃣ api/
+
+For future API integration / AI & data fetching
+
+File	Purpose	Notes
+trips.js	Fetch trips / AI itinerary	Will call AI backend to generate trips
+hotels.js	Fetch hotel data	Can integrate with hotel APIs (OYO / Booking)
+transport.js	Fetch transport options	Train / flight / cab APIs
+5️⃣ data/
+
+For static JSON during early development (no API yet)
+
+File	Purpose	Notes
+regions.json	All regions metadata	Name, code, accent color
+themes.json	Travel themes	Name, primary/secondary/highlight colors
+cities.json	City data (optional)	Name, region, theme, images
+sample-itinerary.json	Example AI-generated trips	Used to populate itinerary cards for dev/testing
+✅ Summary of Responsibilities
+
+HTML pages → Each screen
+
+CSS → Global + components + page overrides
+
+JS → Logic per screen + global
+
+Assets → Images, icons, fonts
+
+Components → Reusable HTML pieces
+
+API → Fetch dynamic data / AI backend
+
+Data → Placeholder JSON for dev
